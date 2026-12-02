@@ -184,11 +184,11 @@
     { selector: '[data-project-expand-suffix]', value: 'more projects' },
     {
       selector: '[data-project-id="stacklyst"] .project-card__type',
-      value: 'Next.js · AI · Gamification'
+      value: 'Next.js · Supabase · Gamification'
     },
     {
       selector: '[data-project-id="stacklyst"] .project-card__body > p',
-      value: 'A gamified social network where developers share knowledge, follow learning paths, and improve through AI-generated quizzes.'
+      value: 'A gamified social network where developers share projects and ideas, follow learning paths, practice with quizzes, and earn XP with the community.'
     },
     {
       selector: '[data-project-id="async"] .project-card__type',
