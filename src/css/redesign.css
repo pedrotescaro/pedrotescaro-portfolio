@@ -10106,3 +10106,536 @@ body.light-mode #experiencia .experience-entry-heading h3 {
   color: #151517;
 }
 
+/* ==========================================================================
+   Menu hambúrguer — ícone que se junta e vira X, e menu em tela cheia limpo,
+   com itens numerados entrando em cascata.
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-menu-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    display: block;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero-menu-toggle span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 1.6px;
+    margin: -0.8px 0 0 -10px;
+    border-radius: 2px;
+    background: #f4f4f4;
+    transform-origin: center;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1 1;
+    /* Fechando: primeiro desfaz o giro, depois separa as linhas. */
+    transition:
+      rotate 0.24s cubic-bezier(0.65, 0, 0.35, 1),
+      translate 0.24s cubic-bezier(0.65, 0, 0.35, 1) 0.2s,
+      scale 0.2s ease 0.18s,
+      opacity 0.16s ease 0.2s,
+      background-color 0.3s ease;
+  }
+
+  .hero-menu-toggle span:nth-child(1) {
+    translate: 0 -6px;
+  }
+
+  .hero-menu-toggle span:nth-child(3) {
+    translate: 0 6px;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] span {
+    /* Abrindo: primeiro junta as linhas no meio, depois gira em X. */
+    transition:
+      translate 0.22s cubic-bezier(0.65, 0, 0.35, 1),
+      rotate 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) 0.2s,
+      scale 0.18s ease,
+      opacity 0.12s ease,
+      background-color 0.3s ease;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    translate: 0 0;
+    rotate: 45deg;
+    transform: none;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    scale: 0 1;
+    opacity: 0;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    translate: 0 0;
+    rotate: -45deg;
+    transform: none;
+  }
+
+  .hero-menu-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  body.light-mode .hero-menu-toggle span {
+    background: #171719;
+  }
+
+  /* Painel em tela cheia, abaixo do cabeçalho (que fica por cima). */
+  .hero-mobile-menu,
+  .hero-mobile-menu.is-open {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    left: 0;
+    z-index: 990;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    padding: calc(96px + env(safe-area-inset-top)) clamp(24px, 7vw, 56px) calc(40px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 0;
+    background: rgba(8, 8, 9, 0.94);
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(22px) saturate(1.1);
+    backdrop-filter: blur(22px) saturate(1.1);
+    counter-reset: menu-item;
+    transform: none;
+  }
+
+  .hero-mobile-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      opacity 0.32s ease 0.12s,
+      clip-path 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.06s,
+      visibility 0s linear 0.62s;
+  }
+
+  .hero-mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: inset(0 0 0 0);
+    transition:
+      opacity 0.24s ease,
+      clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1),
+      visibility 0s;
+  }
+
+  .hero-mobile-menu__nav a,
+  .hero-mobile-menu__nav a.is-active {
+    position: relative;
+    min-height: 0;
+    padding: 15px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0;
+    background: transparent;
+    color: rgba(244, 244, 245, 0.5);
+    font-family: "Raleway", sans-serif;
+    font-size: clamp(1.45rem, 6.2vw, 2.1rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    text-align: left;
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      color 0.25s ease;
+  }
+
+  .hero-mobile-menu__nav a::before {
+    counter-increment: menu-item;
+    content: counter(menu-item, decimal-leading-zero);
+    min-width: 22px;
+    color: rgba(244, 244, 245, 0.28);
+    font-family: "IBM Plex Mono", "Consolas", monospace;
+    font-size: 0.66rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    transform: translateY(-0.35em);
+  }
+
+  .hero-mobile-menu__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: #f4f4f4;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-mobile-menu.is-open .hero-mobile-menu__nav a {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.5s ease calc(0.18s + var(--menu-i, 0) * 0.045s),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.18s + var(--menu-i, 0) * 0.045s),
+      color 0.25s ease;
+  }
+
+  .hero-mobile-menu__nav a:nth-child(1) { --menu-i: 0; }
+  .hero-mobile-menu__nav a:nth-child(2) { --menu-i: 1; }
+  .hero-mobile-menu__nav a:nth-child(3) { --menu-i: 2; }
+  .hero-mobile-menu__nav a:nth-child(4) { --menu-i: 3; }
+  .hero-mobile-menu__nav a:nth-child(5) { --menu-i: 4; }
+  .hero-mobile-menu__nav a:nth-child(6) { --menu-i: 5; }
+  .hero-mobile-menu__nav a:nth-child(7) { --menu-i: 6; }
+  .hero-mobile-menu__nav a:nth-child(8) { --menu-i: 7; }
+
+  .hero-mobile-menu__nav a:hover,
+  .hero-mobile-menu__nav a:focus-visible,
+  .hero-mobile-menu__nav a.is-active {
+    color: #f4f4f5;
+    background: transparent;
+  }
+
+  .hero-mobile-menu__nav a.is-active::before {
+    color: #f4f4f5;
+  }
+
+  .hero-mobile-menu__nav a:hover::after,
+  .hero-mobile-menu__nav a:focus-visible::after,
+  .hero-mobile-menu__nav a.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .hero-mobile-menu__nav a:active {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  .hero-mobile-menu__nav a:focus-visible {
+    outline: none;
+  }
+
+  /* Modo claro */
+  body.light-mode .hero-mobile-menu,
+  body.light-mode .hero-mobile-menu.is-open {
+    background: rgba(246, 246, 244, 0.95);
+    box-shadow: none;
+  }
+
+  body.light-mode .hero-mobile-menu__nav a,
+  body.light-mode .hero-mobile-menu__nav a.is-active {
+    border-bottom-color: rgba(15, 15, 17, 0.08);
+    background: transparent;
+    color: rgba(21, 21, 23, 0.48);
+  }
+
+  body.light-mode .hero-mobile-menu__nav a::before {
+    color: rgba(21, 21, 23, 0.3);
+  }
+
+  body.light-mode .hero-mobile-menu__nav a::after {
+    background: #151517;
+  }
+
+  body.light-mode .hero-mobile-menu__nav a:hover,
+  body.light-mode .hero-mobile-menu__nav a:focus-visible,
+  body.light-mode .hero-mobile-menu__nav a.is-active,
+  body.light-mode .hero-mobile-menu__nav a.is-active::before {
+    color: #151517;
+  }
+}
+
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  .hero-menu-toggle span,
+  .hero-menu-toggle[aria-expanded="true"] span,
+  .hero-mobile-menu,
+  .hero-mobile-menu.is-open,
+  .hero-mobile-menu__nav a,
+  .hero-mobile-menu.is-open .hero-mobile-menu__nav a {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Menu hambúrguer — acabamento: título "Navegação", lista mais elegante e
+   rodapé com e-mail e redes, tudo alinhado numa coluna confortável.
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hero-mobile-menu,
+  .hero-mobile-menu.is-open {
+    padding: calc(92px + env(safe-area-inset-top)) clamp(22px, 7vw, 48px) calc(28px + env(safe-area-inset-bottom));
+    align-items: stretch;
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+      rgba(9, 9, 10, 0.97);
+  }
+
+  .hero-mobile-menu > * {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .hero-mobile-menu__eyebrow {
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(244, 244, 245, 0.42);
+    font-family: "IBM Plex Mono", "Consolas", monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .hero-mobile-menu__eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-mobile-menu__nav {
+    display: flex;
+    flex-direction: column;
+    counter-reset: menu-item;
+  }
+
+  .hero-mobile-menu__nav a,
+  .hero-mobile-menu__nav a.is-active {
+    padding: 13px 4px;
+    align-items: center;
+    gap: 18px;
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+    color: rgba(244, 244, 245, 0.62);
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(1.12rem, 4.9vw, 1.45rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-mobile-menu__nav a::before {
+    min-width: 20px;
+    transform: none;
+    color: rgba(244, 244, 245, 0.26);
+    font-size: 0.62rem;
+  }
+
+  /* Seta discreta à direita, que aparece no item ativo e no toque. */
+  .hero-mobile-menu__nav a > span,
+  .hero-mobile-menu__nav a {
+    background-image: none;
+  }
+
+  .hero-mobile-menu__nav a.is-active {
+    color: #fff;
+  }
+
+  .hero-mobile-menu__nav a.is-active::after,
+  .hero-mobile-menu__nav a:hover::after,
+  .hero-mobile-menu__nav a:focus-visible::after {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+
+  .hero-mobile-menu__nav a::after {
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  /* Rodapé */
+  .hero-mobile-menu__footer {
+    margin-top: auto;
+    padding-top: 28px;
+    display: grid;
+    gap: 6px;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .hero-mobile-menu.is-open .hero-mobile-menu__footer {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.5s ease 0.55s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+  }
+
+  .hero-mobile-menu__eyebrow {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .hero-mobile-menu.is-open .hero-mobile-menu__eyebrow {
+    opacity: 1;
+    transition: opacity 0.5s ease 0.12s;
+  }
+
+  .hero-mobile-menu__label {
+    margin: 0;
+    color: rgba(244, 244, 245, 0.42);
+    font-family: "Poppins", sans-serif;
+    font-size: 0.74rem;
+  }
+
+  .hero-mobile-menu__email {
+    width: fit-content;
+    color: #f4f4f5;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    padding-bottom: 2px;
+  }
+
+  .hero-mobile-menu__social {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .hero-mobile-menu__social a {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    color: #f4f4f5;
+    font-size: 1rem;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .hero-mobile-menu__social a:hover,
+  .hero-mobile-menu__social a:focus-visible {
+    border-color: #f4f4f5;
+    background: #f4f4f5;
+    color: #0a0a0b;
+  }
+
+  .hero-mobile-menu__social a:active {
+    transform: scale(0.94);
+  }
+
+  /* Modo claro */
+  body.light-mode .hero-mobile-menu,
+  body.light-mode .hero-mobile-menu.is-open {
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(15, 15, 17, 0.05), transparent 60%),
+      rgba(247, 247, 245, 0.98);
+  }
+
+  body.light-mode .hero-mobile-menu__eyebrow,
+  body.light-mode .hero-mobile-menu__label {
+    color: rgba(21, 21, 23, 0.5);
+  }
+
+  body.light-mode .hero-mobile-menu__eyebrow::after {
+    background: rgba(15, 15, 17, 0.1);
+  }
+
+  body.light-mode .hero-mobile-menu__nav a,
+  body.light-mode .hero-mobile-menu__nav a.is-active {
+    border-bottom-color: rgba(15, 15, 17, 0.08);
+    color: rgba(21, 21, 23, 0.6);
+  }
+
+  body.light-mode .hero-mobile-menu__nav a.is-active {
+    color: #151517;
+  }
+
+  body.light-mode .hero-mobile-menu__email {
+    color: #151517;
+    border-bottom-color: rgba(15, 15, 17, 0.25);
+  }
+
+  body.light-mode .hero-mobile-menu__social a {
+    border-color: rgba(15, 15, 17, 0.14);
+    color: #151517;
+  }
+
+  body.light-mode .hero-mobile-menu__social a:hover,
+  body.light-mode .hero-mobile-menu__social a:focus-visible {
+    border-color: #151517;
+    background: #151517;
+    color: #fff;
+  }
+}
+
+/* Rodapé do menu: não herda o visual antigo de "botão" dos links do menu. */
+@media (max-width: 960px) {
+  .hero-mobile-menu .hero-mobile-menu__footer a,
+  body.light-mode .hero-mobile-menu .hero-mobile-menu__footer a {
+    min-height: 0;
+    text-align: left;
+    background: transparent;
+    line-height: 1.3;
+  }
+
+  .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__email {
+    display: inline-block;
+    padding: 0 0 2px;
+    border-radius: 0;
+  }
+
+  body.light-mode .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__email {
+    color: #151517;
+  }
+
+  .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__social a {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1rem;
+  }
+
+  body.light-mode .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__social a {
+    color: #151517;
+  }
+
+  .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__social a:hover,
+  .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__social a:focus-visible {
+    background: #f4f4f5;
+    color: #0a0a0b;
+  }
+
+  body.light-mode .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__social a:hover,
+  body.light-mode .hero-mobile-menu .hero-mobile-menu__footer .hero-mobile-menu__social a:focus-visible {
+    background: #151517;
+    color: #fff;
+  }
+}
+
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  .hero-mobile-menu__footer,
+  .hero-mobile-menu.is-open .hero-mobile-menu__footer,
+  .hero-mobile-menu__eyebrow,
+  .hero-mobile-menu.is-open .hero-mobile-menu__eyebrow {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
