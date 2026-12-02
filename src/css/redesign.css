@@ -10101,3 +10101,8 @@ body.light-mode .toolkit-card__brand-logo--prisma {
   filter: brightness(0.1);
 }
 
+/* Modo claro: o cargo em Experiências (Bolsista de P&D, Desenvolvedor Mobile...) fica escuro. */
+body.light-mode #experiencia .experience-entry-heading h3 {
+  color: #151517;
+}
+
