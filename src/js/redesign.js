@@ -117,7 +117,8 @@
         if (!shouldShow) return;
 
         card.classList.add('is-visible');
-        card.style.setProperty('--filter-delay', `${Math.min(index * 55, 220)}ms`);
+        const order = visibleCards.indexOf(card);
+        card.style.setProperty('--filter-delay', `${Math.min(order * 70, 280)}ms`);
 
         if (!prefersReducedMotion) {
           window.requestAnimationFrame(() => card.classList.add('filter-enter'));
@@ -133,8 +134,29 @@
       if (expandWrap) expandWrap.hidden = remaining === 0;
     };
 
+    // Troca de categoria: os cards atuais saem rápido (fade + leve desfoque), a altura
+    // da grade anima até a nova e os novos entram em cascata. Cliques durante a troca
+    // ficam na fila em vez de serem ignorados.
+    let pendingFilter = null;
+
+    const finishTransition = () => {
+      isTransitioning = false;
+      if (pendingFilter && pendingFilter !== currentFilter) {
+        const next = pendingFilter;
+        pendingFilter = null;
+        selectFilter(next);
+      } else {
+        pendingFilter = null;
+      }
+    };
+
     const selectFilter = (filter, animate = true) => {
-      if (!labels.pt[filter] || isTransitioning) return;
+      if (!labels.pt[filter]) return;
+      if (isTransitioning) {
+        pendingFilter = filter;
+        updateButtons(filter);
+        return;
+      }
 
       updateButtons(filter);
       const previousIndex = filterOrder.indexOf(currentFilter);
@@ -151,23 +173,30 @@
       }
 
       isTransitioning = true;
-      grid.style.setProperty('--project-exit-y', `${direction * -30}px`);
-      grid.style.setProperty('--project-entry-y', `${direction * 30}px`);
+      const startHeight = grid.offsetHeight;
+      grid.style.height = `${startHeight}px`;
+      grid.style.setProperty('--project-shift', `${direction * 14}px`);
       grid.classList.add('is-switching-out');
       label?.classList.add('is-switching');
 
       window.setTimeout(() => {
         commit();
         grid.classList.remove('is-switching-out');
-        grid.classList.add('is-switching-in');
-        void grid.offsetHeight;
-        grid.classList.remove('is-switching-in');
         label?.classList.remove('is-switching');
 
+        grid.style.height = 'auto';
+        const endHeight = grid.offsetHeight;
+        grid.style.height = `${startHeight}px`;
+        void grid.offsetHeight;
+        grid.classList.add('is-resizing');
+        grid.style.height = `${endHeight}px`;
+
         window.setTimeout(() => {
-          isTransitioning = false;
-        }, 360);
-      }, 210);
+          grid.classList.remove('is-resizing');
+          grid.style.height = '';
+          finishTransition();
+        }, 420);
+      }, 180);
     };
 
     buttons.forEach((button) => {
@@ -191,6 +220,30 @@
     });
 
     selectFilter('web', false);
+
+    // Pré-carrega as imagens dos projetos das outras categorias quando a seção
+    // se aproxima, para não aparecerem em branco ao trocar de aba.
+    preloadImagesNear(document.getElementById('projetos'));
+  }
+
+  // Imagens com loading="lazy" dentro de carrosséis, abas e cards escondidos só baixam
+  // quando aparecem, e ficavam em branco por um instante. Quando a seção chega perto
+  // da tela, todas as imagens dela passam a carregar de uma vez.
+  function preloadImagesNear(section) {
+    if (!section) return;
+    const load = () => section.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      img.loading = 'eager';
+    });
+    if (!('IntersectionObserver' in window)) {
+      load();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      load();
+    }, { rootMargin: '900px 0px' });
+    observer.observe(section);
   }
 
   function initProjectLightbox() {
