@@ -6230,12 +6230,12 @@ html[data-language="en"] .toolkit-card--featured::before {
   object-position: 45% center;
 }
 
-.community-story__media--fiap img {
-  object-position: center;
+.community-story__media--conecta img {
+  object-position: center 38%;
 }
 
-.community-story__media--ctrl-alt img {
-  object-position: 46% center;
+.community-story__media--stacklyst img {
+  object-position: center 40%;
 }
 
 .community-story__media--feteps img {

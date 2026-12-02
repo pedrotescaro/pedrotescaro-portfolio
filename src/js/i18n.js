@@ -294,15 +294,19 @@
       selector: '.community-story__panel:nth-of-type(3) .community-story__copy > a',
       value: 'View participation <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(4) .community-story__chapter', value: '04 / Data &amp; Innovation' },
-    { selector: '.community-story__panel:nth-of-type(4) h3', value: 'Data Innovation Meetup' },
+    { selector: '.community-story__panel:nth-of-type(4) .community-story__chapter', value: '04 / Health &amp; AI' },
+    { selector: '.community-story__panel:nth-of-type(4) h3', value: 'Conecta CPS · Regional Hub 4' },
     {
-      selector: '.community-story__panel:nth-of-type(4) .community-story__copy p',
-      value: 'A meetup dedicated to new perspectives on data, technology, and innovation, bringing academic learning closer to industry discussions.'
+      selector: '.community-story__panel:nth-of-type(4) .community-story__copy > p:not(.community-story__credits)',
+      value: 'I represented Fatec Ferraz de Vasconcelos presenting HEAL+, an intelligent platform for assessing and monitoring chronic wounds, running the system live and exchanging ideas with evaluators, professors, and other students.'
+    },
+    {
+      selector: '.community-story__panel:nth-of-type(4) .community-story__credits',
+      value: 'Project developed with <a class="insight-trigger" href="https://www.linkedin.com/in/guilherme-alves-de-campos/" target="_blank" rel="noopener noreferrer" data-insight-card="guilherme-campos" aria-describedby="portfolio-insight-tooltip">Guilherme Alves de Campos</a> and <a class="insight-trigger" href="https://www.linkedin.com/in/paulo-leal-santos/" target="_blank" rel="noopener noreferrer" data-insight-card="paulo-santos" aria-describedby="portfolio-insight-tooltip">Paulo Henrique Leal Santos</a>.'
     },
     {
       selector: '.community-story__panel:nth-of-type(4) .community-story__copy > a',
-      value: 'View participation <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
+      value: 'View post <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
     { selector: '.community-story__panel:nth-of-type(5) .community-story__chapter', value: '05 / Artificial Intelligence' },
     { selector: '.community-story__panel:nth-of-type(5) h3', value: 'Dev Immersion · Gemini' },
@@ -314,14 +318,20 @@
       selector: '.community-story__panel:nth-of-type(5) .community-story__copy > a',
       value: 'View post <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(6) .community-story__chapter', value: '06 / Technology &amp; Future' },
+    { selector: '.community-story__panel:nth-of-type(6) .community-story__chapter', value: '06 / Community &amp; Programming' },
+    { selector: '.community-story__panel:nth-of-type(6) h3', value: '13th Technology Fair' },
+    { selector: '.community-story__panel:nth-of-type(6) .community-story__copy > strong', value: '<button class="insight-trigger" type="button" data-insight-card="fatec-ferraz" aria-describedby="portfolio-insight-tooltip">Fatec Ferraz</button> · November 27, 2026' },
     {
-      selector: '.community-story__panel:nth-of-type(6) .community-story__copy p',
-      value: 'Participation in an initiative connecting technology, careers, and the future, broadening my perspective on professional paths and the impact of computing.'
+      selector: '.community-story__panel:nth-of-type(6) .community-story__copy > p:not(.community-story__credits)',
+      value: 'At our last fair in college, I presented Stacklyst, a gamified platform for learning and practicing programming that also connects people who live technology every day, with visitors testing the system live at our booth.'
+    },
+    {
+      selector: '.community-story__panel:nth-of-type(6) .community-story__credits',
+      value: 'Project developed with <a class="insight-trigger" href="https://www.linkedin.com/in/guilherme-alves-de-campos/" target="_blank" rel="noopener noreferrer" data-insight-card="guilherme-campos" aria-describedby="portfolio-insight-tooltip">Guilherme Alves de Campos</a> and <a class="insight-trigger" href="https://www.linkedin.com/in/paulo-leal-santos/" target="_blank" rel="noopener noreferrer" data-insight-card="paulo-santos" aria-describedby="portfolio-insight-tooltip">Paulo Henrique Leal Santos</a>.'
     },
     {
       selector: '.community-story__panel:nth-of-type(6) .community-story__copy > a',
-      value: 'View participation <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
+      value: 'Discover Stacklyst <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
 
     { selector: '#contact-title', value: 'Contact' },
