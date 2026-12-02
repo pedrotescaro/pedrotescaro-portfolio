@@ -1770,5 +1770,130 @@
     initCommunityStory();
     initSectionTransitions();
     initAnimationPerformance();
+    preloadImagesNear(document.getElementById('hard-skills'));
+    preloadImagesNear(document.getElementById('comunidade'));
+    initCertificationCarousel();
   });
+
+  // Certificações no celular: carrossel que passa sozinho, centraliza cada card,
+  // mostra bolinhas de posição e pausa enquanto a pessoa toca ou arrasta.
+  function initCertificationCarousel() {
+    const track = document.querySelector('[data-cert-carousel]');
+    const dotsWrap = document.querySelector('[data-cert-dots]');
+    if (!track || !dotsWrap) return;
+
+    const cards = [...track.querySelectorAll('.formation-badge-card')];
+    if (cards.length < 2) return;
+
+    const mobileQuery = window.matchMedia('(max-width: 780px)');
+    const AUTOPLAY_MS = 3800;
+    const RESUME_AFTER_MS = 6000;
+    let activeIndex = 0;
+    let timer = null;
+    let resumeTimer = null;
+    let isVisible = false;
+    let isPaused = false;
+    let scrollFrame = null;
+
+    const dots = cards.map((_, index) => {
+      const dot = document.createElement('span');
+      dot.className = 'formation-badges__dot';
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    const setActive = (index) => {
+      activeIndex = index;
+      dots.forEach((dot, dotIndex) => dot.classList.toggle('is-active', dotIndex === index));
+      cards.forEach((card, cardIndex) => card.classList.toggle('is-current', cardIndex === index));
+    };
+
+    const nearestIndex = () => {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDistance = Infinity;
+      cards.forEach((card, index) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const distance = Math.abs(cardCenter - center);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = index;
+        }
+      });
+      return best;
+    };
+
+    const goTo = (index) => {
+      const card = cards[index];
+      if (!card) return;
+      const left = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+      track.scrollTo({ left, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      setActive(index);
+    };
+
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = null;
+    };
+
+    const start = () => {
+      stop();
+      if (prefersReducedMotion || !mobileQuery.matches || !isVisible || isPaused || document.hidden) return;
+      timer = window.setInterval(() => goTo((activeIndex + 1) % cards.length), AUTOPLAY_MS);
+    };
+
+    const pauseForInteraction = () => {
+      isPaused = true;
+      stop();
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        isPaused = false;
+        start();
+      }, RESUME_AFTER_MS);
+    };
+
+    track.addEventListener('scroll', () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = null;
+        setActive(nearestIndex());
+      });
+    }, { passive: true });
+
+    ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((type) => {
+      track.addEventListener(type, pauseForInteraction, { passive: true });
+    });
+    // Hover só pausa com mouse de verdade; no toque, o pointerdown já pausa e retoma sozinho.
+    track.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      isPaused = true;
+      stop();
+    });
+    track.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      isPaused = false;
+      start();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible) start();
+        else stop();
+      }, { threshold: 0.35 }).observe(track);
+    } else {
+      isVisible = true;
+    }
+
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    const onBreakpoint = () => {
+      setActive(mobileQuery.matches ? nearestIndex() : 0);
+      start();
+    };
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onBreakpoint);
+    else mobileQuery.addListener(onBreakpoint);
+
+    setActive(0);
+    start();
+  }
 })();
