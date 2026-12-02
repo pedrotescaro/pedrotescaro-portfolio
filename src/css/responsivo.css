@@ -3067,7 +3067,7 @@
 
     .formation-actions {
         flex-direction: column !important;
-        align-items: flex-start !important;
+        align-items: center !important;
     }
 
     .formation-actions a {

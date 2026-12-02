@@ -9973,6 +9973,100 @@ body.light-mode .toolkit-card__brand-logo--codex {
   }
 }
 
+/* ==========================================================================
+   Certificações — carrossel no celular e botões centralizados.
+   ========================================================================== */
+.formation-badges__dots {
+  display: none;
+}
+
+.formation-showcase .formation-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.formation-showcase .formation-actions a {
+  width: auto;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 780px) {
+  .formation-showcase .formation-badges {
+    --cert-card: min(80vw, 320px);
+    margin-inline: -16px;
+    padding: 4px calc((100% + 32px - var(--cert-card)) / 2) 10px;
+    grid-auto-columns: var(--cert-card);
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .formation-showcase .formation-badge-card {
+    scroll-snap-align: center;
+    opacity: 0.55;
+    transform: scale(0.96);
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease;
+  }
+
+  .formation-showcase .formation-badge-card.is-current {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .formation-badges__dots {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .formation-badges__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  }
+
+  .formation-badges__dot.is-active {
+    width: 20px;
+    background: #f2f2f3;
+  }
+
+  body.light-mode .formation-badges__dot {
+    background: rgba(15, 15, 17, 0.22);
+  }
+
+  body.light-mode .formation-badges__dot.is-active {
+    background: #151517;
+  }
+
+  .formation-showcase .formation-actions {
+    margin-top: 22px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .formation-showcase .formation-actions a {
+    width: min(100%, 260px);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 780px) and (prefers-reduced-motion: reduce) {
+  .formation-showcase .formation-badge-card,
+  .formation-badges__dot {
+    transition: none;
+  }
+}
+
 /* Next.js: logo preto original, claro no tema escuro. */
 .toolkit-card__icon-nextjs {
   color: #f2f2f3;
