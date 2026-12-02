@@ -8,9 +8,11 @@
       value: ['Home', 'About me', 'Tools &amp; Software', 'Experience', 'Projects', 'Education', 'Community', 'Contact']
     },
     {
-      selector: '.hero-mobile-menu a',
+      selector: '.hero-mobile-menu__nav a',
       value: ['Home', 'About me', 'Tools &amp; Software', 'Experience', 'Projects', 'Education', 'Community', 'Contact']
     },
+    { selector: '.hero-mobile-menu__eyebrow', value: 'Navigation' },
+    { selector: '.hero-mobile-menu__label', value: 'Let’s talk?' },
     {
       selector: '.hero-minimal__title',
       value: 'Pedro Tescaro<br><strong>Full Stack Developer.</strong>'
