@@ -84,6 +84,7 @@
     { selector: '#toolkit-languages-mobile', value: '// Mobile Development' },
     { selector: '#toolkit-languages-games', value: '// Systems &amp; Games' },
     { selector: '#toolkit-languages-database', value: '// Databases' },
+    { selector: '#toolkit-languages-ai', value: '// AI &amp; Computer Vision' },
 
     { selector: '#formation-title', value: 'Education' },
     {

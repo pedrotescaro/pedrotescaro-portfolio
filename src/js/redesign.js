@@ -437,6 +437,173 @@
 
     if (!tabs.length || tabs.length !== panels.length || !track || !viewport) return;
 
+    // Carrossel contínuo: só os grupos marcados com data-toolkit-marquee viram uma faixa
+    // que passa sozinha; os demais ficam parados e centralizados. As cópias são
+    // decorativas (aria-hidden, fora do Tab).
+    const marquees = [];
+    toolkit.querySelectorAll('[data-toolkit-panel] .toolkit-grid[data-toolkit-marquee]')
+      .forEach((grid) => {
+        const originals = [...grid.querySelectorAll(':scope > .toolkit-card')];
+        if (originals.length < 2) return;
+
+        const marqueeTrack = document.createElement('div');
+        marqueeTrack.className = 'toolkit-marquee__track';
+        const primarySet = document.createElement('div');
+        primarySet.className = 'toolkit-marquee__set';
+        originals.forEach((card) => primarySet.appendChild(card));
+        marqueeTrack.appendChild(primarySet);
+        grid.appendChild(marqueeTrack);
+        grid.classList.add('toolkit-marquee');
+        grid.dataset.direction = marquees.length % 2 === 1 ? 'reverse' : 'forward';
+        // Ícones da faixa carregam já de início, para não "brotarem" em movimento.
+        originals.forEach((card) => card.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; }));
+        marquees.push({
+          grid,
+          marqueeTrack,
+          primarySet,
+          originals,
+          panel: grid.closest('[data-toolkit-panel]'),
+          reverse: grid.dataset.direction === 'reverse',
+          offset: 0,
+          speed: 0,
+          setWidth: 0,
+          isHovered: false
+        });
+      });
+
+    const makeClone = (card) => {
+      const clone = card.cloneNode(true);
+      clone.dataset.toolkitClone = '';
+      clone.dataset.tooltip = card.querySelector('h4')?.textContent?.trim() || '';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.tabIndex = -1;
+      clone.removeAttribute('aria-label');
+      return clone;
+    };
+
+    const buildMarquees = () => {
+      marquees.forEach((marquee) => {
+        const { grid, marqueeTrack, primarySet, originals } = marquee;
+        marqueeTrack.querySelectorAll('[data-toolkit-clone]').forEach((node) => node.remove());
+        marqueeTrack.querySelectorAll('.toolkit-marquee__set--copy').forEach((node) => node.remove());
+
+        // Medidas de layout (offsetWidth), sem a escala da transição entre categorias.
+        const styles = window.getComputedStyle(primarySet);
+        const gap = parseFloat(styles.columnGap) || 18;
+        const cardWidth = originals[0].offsetWidth || 104;
+        const containerWidth = grid.clientWidth || window.innerWidth;
+        const step = cardWidth + gap;
+        let setWidth = originals.length * step;
+
+        // Repete a lista inteira até uma volta cobrir toda a largura, mantendo a ordem
+        // (sem ícones iguais lado a lado na emenda do loop).
+        while (setWidth < containerWidth + step) {
+          originals.forEach((card) => primarySet.appendChild(makeClone(card)));
+          setWidth += originals.length * step;
+        }
+
+        const copySet = primarySet.cloneNode(true);
+        copySet.classList.add('toolkit-marquee__set--copy');
+        copySet.setAttribute('aria-hidden', 'true');
+        copySet.querySelectorAll('.toolkit-card').forEach((card) => {
+          card.dataset.toolkitClone = '';
+          card.dataset.tooltip = card.querySelector('h4')?.textContent?.trim() || '';
+          card.tabIndex = -1;
+          card.removeAttribute('aria-label');
+        });
+        marqueeTrack.appendChild(copySet);
+
+        // Mantém a posição relativa ao reconstruir (resize), sem pulo visível.
+        const previousWidth = marquee.setWidth;
+        marquee.setWidth = primarySet.offsetWidth || setWidth;
+        marquee.offset = previousWidth ? (marquee.offset / previousWidth) * marquee.setWidth : 0;
+        renderMarquee(marquee);
+      });
+    };
+
+    // Movimento contínuo controlado por JS: velocidade constante, desacelera suave ao
+    // passar o mouse / focar e volta a acelerar ao sair, sem travadas bruscas.
+    const MARQUEE_SPEED = 34; // px por segundo
+    let marqueeFrame = null;
+    let marqueeLastTime = 0;
+    let toolkitVisible = false;
+
+    function renderMarquee(marquee) {
+      if (prefersReducedMotion) {
+        marquee.marqueeTrack.style.transform = '';
+        return;
+      }
+      if (!marquee.setWidth) return;
+      const x = marquee.reverse ? marquee.offset - marquee.setWidth : -marquee.offset;
+      marquee.marqueeTrack.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    }
+
+    const stepMarquees = (time) => {
+      const delta = Math.min(0.05, (time - marqueeLastTime) / 1000 || 0);
+      marqueeLastTime = time;
+      const easing = 1 - Math.exp(-delta * 5);
+      let stillMoving = false;
+
+      marquees.forEach((marquee) => {
+        const shouldRun = toolkitVisible && marquee.panel?.classList.contains('is-active') && !marquee.isHovered;
+        const target = shouldRun ? 1 : 0;
+        marquee.speed += (target - marquee.speed) * easing;
+        if (Math.abs(target - marquee.speed) < 0.001) marquee.speed = target;
+        if (marquee.speed > 0 && marquee.setWidth) {
+          marquee.offset = (marquee.offset + marquee.speed * MARQUEE_SPEED * delta) % marquee.setWidth;
+          renderMarquee(marquee);
+        }
+        if (marquee.speed > 0 || target > 0) stillMoving = true;
+
+        // O balão com o nome acompanha o ícone enquanto a faixa ainda se move.
+        if (marquee.speed > 0 && activeTooltipCard && marquee.grid.contains(activeTooltipCard)) {
+          const cardRect = activeTooltipCard.getBoundingClientRect();
+          const gridRect = marquee.grid.getBoundingClientRect();
+          const isInside = cardRect.right > gridRect.left + 24 && cardRect.left < gridRect.right - 24;
+          if (isInside) positionTooltip(activeTooltipCard);
+          else hideTooltip(activeTooltipCard);
+        }
+      });
+
+      marqueeFrame = stillMoving ? window.requestAnimationFrame(stepMarquees) : null;
+    };
+
+    const wakeMarquees = () => {
+      if (prefersReducedMotion || marqueeFrame || !marquees.length) return;
+      marqueeLastTime = performance.now();
+      marqueeFrame = window.requestAnimationFrame(stepMarquees);
+    };
+
+    marquees.forEach((marquee) => {
+      const setHover = (value) => {
+        marquee.isHovered = value;
+        wakeMarquees();
+      };
+      marquee.grid.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') setHover(true);
+      });
+      marquee.grid.addEventListener('pointerleave', () => setHover(false));
+      marquee.grid.addEventListener('focusin', () => setHover(true));
+      marquee.grid.addEventListener('focusout', (event) => {
+        if (!marquee.grid.contains(event.relatedTarget)) setHover(false);
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        toolkitVisible = entries.some((entry) => entry.isIntersecting);
+        wakeMarquees();
+      }, { rootMargin: '120px 0px' }).observe(toolkit);
+    } else {
+      toolkitVisible = true;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) wakeMarquees();
+    });
+
+    buildMarquees();
+
     const tooltip = document.createElement('div');
     tooltip.className = 'toolkit-floating-tooltip';
     tooltip.setAttribute('role', 'tooltip');
@@ -474,7 +641,7 @@
     };
 
     const showTooltip = (card) => {
-      const cardTitle = card.getAttribute('aria-label');
+      const cardTitle = card.getAttribute('aria-label') || card.dataset.tooltip;
       if (!cardTitle) return;
 
       activeTooltipCard = card;
@@ -509,6 +676,16 @@
       card.addEventListener('blur', () => hideTooltip(card));
     });
 
+    // As cópias do carrossel também mostram o nome ao passar o mouse.
+    toolkit.addEventListener('pointerover', (event) => {
+      const clone = event.target.closest?.('[data-toolkit-clone]');
+      if (clone && clone !== activeTooltipCard) showTooltip(clone);
+    });
+    toolkit.addEventListener('pointerout', (event) => {
+      const clone = event.target.closest?.('[data-toolkit-clone]');
+      if (clone && !clone.contains(event.relatedTarget)) hideTooltip(clone);
+    });
+
     let activeIndex = 0;
     let resizeFrame = null;
 
@@ -517,10 +694,36 @@
       resizeFrame = null;
     };
 
+    const indicator = toolkit.querySelector('[data-toolkit-indicator]');
+
+    const moveIndicator = () => {
+      const tab = tabs[activeIndex];
+      if (!indicator || !tab) return;
+      indicator.style.width = `${tab.offsetWidth}px`;
+      indicator.style.transform = `translate3d(${tab.offsetLeft}px, 0, 0)`;
+      indicator.classList.add('is-ready');
+    };
+
     const selectPanel = (index, moveFocus = false) => {
       hideTooltip();
-      activeIndex = Math.max(0, Math.min(index, panels.length - 1));
-      track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+      const previousIndex = activeIndex;
+      activeIndex = (index + panels.length) % panels.length;
+
+      // Na volta (Linguagens → Software e vice-versa) o trilho pula direto e a troca
+      // fica só no fade, em vez de atravessar todas as categorias de trás pra frente.
+      const isWrap = Math.abs(activeIndex - previousIndex) > 1;
+      if (isWrap) {
+        track.classList.add('is-jumping');
+        track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+        void track.offsetWidth;
+        track.classList.remove('is-jumping');
+      } else {
+        track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+      }
+      toolkit.dataset.toolkitDirection = activeIndex >= previousIndex && !(isWrap && activeIndex > previousIndex)
+        ? 'next'
+        : 'prev';
+      moveIndicator();
 
       tabs.forEach((tab, tabIndex) => {
         const isActive = tabIndex === activeIndex;
@@ -533,14 +736,15 @@
         const isActive = panelIndex === activeIndex;
         panel.classList.toggle('is-active', isActive);
         panel.setAttribute('aria-hidden', String(!isActive));
-        panel.querySelectorAll('.toolkit-card').forEach((card) => {
+        panel.querySelectorAll('.toolkit-card:not([data-toolkit-clone])').forEach((card) => {
           card.tabIndex = isActive ? 0 : -1;
         });
       });
 
-      if (previousButton) previousButton.disabled = activeIndex === 0;
-      if (nextButton) nextButton.disabled = activeIndex === panels.length - 1;
+      if (previousButton) previousButton.disabled = false;
+      if (nextButton) nextButton.disabled = false;
       window.requestAnimationFrame(updateHeight);
+      if (typeof wakeMarquees === 'function') wakeMarquees();
 
       if (moveFocus) tabs[activeIndex].focus();
     };
@@ -557,14 +761,31 @@
     previousButton?.addEventListener('click', () => selectPanel(activeIndex - 1));
     nextButton?.addEventListener('click', () => selectPanel(activeIndex + 1));
 
+    let lastMarqueeWidth = window.innerWidth;
+    let marqueeTimer = null;
+
     window.addEventListener('resize', () => {
       hideTooltip();
+      if (Math.abs(window.innerWidth - lastMarqueeWidth) > 40) {
+        window.clearTimeout(marqueeTimer);
+        marqueeTimer = window.setTimeout(() => {
+          lastMarqueeWidth = window.innerWidth;
+          buildMarquees();
+          updateHeight();
+        }, 180);
+      }
       if (resizeFrame) return;
       resizeFrame = window.requestAnimationFrame(updateHeight);
     }, { passive: true });
     window.addEventListener('scroll', () => hideTooltip(), { passive: true, capture: true });
 
-    window.addEventListener('load', updateHeight, { once: true });
+    window.addEventListener('load', () => {
+      updateHeight();
+      moveIndicator();
+    }, { once: true });
+    window.addEventListener('resize', moveIndicator, { passive: true });
+    document.addEventListener('site-language-change', () => window.requestAnimationFrame(moveIndicator));
+    document.fonts?.ready?.then(moveIndicator);
     selectPanel(0);
   }
 

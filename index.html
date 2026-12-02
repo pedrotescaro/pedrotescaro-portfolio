@@ -401,7 +401,13 @@
                     </div>
                 </header>
 
-                <div class="toolkit-tabs motion-reveal" role="tablist" aria-label="Categorias de ferramentas">
+                <div class="toolkit-tabbar motion-reveal">
+                    <button class="toolkit-arrow toolkit-arrow--prev" type="button" aria-label="Categoria anterior"
+                        data-toolkit-prev>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                <div class="toolkit-tabs" role="tablist" aria-label="Categorias de ferramentas">
                     <button class="toolkit-tab is-active" id="toolkit-tab-software" type="button" role="tab"
                         aria-selected="true" aria-controls="toolkit-panel-software" data-toolkit-tab="software">
                         Software
@@ -414,20 +420,22 @@
                         aria-selected="false" aria-controls="toolkit-panel-languages" data-toolkit-tab="languages">
                         Linguagens
                     </button>
+                    <span class="toolkit-tabs__indicator" aria-hidden="true" data-toolkit-indicator></span>
+                </div>
+
+                    <button class="toolkit-arrow toolkit-arrow--next" type="button" aria-label="Próxima categoria"
+                        data-toolkit-next>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
                 </div>
 
                 <div class="toolkit-reference__navigator motion-reveal">
-                    <button class="toolkit-arrow toolkit-arrow--prev" type="button" aria-label="Categoria anterior"
-                        data-toolkit-prev disabled>
-                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                    </button>
-
                     <div class="toolkit-viewport" data-toolkit-viewport>
                         <div class="toolkit-track" data-toolkit-track>
                             <div class="toolkit-panel is-active" id="toolkit-panel-software" role="tabpanel"
                                 aria-labelledby="toolkit-tab-software" data-toolkit-panel="software">
                                 <h3>// Aplicativos presentes no meu fluxo de desenvolvimento</h3>
-                                <div class="toolkit-grid">
+                                <div class="toolkit-grid" data-toolkit-marquee>
                                     <article class="toolkit-card toolkit-card--featured">
                                         <span class="toolkit-card__icon toolkit-card__icon--brand toolkit-card__icon--wide">
                                             <img class="toolkit-card__brand-logo toolkit-card__brand-logo--gamemaker"
@@ -435,6 +443,10 @@
                                                 alt="" aria-hidden="true" loading="lazy" decoding="async" />
                                         </span>
                                         <div><span class="toolkit-card__label">game.development()</span><h4>GameMaker Studio 2</h4></div>
+                                    </article>
+                                    <article class="toolkit-card">
+                                        <span class="toolkit-card__icon"><i class="devicon-unity-original toolkit-card__icon-unity"></i></span>
+                                        <div><span class="toolkit-card__label">game.engine</span><h4>Unity</h4></div>
                                     </article>
                                     <article class="toolkit-card">
                                         <span class="toolkit-card__icon toolkit-card__icon--brand">
@@ -455,10 +467,18 @@
                                     <article class="toolkit-card">
                                         <span class="toolkit-card__icon toolkit-card__icon--brand">
                                             <img class="toolkit-card__brand-logo toolkit-card__brand-logo--codex"
-                                                src="https://images.ctfassets.net/kftzwdyauwt9/77tJ5U1tgxHMZflZ5m4Z24/ace4d8b6ad200d87ebcb69c466344343/Blossom_4k_Icon_1.png?fm=webp&amp;q=90&amp;w=128"
+                                                src="./src/imagens/openai.svg"
                                                 alt="" aria-hidden="true" loading="lazy" decoding="async" />
                                         </span>
                                         <div><span class="toolkit-card__label">agentic.coding</span><h4>OpenAI Codex</h4></div>
+                                    </article>
+                                    <article class="toolkit-card">
+                                        <span class="toolkit-card__icon toolkit-card__icon--brand">
+                                            <img class="toolkit-card__brand-logo toolkit-card__brand-logo--claude"
+                                                src="https://cdn.simpleicons.org/claude/D97757" alt=""
+                                                aria-hidden="true" loading="lazy" decoding="async" />
+                                        </span>
+                                        <div><span class="toolkit-card__label">ai.assistant</span><h4>Claude</h4></div>
                                     </article>
                                     <article class="toolkit-card">
                                         <span class="toolkit-card__icon"><i class="fa-brands fa-github"></i></span>
@@ -476,7 +496,7 @@
                                 <div class="toolkit-groups">
                                     <section class="toolkit-group" aria-labelledby="toolkit-tools-code">
                                         <h3 id="toolkit-tools-code">// C&oacute;digo</h3>
-                                        <div class="toolkit-grid">
+                                        <div class="toolkit-grid" data-toolkit-marquee>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-vscode-plain colored"></i></span>
                                                 <div><span class="toolkit-card__label">&lt; code.editor /&gt;</span><h4>Visual Studio Code</h4></div>
@@ -488,6 +508,14 @@
                                                         aria-hidden="true" loading="lazy" decoding="async" />
                                                 </span>
                                                 <div><span class="toolkit-card__label">/* ai assistant */</span><h4>Antigravity</h4></div>
+                                            </article>
+                                            <article class="toolkit-card">
+                                                <span class="toolkit-card__icon toolkit-card__icon--brand">
+                                                    <img class="toolkit-card__brand-logo toolkit-card__brand-logo--claude"
+                                                        src="https://cdn.simpleicons.org/claude/D97757" alt=""
+                                                        aria-hidden="true" loading="lazy" decoding="async" />
+                                                </span>
+                                                <div><span class="toolkit-card__label">claude --code</span><h4>Claude Code</h4></div>
                                             </article>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-git-plain colored"></i></span>
@@ -522,7 +550,7 @@
 
                                     <section class="toolkit-group" aria-labelledby="toolkit-tools-design">
                                         <h3 id="toolkit-tools-design">// Design</h3>
-                                        <div class="toolkit-grid">
+                                        <div class="toolkit-grid" data-toolkit-marquee>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-figma-plain colored"></i></span>
                                                 <div><span class="toolkit-card__label">ui.ux { design: true; }</span><h4>Figma</h4></div>
@@ -535,12 +563,36 @@
                                                 </span>
                                                 <div><span class="toolkit-card__label">#image.editor</span><h4>Adobe Photoshop</h4></div>
                                             </article>
+                                            <article class="toolkit-card">
+                                                <span class="toolkit-card__icon toolkit-card__icon--brand">
+                                                    <img class="toolkit-card__brand-logo toolkit-card__brand-logo--aseprite"
+                                                        src="https://cdn.simpleicons.org/aseprite/D8DEE3" alt=""
+                                                        aria-hidden="true" loading="lazy" decoding="async" />
+                                                </span>
+                                                <div><span class="toolkit-card__label">pixel.art()</span><h4>Aseprite</h4></div>
+                                            </article>
+                                            <article class="toolkit-card">
+                                                <span class="toolkit-card__icon toolkit-card__icon--brand">
+                                                    <img class="toolkit-card__brand-logo toolkit-card__brand-logo--libresprite"
+                                                        src="./src/imagens/libresprite.png" alt=""
+                                                        aria-hidden="true" loading="lazy" decoding="async" />
+                                                </span>
+                                                <div><span class="toolkit-card__label">sprites.export()</span><h4>LibreSprite</h4></div>
+                                            </article>
+                                            <article class="toolkit-card">
+                                                <span class="toolkit-card__icon toolkit-card__icon--brand">
+                                                    <img class="toolkit-card__brand-logo toolkit-card__brand-logo--notion"
+                                                        src="https://cdn.simpleicons.org/notion/F2F2F3" alt=""
+                                                        aria-hidden="true" loading="lazy" decoding="async" />
+                                                </span>
+                                                <div><span class="toolkit-card__label">docs.workspace</span><h4>Notion</h4></div>
+                                            </article>
                                         </div>
                                     </section>
 
                                     <section class="toolkit-group" aria-labelledby="toolkit-tools-other">
                                         <h3 id="toolkit-tools-other">// Outros</h3>
-                                        <div class="toolkit-grid">
+                                        <div class="toolkit-grid" data-toolkit-marquee>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-flutter-plain colored"></i></span>
                                                 <div><span class="toolkit-card__label">mobile + android.sdk</span><h4>Flutter &amp; Android SDK</h4></div>
@@ -548,6 +600,14 @@
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-firebase-plain colored"></i></span>
                                                 <div><span class="toolkit-card__label">backend.as.a.service</span><h4>Firebase</h4></div>
+                                            </article>
+                                            <article class="toolkit-card">
+                                                <span class="toolkit-card__icon toolkit-card__icon--brand">
+                                                    <img class="toolkit-card__brand-logo toolkit-card__brand-logo--supabase"
+                                                        src="https://cdn.simpleicons.org/supabase/3ECF8E" alt=""
+                                                        aria-hidden="true" loading="lazy" decoding="async" />
+                                                </span>
+                                                <div><span class="toolkit-card__label">postgres.backend</span><h4>Supabase</h4></div>
                                             </article>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon toolkit-card__icon--brand">
@@ -572,20 +632,51 @@
                                 <div class="toolkit-groups toolkit-groups--languages">
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-frontend">
                                         <h3 id="toolkit-languages-frontend">// Frontend Web</h3>
-                                        <div class="toolkit-grid toolkit-grid--languages">
+                                        <div class="toolkit-grid toolkit-grid--languages" data-toolkit-marquee>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-html5-plain colored"></i></span><div><h4>HTML5</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-css3-plain colored"></i></span><div><h4>CSS3</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-javascript-plain colored"></i></span><div><h4>JavaScript</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-typescript-plain colored"></i></span><div><h4>TypeScript</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-react-original colored"></i></span><div><h4>React</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-nextjs-plain toolkit-card__icon-nextjs"></i></span><div><h4>Next.js</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-tailwindcss-plain colored"></i></span><div><h4>Tailwind CSS</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--vite" src="https://cdn.simpleicons.org/vite" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>Vite</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--framer" src="https://cdn.simpleicons.org/framer/F2F2F3" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>Framer Motion</h4></div></article>
                                         </div>
                                     </section>
 
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-backend">
                                         <h3 id="toolkit-languages-backend">// Backend</h3>
-                                        <div class="toolkit-grid toolkit-grid--languages">
+                                        <div class="toolkit-grid toolkit-grid--languages" data-toolkit-marquee>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-python-plain colored"></i></span><div><h4>Python</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-java-plain colored"></i></span><div><h4>Java</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-php-plain colored"></i></span><div><h4>PHP</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-nodejs-plain colored"></i></span><div><h4>Node.js</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-express-original toolkit-card__icon-mono"></i></span><div><h4>Express</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--prisma" src="https://cdn.simpleicons.org/prisma/F2F2F3" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>Prisma</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-flask-original toolkit-card__icon-mono"></i></span><div><h4>Flask</h4></div></article>
+                                        </div>
+                                    </section>
+
+                                    <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-database">
+                                        <h3 id="toolkit-languages-database">// Banco de Dados</h3>
+                                        <div class="toolkit-grid toolkit-grid--languages" data-toolkit-marquee>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-postgresql-plain colored"></i></span><div><h4>PostgreSQL</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-mongodb-plain colored"></i></span><div><h4>MongoDB</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-redis-plain colored"></i></span><div><h4>Redis</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-neo4j-plain colored"></i></span><div><h4>Neo4j</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--cassandra" src="https://cdn.simpleicons.org/apachecassandra/1287B1" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>Apache Cassandra</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-mysql-plain colored"></i></span><div><h4>SQL</h4></div></article>
+                                        </div>
+                                    </section>
+
+                                    <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-ai">
+                                        <h3 id="toolkit-languages-ai">// IA &amp; Vis&atilde;o Computacional</h3>
+                                        <div class="toolkit-grid toolkit-grid--languages">
+                                            <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--pytorch" src="https://cdn.simpleicons.org/pytorch" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>PyTorch</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-tensorflow-original colored"></i></span><div><h4>TensorFlow</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--opencv" src="https://cdn.simpleicons.org/opencv" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>OpenCV</h4></div></article>
+                                            <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--ultralytics" src="https://cdn.simpleicons.org/ultralytics/1F6FFF" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>Ultralytics YOLO</h4></div></article>
                                         </div>
                                     </section>
 
@@ -604,22 +695,10 @@
                                             <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--gamemaker" src="./src/imagens/gamemaker.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>GML</h4></div></article>
                                         </div>
                                     </section>
-
-                                    <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-database">
-                                        <h3 id="toolkit-languages-database">// Banco de Dados</h3>
-                                        <div class="toolkit-grid toolkit-grid--languages">
-                                            <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-mysql-plain colored"></i></span><div><h4>SQL</h4></div></article>
-                                        </div>
-                                    </section>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <button class="toolkit-arrow toolkit-arrow--next" type="button" aria-label="Próxima categoria"
-                        data-toolkit-next>
-                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                    </button>
                 </div>
             </div>
         </section>
