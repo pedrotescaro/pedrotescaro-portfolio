@@ -213,83 +213,6 @@ function initTypingEffect() {
     setTimeout(typeWriter, 1000);
 }
 
-// Loading screen functionality
-function initLoadingScreen() {
-    const loadingScreen = document.querySelector('.loading-screen');
-    
-    // Simulate loading time
-    setTimeout(() => {
-        loadingScreen.classList.add('fade-out');
-        setTimeout(() => {
-            loadingScreen.style.display = 'none';
-        }, 800);
-    }, 3000);
-}
-
-// Enhanced scroll animations with stagger effect
-function initStaggeredAnimations() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const revealConfig = [
-        { selector: '.skills-board__shell', variant: 'scroll-reveal--up' },
-        { selector: '.formation-hero, .formation-heading', variant: 'scroll-reveal--up', stagger: 90 },
-        { selector: '.formation-item', variant: 'scroll-reveal--up', stagger: 110 },
-        { selector: '.formation-badge-card, .formation-actions', variant: 'scroll-reveal--up', stagger: 90 },
-        { selector: '.experience-hero', variant: 'scroll-reveal--up' },
-        { selector: '.experience-entry', variant: 'scroll-reveal--up', stagger: 120 },
-        { selector: '#projetos .project', variant: 'scroll-reveal--up', stagger: 120 },
-        { selector: '.community-showcase__label, .community-showcase__intro', variant: 'scroll-reveal--up', stagger: 90 },
-        { selector: '.community-card', variant: 'scroll-reveal--up', stagger: 90 },
-        { selector: '.contact-title, .contact-subtitle, .contact-container', variant: 'scroll-reveal--up', stagger: 80 }
-    ];
-
-    const revealTargets = [];
-
-    revealConfig.forEach(({ selector, variant = 'scroll-reveal--up', stagger = 0 }) => {
-        document.querySelectorAll(selector).forEach((element, index) => {
-            if (element.dataset.revealBound === 'true') return;
-
-            element.dataset.revealBound = 'true';
-            element.classList.add('scroll-reveal');
-
-            if (variant !== 'scroll-reveal--up') {
-                element.classList.add(variant);
-            }
-
-            if (!prefersReducedMotion && stagger) {
-                element.style.transitionDelay = `${Math.min(index * stagger, 280)}ms`;
-            }
-
-            revealTargets.push(element);
-        });
-    });
-
-    if (!revealTargets.length) return;
-
-    if (prefersReducedMotion) {
-        revealTargets.forEach((element) => {
-            element.classList.add('is-visible');
-            element.style.transitionDelay = '0ms';
-        });
-        return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-        });
-    }, {
-        threshold: 0.16,
-        rootMargin: '0px 0px -12% 0px'
-    });
-
-    revealTargets.forEach((element) => {
-        observer.observe(element);
-    });
-}
-
 // Enhanced particle system
 function initParticleSystem() {
     const particlesContainer = document.querySelector('.particles-container');
@@ -602,10 +525,8 @@ document.head.appendChild(confettiStyle);
 // Initialize all functions when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     organizePortfolioSections();
-    initLoadingScreen();
     initSmoothScroll();
     initSectionDots();
-    initStaggeredAnimations();
     initParallax();
     // initTypingEffect(); // Desabilitado - efeito de digitação removido
     initParticleSystem();
@@ -632,13 +553,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.stat-number').forEach(counter => {
         counterObserver.observe(counter);
     });
-    
-    // Add loading animation
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease';
-        document.body.style.opacity = '1';
-    }, 100);
 });
 
 // Add some interactive effects

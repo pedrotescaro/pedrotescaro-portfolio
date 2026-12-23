@@ -5,16 +5,16 @@
       pt: {
         eyebrow: 'Projeto em destaque',
         title: 'Heal+',
-        meta: 'HealthTech · IA · Mobile',
-        description: 'Aplicativo para apoiar o acompanhamento clínico de feridas, combinando visão computacional, inteligência artificial e uma experiência mobile centrada no profissional de saúde.',
-        note: 'Apresentado em feiras e eventos de tecnologia.'
+        meta: 'Saúde digital · Pesquisa · Em equipe',
+        description: 'Plataforma de apoio ao acompanhamento clínico de feridas, desenvolvida em equipe, que reúne pacientes, imagens, avaliações e evolução.',
+        note: 'Projeto de bolsa ligado à RNP, apresentado em feiras de tecnologia.'
       },
       en: {
         eyebrow: 'Featured project',
         title: 'Heal+',
-        meta: 'HealthTech · AI · Mobile',
-        description: 'An application designed to support clinical wound monitoring by combining computer vision, artificial intelligence, and a mobile experience centered on healthcare professionals.',
-        note: 'Presented at technology fairs and events.'
+        meta: 'Digital health · Research · Team project',
+        description: 'A platform that supports clinical wound monitoring, built by a team, bringing patients, images, assessments and progress together.',
+        note: 'Fellowship project linked to RNP, presented at technology fairs.'
       }
     },
     feteps: {
@@ -42,7 +42,7 @@
     },
     'linus-torvalds': {
       initials: 'LT',
-      image: './src/imagens/tooltips/linus-torvalds.jpg',
+      image: './src/imagens/tooltips/linus-torvalds.webp',
       imagePosition: 'center 24%',
       pt: {
         eyebrow: 'Quem é?',
@@ -80,7 +80,7 @@
       }
     },
     'ifsp-suzano': {
-      image: './src/imagens/tooltips/ifsp-suzano.jpg',
+      image: './src/imagens/tooltips/ifsp-suzano.webp',
       imagePosition: 'center',
       pt: {
         title: 'IFSP Campus Suzano',
@@ -120,7 +120,7 @@
     },
     'paulo-santos': {
       initials: 'PS',
-      image: './src/imagens/tooltips/paulo-santos.jpg?v=2',
+      image: './src/imagens/tooltips/paulo-santos.webp',
       imagePosition: 'center',
       pt: {
         eyebrow: 'Time Heal+',

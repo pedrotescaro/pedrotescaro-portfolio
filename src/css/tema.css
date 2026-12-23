@@ -1,0 +1,186 @@
+/* Troca entre modo escuro e claro.
+   A luz é sempre a camada que se move: ao clarear, ela se espalha a partir do botão;
+   ao escurecer, recolhe para dentro dele. A borda é uma retícula de mangá: o miolo
+   cheio e, em volta, quatro faixas de pontos cada vez menores.
+   O JS (initThemeToggle) só informa a posição do botão, o alcance e o sentido. */
+
+@property --theme-tone {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Sem herança automática, mudar estes valores não obriga a página inteira a se recalcular;
+   só as camadas da troca os pedem, com "inherit". */
+@property --theme-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --theme-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --theme-reach {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --theme-band {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Animação da página ----------------------------------------------------------- */
+::view-transition,
+::view-transition-group(root),
+::view-transition-image-pair(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  --theme-x: inherit;
+  --theme-y: inherit;
+  --theme-reach: inherit;
+  --theme-band: inherit;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-shift="light"]::view-transition-new(root),
+html[data-theme-shift="dark"]::view-transition-old(root) {
+  /* O raio folgado mantém o degradê dentro do limite até o fim, sem engasgo da placa de vídeo. */
+  --light: circle calc(var(--theme-reach) * 1.5) at var(--theme-x) var(--theme-y);
+  --tone-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='5.1'/%3E%3Ccircle cx='0' cy='0' r='5.1'/%3E%3Ccircle cx='16' cy='0' r='5.1'/%3E%3Ccircle cx='0' cy='16' r='5.1'/%3E%3Ccircle cx='16' cy='16' r='5.1'/%3E%3C/svg%3E");
+  --tone-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='3.9'/%3E%3Ccircle cx='0' cy='0' r='3.9'/%3E%3Ccircle cx='16' cy='0' r='3.9'/%3E%3Ccircle cx='0' cy='16' r='3.9'/%3E%3Ccircle cx='16' cy='16' r='3.9'/%3E%3C/svg%3E");
+  --tone-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='2.7'/%3E%3Ccircle cx='0' cy='0' r='2.7'/%3E%3Ccircle cx='16' cy='0' r='2.7'/%3E%3Ccircle cx='0' cy='16' r='2.7'/%3E%3Ccircle cx='16' cy='16' r='2.7'/%3E%3C/svg%3E");
+  --tone-4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='1.5'/%3E%3Ccircle cx='0' cy='0' r='1.5'/%3E%3Ccircle cx='16' cy='0' r='1.5'/%3E%3Ccircle cx='0' cy='16' r='1.5'/%3E%3Ccircle cx='16' cy='16' r='1.5'/%3E%3C/svg%3E");
+
+  z-index: 2;
+  mask-image:
+    radial-gradient(var(--light), #000 calc(var(--theme-tone) + 0 * var(--theme-band)), transparent calc(var(--theme-tone) + 0 * var(--theme-band) + 1px)),
+    var(--tone-1),
+    radial-gradient(var(--light), #000 calc(var(--theme-tone) + 1 * var(--theme-band)), transparent calc(var(--theme-tone) + 1 * var(--theme-band) + 1px)),
+    var(--tone-2),
+    radial-gradient(var(--light), #000 calc(var(--theme-tone) + 2 * var(--theme-band)), transparent calc(var(--theme-tone) + 2 * var(--theme-band) + 1px)),
+    var(--tone-3),
+    radial-gradient(var(--light), #000 calc(var(--theme-tone) + 3 * var(--theme-band)), transparent calc(var(--theme-tone) + 3 * var(--theme-band) + 1px)),
+    var(--tone-4),
+    radial-gradient(var(--light), #000 calc(var(--theme-tone) + 4 * var(--theme-band)), transparent calc(var(--theme-tone) + 4 * var(--theme-band) + 1px));
+  mask-size: 100% 100%, 16px 16px, 100% 100%, 16px 16px, 100% 100%, 16px 16px, 100% 100%, 16px 16px, 100% 100%;
+  mask-composite: add, intersect, add, intersect, add, intersect, add, intersect, add;
+}
+
+html[data-theme-shift="light"]::view-transition-new(root) {
+  animation: theme-light-out 900ms cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+html[data-theme-shift="dark"]::view-transition-old(root) {
+  animation: theme-light-in 860ms cubic-bezier(0.5, 0, 0.45, 1) both;
+}
+
+@keyframes theme-light-out {
+  from { --theme-tone: calc(-4 * var(--theme-band) - 2px); }
+  to { --theme-tone: var(--theme-reach); }
+}
+
+@keyframes theme-light-in {
+  from { --theme-tone: var(--theme-reach); }
+  to { --theme-tone: calc(-4 * var(--theme-band) - 2px); }
+}
+
+/* O ícone fica por cima da onda, para a lua virar sol à vista o tempo todo. */
+html[data-theme-shift] .theme-icon {
+  view-transition-name: theme-icon;
+}
+
+::view-transition-group(theme-icon) {
+  z-index: 3;
+}
+
+::view-transition-old(theme-icon) {
+  display: none;
+}
+
+::view-transition-new(theme-icon) {
+  animation: none;
+}
+
+/* Navegadores sem View Transitions: as cores se dissolvem. */
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    color 320ms ease,
+    fill 320ms ease,
+    box-shadow 320ms ease !important;
+}
+
+/* Ícone: a sombra sai de cima da lua, o disco encolhe e os raios abrem --------- */
+.theme-icon {
+  width: 21px;
+  height: 21px;
+  display: block;
+  overflow: visible;
+}
+
+.theme-icon__core {
+  fill: currentColor;
+}
+
+.theme-icon__rays {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.35);
+}
+
+.theme-icon__bite,
+.theme-icon__core,
+.theme-icon__rays {
+  transform-origin: 12px 12px;
+}
+
+html[data-theme="light"] .theme-icon__bite {
+  transform: translate(11px, -11px);
+}
+
+html[data-theme="light"] .theme-icon__core {
+  transform: scale(0.55);
+}
+
+html[data-theme="light"] .theme-icon__rays {
+  opacity: 1;
+  transform: none;
+}
+
+/* "!important" vence o congelamento das transições durante a troca. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-header .theme-icon__bite,
+  .hero-header .theme-icon__core {
+    transition: transform 560ms cubic-bezier(0.34, 1.35, 0.5, 1) !important;
+  }
+
+  .hero-header .theme-icon__rays {
+    transition:
+      transform 620ms cubic-bezier(0.34, 1.35, 0.5, 1),
+      opacity 180ms ease !important;
+  }
+
+  html[data-theme="light"] .hero-header .theme-icon__rays {
+    transition-delay: 120ms !important;
+  }
+}

@@ -1,0 +1,266 @@
+/* Motion do portfólio. As molas ficam em src/js/motion.js; aqui estão os estados
+   parados, as respostas ao toque e o que anda junto com a rolagem. */
+
+:root {
+  --motion-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Entradas ------------------------------------------------------------------ */
+.motion-wait {
+  opacity: 0 !important;
+}
+
+/* As partes animadas são <span>, e há regras antigas que dão fonte e cor próprias a todo span.
+   Aqui elas herdam tudo do texto de origem, para nada mudar quando a animação termina. */
+.motion-word,
+.motion-letter,
+.motion-swap__part {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+/* Máscara do título: a folga embaixo deixa passar g, j e ç. */
+.motion-word {
+  display: inline-block;
+  margin-block: -0.12em -0.22em;
+  padding-block: 0.12em 0.22em;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.motion-letter {
+  display: inline-block;
+}
+
+.motion-swap {
+  display: inline-grid;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.motion-swap__part {
+  grid-area: 1 / 1;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+/* Filtros dos projetos ------------------------------------------------------- */
+.projects-redesign .project-filter {
+  font-weight: 600;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    scale 0.3s var(--motion-out);
+}
+
+.projects-redesign .project-filter i {
+  transition: translate 0.35s var(--motion-out);
+}
+
+.projects-redesign .project-filter:active {
+  scale: 0.97;
+  transition-duration: 0.2s, 0.2s, 0.08s;
+}
+
+@media (hover: hover) {
+  .projects-redesign .project-filter:not(.is-active):hover {
+    background: #1b1b1c;
+    color: #e2e2e2;
+  }
+
+  .projects-redesign .project-filter:not(.is-active):hover i {
+    translate: 3px 0;
+  }
+}
+
+.project-filter-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  height: 100%;
+  color: #090909;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.project-filter-lens.is-ready {
+  opacity: 1;
+}
+
+.project-filter-lens > span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  background: #f2f2f2;
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Preenche o vão entre um botão e outro enquanto o marcador atravessa. */
+.project-filter-lens > span::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  background: #f2f2f2;
+}
+
+.project-filter-lens i {
+  width: 19px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+body.light-mode .project-filter-lens {
+  color: #fff;
+}
+
+body.light-mode .project-filter-lens > span,
+body.light-mode .project-filter-lens > span::before {
+  background: #151517;
+}
+
+/* Sem a mola disponível, o marcador só aparece no botão ativo. */
+.projects-redesign .project-filter.is-active {
+  color: #f2f2f2;
+}
+
+body.light-mode .projects-redesign .project-filter.is-active {
+  color: #151517;
+}
+
+/* Grade ---------------------------------------------------------------------- */
+.projects-grid-redesign.projects-container {
+  position: relative;
+}
+
+/* O espaço entre os cartões é só o gap da grade. */
+#projetos.projects-redesign .project-card.project {
+  margin: 0;
+}
+
+#projetos.projects-redesign .projects-grid-redesign {
+  padding-inline: 0;
+}
+
+@media (max-width: 820px) {
+  #contato .contact-subtitle {
+    margin-top: 22px !important; /* responsivo.css zera com !important */
+  }
+}
+
+.projects-redesign .project-card.is-leaving {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.projects-redesign .project-card__visual.is-lifted {
+  opacity: 0;
+}
+
+.projects-redesign .project-card__actions a:active,
+.project-expand:active,
+.hero-button:active {
+  scale: 0.97;
+}
+
+/* Pop-up do projeto ------------------------------------------------------------ */
+.project-lightbox,
+.project-lightbox[open] {
+  background: transparent;
+  animation: none;
+}
+
+.project-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+  animation: projectLightboxFade 0.28s ease both;
+}
+
+.project-lightbox.is-closing::backdrop {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  animation: none;
+}
+
+.project-lightbox__surface {
+  animation: none;
+}
+
+.project-lightbox__image.is-leaving {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+/* Menu do topo e abas: o marcador é uma faixa recortada ------------------------- */
+.hero-header .hero-header__nav {
+  position: relative;
+}
+
+.hero-header__nav-pill {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-header__nav-pill.is-ready {
+  opacity: 1;
+}
+
+body.light-mode .hero-header__nav-pill {
+  background: rgba(15, 15, 17, 0.09);
+}
+
+.hero-header .hero-header__nav li a.is-active,
+.hero-header .hero-header__nav li a.is-active:hover {
+  background: transparent !important;
+  transform: none !important;
+}
+
+.toolkit-tabs__indicator {
+  width: 100%;
+  transition: opacity 0.3s ease;
+}
+
+/* Rolagem ----------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* O hero se afasta em duas velocidades ao sair da tela. */
+    .hero-minimal .hero-minimal__title,
+    .hero-minimal .hero-minimal__subtitle,
+    .hero-minimal .hero-minimal__footer,
+    .hero-minimal .hero-portrait {
+      animation: motion-hero-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+
+    .hero-minimal .hero-minimal__title { --motion-drift: 34px; }
+    .hero-minimal .hero-minimal__subtitle { --motion-drift: 58px; }
+    .hero-minimal .hero-minimal__footer { --motion-drift: 78px; }
+    .hero-minimal .hero-portrait { --motion-drift: 120px; }
+  }
+}
+
+@keyframes motion-hero-leave {
+  to { translate: 0 var(--motion-drift, 40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-lightbox::backdrop,
+  .projects-redesign .project-filter,
+  .projects-redesign .project-filter i {
+    animation: none;
+    transition: none;
+  }
+}

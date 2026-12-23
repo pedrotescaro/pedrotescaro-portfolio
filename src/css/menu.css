@@ -1,0 +1,328 @@
+/* Menu do celular e do tablet (até 960px).
+   Uma folha desce do cabeçalho e vira uma coisa só com ele; o resto da página escurece.
+   A seção atual aparece em negrito e com ponto final, como o cargo no título do hero. */
+
+.hero-menu-toggle,
+.hero-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  /* Logo, links e botão começam na mesma linha; o X e o último ícone terminam na outra. */
+  body {
+    --menu-edge: 20px;
+  }
+
+  .hero-header.cabecalho,
+  .hero-header.cabecalho.is-scrolled {
+    width: 100% !important;
+    padding: 0 var(--menu-edge) !important;
+  }
+
+  body.mobile-menu-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* Botão: duas linhas que se juntam no meio e giram em X -------------------------- */
+  .hero-menu-toggle {
+    display: inline-flex;
+    width: 42px;
+    margin-right: -11px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero-menu-toggle span {
+    position: absolute;
+    top: calc(50% - 1px);
+    left: calc(50% - 10px);
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    /* Fechando: desfaz o giro e depois separa as linhas. */
+    transition:
+      rotate 0.2s cubic-bezier(0.65, 0, 0.35, 1),
+      translate 0.24s cubic-bezier(0.23, 1, 0.32, 1) 0.18s,
+      scale 0.24s cubic-bezier(0.23, 1, 0.32, 1) 0.18s;
+  }
+
+  .hero-menu-toggle span:first-child {
+    translate: 0 -4px;
+  }
+
+  .hero-menu-toggle span:last-child {
+    translate: 3.5px 4px;
+    scale: 0.65 1;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] {
+    color: #f6f6f6;
+  }
+
+  body.light-mode .hero-menu-toggle[aria-expanded="true"] {
+    color: #151517;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] span {
+    translate: 0 0;
+    scale: 1 1;
+    /* Abrindo: junta as linhas e depois gira, com uma folga de mola no fim. */
+    transition:
+      translate 0.16s cubic-bezier(0.65, 0, 0.35, 1),
+      scale 0.16s cubic-bezier(0.65, 0, 0.35, 1),
+      rotate 0.38s cubic-bezier(0.34, 1.5, 0.64, 1) 0.14s;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] span:first-child {
+    rotate: 45deg;
+  }
+
+  .hero-menu-toggle[aria-expanded="true"] span:last-child {
+    rotate: -45deg;
+  }
+
+  /* Folha ----------------------------------------------------------------------- */
+  .hero-mobile-menu {
+    --sheet: #101012;
+    --sheet-line: rgba(255, 255, 255, 0.09);
+    --link: #bdbac2;
+    --link-strong: #f6f6f6;
+    --drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --rise: cubic-bezier(0.23, 1, 0.32, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    display: block;
+    visibility: hidden;
+    transition: visibility 0s linear 0.34s;
+  }
+
+  body.light-mode .hero-mobile-menu {
+    --sheet: #fbfbf9;
+    --sheet-line: rgba(15, 15, 17, 0.1);
+    --link: #56565c;
+    --link-strong: #151517;
+  }
+
+  .hero-mobile-menu.is-open {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .hero-mobile-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  body.light-mode .hero-mobile-menu::before {
+    background: rgba(20, 20, 24, 0.34);
+  }
+
+  .hero-mobile-menu.is-open::before {
+    opacity: 1;
+  }
+
+  .hero-mobile-menu__sheet {
+    position: relative;
+    display: grid;
+    gap: 26px;
+    max-height: 100dvh;
+    padding: 82px max(var(--menu-edge), env(safe-area-inset-right)) 24px max(var(--menu-edge), env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 1px solid var(--sheet-line);
+    border-radius: 0 0 28px 28px;
+    background: var(--sheet);
+    clip-path: inset(0 0 100% 0 round 0 0 28px 28px);
+    transition: clip-path 0.34s cubic-bezier(0.45, 0.05, 0.25, 1);
+  }
+
+  .hero-mobile-menu.is-open .hero-mobile-menu__sheet {
+    clip-path: inset(0 0 0 0 round 0 0 28px 28px);
+    transition: clip-path 0.52s var(--drawer);
+  }
+
+  /* Com a folha aberta, o cabeçalho perde fundo e linha para os dois virarem um só. */
+  body.mobile-menu-open .hero-header.cabecalho,
+  body.mobile-menu-open .hero-header.cabecalho.is-scrolled {
+    border-bottom-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Links: cada nome sobe de trás da própria linha, um depois do outro. */
+  .hero-mobile-menu__nav {
+    display: grid;
+    justify-items: start;
+  }
+
+  .hero-mobile-menu__nav a {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    padding-right: 12px;
+    overflow: hidden;
+    color: var(--link);
+    font-family: "Raleway", sans-serif;
+    font-size: clamp(1.8rem, 8vw, 2.15rem);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    transition: color 0.2s ease;
+  }
+
+  .hero-mobile-menu__nav a > span {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    opacity: 0;
+    transform: translateY(110%);
+    /* Fechando: some no lugar; só volta para baixo depois que a folha recolheu. */
+    transition:
+      opacity 0.14s ease,
+      transform 0s linear 0.34s;
+  }
+
+  .hero-mobile-menu.is-open .hero-mobile-menu__nav a > span {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.24s ease calc(0.08s + var(--i) * 0.035s),
+      transform 0.56s var(--rise) calc(0.08s + var(--i) * 0.035s);
+  }
+
+  .hero-mobile-menu__nav a.is-active {
+    color: var(--link-strong);
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-mobile-menu__nav a.is-active > span::after {
+    content: ".";
+  }
+
+  .hero-mobile-menu__nav a:active {
+    color: var(--link-strong);
+  }
+
+  .hero-mobile-menu a:focus-visible {
+    outline: 2px solid var(--link-strong);
+    outline-offset: 2px;
+    border-radius: 10px;
+    color: var(--link-strong);
+  }
+
+  .hero-mobile-menu .hero-button--contact:focus-visible {
+    border-radius: 999px;
+  }
+
+  /* Rodapé: um botão e dois atalhos. */
+  .hero-mobile-menu__footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.14s ease,
+      transform 0s linear 0.34s;
+  }
+
+  .hero-mobile-menu.is-open .hero-mobile-menu__footer {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease 0.28s,
+      transform 0.5s var(--rise) 0.28s;
+  }
+
+  .hero-mobile-menu .hero-button--contact {
+    flex: 0 1 220px;
+    margin-right: auto;
+  }
+
+  .hero-mobile-menu__social {
+    display: grid;
+    flex: 0 0 48px;
+    place-items: center;
+    height: 48px;
+    border-radius: 50%;
+    color: var(--link);
+    font-size: 1.25rem;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      scale 0.16s var(--rise);
+  }
+
+  .hero-mobile-menu__social:last-child {
+    margin-right: -13px;
+  }
+
+  .hero-mobile-menu__social:active {
+    scale: 0.94;
+  }
+
+  @media (hover: hover) {
+    .hero-mobile-menu__nav a:hover,
+    .hero-mobile-menu__social:hover {
+      color: var(--link-strong);
+    }
+
+    .hero-mobile-menu__social:hover {
+      background: var(--sheet-line);
+    }
+  }
+}
+
+/* Tablet: lista à esquerda, contato embaixo à direita. */
+@media (min-width: 600px) and (max-width: 960px) {
+  body {
+    --menu-edge: 32px;
+  }
+
+  .hero-mobile-menu__sheet {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-top: 92px;
+    padding-bottom: 32px;
+  }
+}
+
+/* Celular deitado: a lista cabe em duas colunas. */
+@media (max-width: 960px) and (max-height: 480px) {
+  .hero-mobile-menu__sheet {
+    padding-top: 72px;
+    padding-bottom: 18px;
+  }
+
+  .hero-mobile-menu__nav {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    column-gap: 36px;
+  }
+
+  .hero-mobile-menu__nav a {
+    min-height: 48px;
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  .hero-menu-toggle span,
+  .hero-mobile-menu,
+  .hero-mobile-menu *,
+  .hero-mobile-menu::before {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
