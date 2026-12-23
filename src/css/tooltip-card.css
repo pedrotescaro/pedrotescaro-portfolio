@@ -1,4 +1,4 @@
-/* Tooltip card minimalista, adaptado do comportamento de referência para HTML puro. */
+/* Pop-up de informação dos nomes destacados no texto. Cores, cantos e tamanhos vêm de padrao.css. */
 
 .insight-trigger,
 .community-story__copy .community-story__credits a.insight-trigger {
@@ -59,48 +59,106 @@ body.light-mode [data-insight-card="ifsp-suzano"][data-insight-open="true"] {
   outline-offset: 3px;
 }
 
+/* Enquanto o cartão está aberto, um traço marca de qual nome ele é. */
+.insight-trigger,
+.community-story__copy .community-story__credits a.insight-trigger {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 260ms var(--motion-out);
+}
+
+.insight-trigger[data-insight-open="true"],
+.community-story__copy .community-story__credits a.insight-trigger[data-insight-open="true"] {
+  background-size: 100% 1px;
+}
+
+/* O elemento de fora é só um ponto na tela, encostado no nome; o cartão cresce a partir dele. */
 .portfolio-insight-tooltip {
-  width: min(282px, calc(100vw - 24px));
-  padding: 0;
+  width: min(320px, calc(100vw - 24px));
+  height: 0;
   position: fixed;
-  top: -999px;
-  left: -999px;
+  top: 0;
+  left: 0;
   z-index: 10000;
-  overflow: hidden;
-  contain: layout paint;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 9px;
-  background: #191919;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
-  color: #f1f1f1;
-  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(8px) scale(0.98);
-  transform-origin: top left;
-  transition:
-    opacity 160ms ease,
-    visibility 160ms ease,
-    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: visibility 0s linear 140ms;
 }
 
 .portfolio-insight-tooltip.is-visible {
-  opacity: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
+.portfolio-insight-tooltip.is-gliding {
+  transition: transform 320ms var(--motion-out), visibility 0s;
+}
+
+.portfolio-insight-tooltip__card {
+  width: 100%;
+  padding: 8px;
+  position: absolute;
+  left: 0;
+  display: grid;
+  border: 1px solid var(--ui-outline);
+  border-radius: var(--ui-radius);
+  background: var(--ui-float);
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.62), 0 6px 16px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(var(--from, 6px)) scale(0.96);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.portfolio-insight-tooltip[data-side="above"] .portfolio-insight-tooltip__card {
+  --from: 6px;
+  bottom: 0;
+}
+
+.portfolio-insight-tooltip[data-side="below"] .portfolio-insight-tooltip__card {
+  --from: -6px;
+  top: 0;
+}
+
+.portfolio-insight-tooltip.is-visible .portfolio-insight-tooltip__card {
+  opacity: 1;
+  transform: none;
+  transition: opacity 180ms ease, transform 340ms var(--motion-out);
+}
+
+/* Ponte invisível entre o nome e o cartão, para o mouse atravessar sem fechar. */
+.portfolio-insight-tooltip__card::after {
+  content: "";
+  height: 14px;
+  position: absolute;
+  right: 0;
+  left: 0;
+}
+
+.portfolio-insight-tooltip[data-side="above"] .portfolio-insight-tooltip__card::after {
+  top: 100%;
+}
+
+.portfolio-insight-tooltip[data-side="below"] .portfolio-insight-tooltip__card::after {
+  bottom: 100%;
+}
+
+.portfolio-insight-tooltip.is-link .portfolio-insight-tooltip__card {
+  cursor: pointer;
+}
+
+/* Canto da foto = canto do cartão menos o respiro, para os dois arcos correrem juntos. */
 .portfolio-insight-tooltip__media {
   width: 100%;
-  height: 138px;
   margin: 0;
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: #111;
+  aspect-ratio: 2 / 1;
+  border-radius: calc(var(--ui-radius) - 8px);
+  background: var(--ui-surface-hover);
 }
 
-.portfolio-insight-tooltip__media[hidden] {
+.portfolio-insight-tooltip__media[hidden],
+.portfolio-insight-tooltip [hidden] {
   display: none;
 }
 
@@ -111,83 +169,168 @@ body.light-mode [data-insight-card="ifsp-suzano"][data-insight-open="true"] {
   object-fit: cover;
 }
 
-.portfolio-insight-tooltip__media figcaption {
-  max-width: calc(100% - 16px);
-  padding: 3px 5px;
+/* Fio por cima da foto, para imagens claras não sumirem no fundo do cartão. */
+.portfolio-insight-tooltip__media::after {
+  content: "";
   position: absolute;
-  right: 7px;
-  bottom: 6px;
-  border-radius: 3px;
-  background: rgba(5, 5, 5, 0.72);
-  color: rgba(255, 255, 255, 0.74);
-  font-family: "Poppins", sans-serif;
-  font-size: 0.46rem;
-  font-weight: 400;
-  line-height: 1.25;
-  text-align: right;
+  inset: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: inherit;
 }
 
-.portfolio-insight-tooltip__body {
-  padding: 16px 18px 18px;
+.portfolio-insight-tooltip__head {
+  min-width: 0;
+  padding: 14px 10px 0;
 }
 
-.portfolio-insight-tooltip__body strong {
+.portfolio-insight-tooltip__head strong {
   display: block;
-  overflow-wrap: anywhere;
-  color: #f0f0f0;
-  font-family: "Poppins", sans-serif;
-  font-size: 1.03rem;
+  overflow-wrap: break-word;
+  color: var(--ui-ink);
+  font-family: "Raleway", sans-serif;
+  font-size: 1.12rem;
   font-weight: 700;
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.025em;
-  line-height: 1.28;
+  line-height: 1.22;
+  text-wrap: balance;
 }
 
-.portfolio-insight-tooltip__body p {
-  margin: 7px 0 0;
-  color: #a7a7a7;
+.portfolio-insight-tooltip__head span {
+  margin-top: 4px;
+  display: block;
+  color: var(--ui-muted);
   font-family: "Poppins", sans-serif;
-  font-size: 0.78rem;
+  font-size: var(--ui-label);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
-body.light-mode .portfolio-insight-tooltip {
-  border-color: rgba(15, 15, 17, 0.13);
-  background: #fff;
-  box-shadow: 0 12px 32px rgba(20, 20, 22, 0.16);
-  color: #171719;
+.portfolio-insight-tooltip__card p {
+  margin: 0;
+  padding: 10px 10px 8px;
+  color: var(--ui-copy);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.6;
 }
 
-body.light-mode .portfolio-insight-tooltip__media {
-  border-bottom-color: rgba(15, 15, 17, 0.08);
-  background: #e8e8e8;
+.portfolio-insight-tooltip__card small {
+  margin: 2px 10px 0;
+  padding: 9px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-muted);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1.45;
 }
 
-body.light-mode .portfolio-insight-tooltip__body strong {
-  color: #202023;
+.portfolio-insight-tooltip__card small :is(span, i) {
+  color: inherit;
 }
 
-body.light-mode .portfolio-insight-tooltip__body p {
-  color: #626266;
+.portfolio-insight-tooltip__card small i {
+  display: none;
+  font-size: 0.68rem;
 }
 
-@media (max-width: 600px) {
+.portfolio-insight-tooltip.is-link .portfolio-insight-tooltip__card small i {
+  display: block;
+}
+
+/* Pessoas: retrato pequeno e inteiro ao lado do nome, sem cortar o rosto. */
+.portfolio-insight-tooltip.is-person .portfolio-insight-tooltip__card {
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+}
+
+.portfolio-insight-tooltip.is-person .portfolio-insight-tooltip__media {
+  width: 64px;
+  aspect-ratio: 1;
+}
+
+.portfolio-insight-tooltip.is-person .portfolio-insight-tooltip__head {
+  padding: 0 10px 0 14px;
+}
+
+.portfolio-insight-tooltip.is-person .portfolio-insight-tooltip__card > :is(p, small) {
+  grid-column: 1 / -1;
+}
+
+.portfolio-insight-tooltip.is-person .portfolio-insight-tooltip__card p {
+  padding-top: 14px;
+}
+
+body.light-mode .portfolio-insight-tooltip__card {
+  box-shadow: 0 24px 56px -14px rgba(20, 20, 22, 0.3), 0 4px 14px rgba(20, 20, 22, 0.08);
+}
+
+/* Tela baixa: a foto larga faria o cartão tapar o próprio nome, então ela fica pequena, ao lado. */
+@media (max-height: 740px) {
+  .portfolio-insight-tooltip:not(.is-person) .portfolio-insight-tooltip__card {
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .portfolio-insight-tooltip:not(.is-person) .portfolio-insight-tooltip__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .portfolio-insight-tooltip:not(.is-person) .portfolio-insight-tooltip__head {
+    padding: 0 10px 0 14px;
+  }
+
+  .portfolio-insight-tooltip:not(.is-person) .portfolio-insight-tooltip__card > :is(p, small) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Celular deitado: mais largo do que alto, com o texto todo ao lado da foto. */
+@media (max-height: 520px) and (min-width: 560px) {
   .portfolio-insight-tooltip {
-    width: min(274px, calc(100vw - 24px));
+    width: min(540px, calc(100vw - 24px));
   }
 
-  .portfolio-insight-tooltip__media {
-    height: 128px;
+  .portfolio-insight-tooltip.is-visible .portfolio-insight-tooltip__card {
+    align-items: start;
   }
 
-  .portfolio-insight-tooltip__body {
-    padding: 14px 15px 16px;
+  .portfolio-insight-tooltip .portfolio-insight-tooltip__media {
+    grid-row: span 2;
+  }
+
+  .portfolio-insight-tooltip .portfolio-insight-tooltip__card > .portfolio-insight-tooltip__head {
+    padding-top: 4px;
+  }
+
+  .portfolio-insight-tooltip:is(.is-person, :not(.is-person)) .portfolio-insight-tooltip__card > p {
+    grid-column: 2;
+    padding: 6px 10px 6px 14px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .portfolio-insight-tooltip__card small {
+    padding: 6px 0 2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-insight-tooltip {
-    transition-duration: 0.01ms !important;
+  .insight-trigger,
+  .portfolio-insight-tooltip.is-gliding {
+    transition: none;
+  }
+
+  .portfolio-insight-tooltip .portfolio-insight-tooltip__card {
+    transform: none !important;
+    transition: opacity 140ms ease !important;
   }
 }
 

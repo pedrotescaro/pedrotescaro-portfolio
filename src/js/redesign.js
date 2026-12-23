@@ -1470,6 +1470,7 @@
     let autoplayTimer = null;
     let pointerPaused = false;
     let focusPaused = false;
+    let readingPaused = false;
     let keyboardMode = false;
     let paginationButtons = [];
     let sectionInView = !('IntersectionObserver' in window);
@@ -1533,7 +1534,7 @@
     };
 
     const syncAutoplayIndicatorState = () => {
-      const isPaused = pointerPaused || focusPaused || document.hidden || !sectionInView;
+      const isPaused = pointerPaused || focusPaused || readingPaused || document.hidden || !sectionInView;
       section.classList.toggle('is-community-autoplay-paused', isPaused);
     };
 
@@ -1581,7 +1582,7 @@
     const scheduleAutoplay = () => {
       stopAutoplay();
       syncAutoplayIndicatorState();
-      if (pointerPaused || focusPaused || document.hidden || !sectionInView) return;
+      if (pointerPaused || focusPaused || readingPaused || document.hidden || !sectionInView) return;
 
       restartActiveIndicatorAnimation();
 
@@ -1751,6 +1752,12 @@
       stopAutoplay();
       syncAutoplayIndicatorState();
     }, { passive: true });
+
+    // O slide não troca enquanto a pessoa lê o pop-up de um nome.
+    document.addEventListener('site-insight-change', (event) => {
+      readingPaused = event.detail.open;
+      scheduleAutoplay();
+    });
 
     const resumeAfterPointer = () => {
       if (!pointerPaused) return;
