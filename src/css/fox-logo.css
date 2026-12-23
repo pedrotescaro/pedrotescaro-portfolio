@@ -1,0 +1,135 @@
+/* Logo da raposa em vetor. A cor vem de currentColor, então o mesmo SVG serve aos dois temas. */
+.fox {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+
+/* Versão do cabeçalho: traço reforçado para acompanhar o peso do nome em tamanho pequeno. */
+.hero-header__brand-mark .fox {
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+/* Tela de loading */
+.loading-screen {
+  --loader-bg: #090909;
+  --loader-ink: #f5f5f5;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+html[data-theme="light"] .loading-screen {
+  --loader-bg: #f4f4f2;
+  --loader-ink: #141416;
+}
+
+.loading-screen.is-leaving {
+  pointer-events: none;
+}
+
+.loader__cover,
+.loader__portal {
+  position: absolute;
+  inset: 0;
+}
+
+.loader__cover {
+  background: var(--loader-bg);
+}
+
+/* Só aparece na saída: é o contorno da raposa recortado em tela cheia, para crescer sem perder nitidez. */
+.loader__portal {
+  background: var(--loader-ink);
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
+
+.loader__mark {
+  position: relative;
+  display: block;
+  width: clamp(132px, 22vmin, 208px);
+  aspect-ratio: 1;
+  color: var(--loader-ink);
+  transform-origin: 50% 53.333%;
+}
+
+/* Silhueta apagada: aparece na hora, enquanto a página monta, e o traço passa por cima dela. */
+.loader__ghost {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  opacity: 0.1;
+}
+
+/* Traços largos usados como máscara: ao correr, revelam o logo como se fosse desenhado. */
+.fox-pen {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 18;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fox-pen {
+    stroke-dasharray: 1.02;
+  }
+
+  .fox-pen {
+    stroke-dashoffset: 1.02;
+  }
+
+  .loader__ghost {
+    animation: fox-ghost 900ms ease-in-out infinite alternate;
+  }
+
+  /* .is-drawing entra quando o navegador termina de montar a página, para o traço correr liso. */
+  .loading-screen.is-drawing .fox-pen--outline {
+    animation: fox-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .loading-screen.is-drawing .fox-pen--eyes {
+    animation: fox-draw 380ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
+  }
+
+  .loading-screen.is-leaving .fox__outline,
+  .loading-screen.is-leaving .loader__ghost {
+    visibility: hidden;
+  }
+
+  /* Conexão lenta: o logo respira até a página ficar pronta. */
+  .loading-screen.is-waiting .loader__mark {
+    animation: fox-breathe 1200ms ease-in-out 200ms infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen {
+    transition: opacity 200ms ease-out;
+  }
+
+  .loading-screen.is-leaving {
+    opacity: 0;
+  }
+}
+
+@keyframes fox-draw {
+  from { stroke-dashoffset: 1.02; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fox-ghost {
+  from { opacity: 0.07; }
+  to { opacity: 0.16; }
+}
+
+@keyframes fox-breathe {
+  from { opacity: 1; }
+  to { opacity: 0.4; }
+}

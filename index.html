@@ -8,7 +8,8 @@
         content="Portfólio de Pedro Tescaro, Desenvolvedor Fullstack especializado em HTML, CSS, JavaScript, React, Flutter, Dart, Python, Java e Node.js. Certificado em AWS, Google Cloud e IBM AI. Confira meus projetos e habilidades técnicas." />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" id="theme-color" content="#0c0c0d" />
-    <link rel="icon" id="theme-favicon" href="./src/imagens/header-logo-dark.png" type="image/png" />
+    <link rel="icon" id="theme-favicon" href="./src/imagens/fox-favicon-dark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./src/imagens/fox-touch-icon.png" />
     <link rel="preload" as="image" href="./src/imagens/hero-profile-test.jpg" />
     <script>
         (() => {
@@ -36,16 +37,38 @@
 
             const favicon = document.querySelector('#theme-favicon');
             const themeColor = document.querySelector('#theme-color');
-            if (favicon) favicon.href = `./src/imagens/header-logo-${theme}.png`;
+            if (favicon) favicon.href = `./src/imagens/fox-favicon-${theme}.svg`;
             if (themeColor) themeColor.content = theme === 'light' ? '#f4f4f2' : '#0c0c0d';
         })();
     </script>
-    <link rel="stylesheet" href="./src/css/reset.css?v=20261202l" />
-    <link rel="stylesheet" href="./src/css/estilos.css?v=20261202l" />
-    <link rel="stylesheet" href="./src/css/responsivo.css?v=20261202l" />
-    <link rel="stylesheet" href="./src/css/redesign.css?v=20261202l" />
-    <link rel="stylesheet" href="./src/css/tooltip-card.css?v=20261202l" />
+    <link rel="stylesheet" href="./src/css/reset.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/estilos.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/responsivo.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/redesign.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/tooltip-card.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/fox-logo.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/hero.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/tema.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/menu.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/motion.css?v=20261223zr" />
+    <link rel="stylesheet" href="./src/css/padrao.css?v=20261223zr" />
     <title>Pedro Tescaro - Desenvolvedor Fullstack</title>
+
+    <!-- Prévia do link no WhatsApp, LinkedIn, Discord e X -->
+    <link rel="canonical" href="https://pedrotescaroportfolio.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Pedro Tescaro" />
+    <meta property="og:title" content="Pedro Tescaro · Desenvolvedor Full Stack" />
+    <meta property="og:description" content="Heal+, Stacklyst, Fonema e outros produtos web e mobile, do banco de dados à interface." />
+    <meta property="og:url" content="https://pedrotescaroportfolio.vercel.app/" />
+    <meta property="og:image" content="https://pedrotescaroportfolio.vercel.app/src/imagens/previa-link.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de raposa ao lado do nome Pedro Tescaro, desenvolvedor full stack" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -62,29 +85,30 @@
     <script>
         document.body.classList.toggle('light-mode', document.documentElement.dataset.theme === 'light');
     </script>
-    <!-- Loading Screen -->
-    <div class="loading-screen">
-        <div class="loading-container">
-            <div class="loading-logo">
-                <span class="loading-logo__mark" role="img" aria-label="Logo de Pedro Tescaro">
-                    <img class="theme-logo theme-logo--dark" src="./src/imagens/header-logo-dark.png"
-                        alt="" />
-                    <img class="theme-logo theme-logo--light" src="./src/imagens/header-logo-light.png"
-                        alt="" />
-                </span>
-                <div class="loading-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-            <div class="loading-progress">
-                <div class="progress-fill"></div>
-            </div>
-        </div>
+    <!-- Loading: a raposa é desenhada em traço e vira o portal que revela o site -->
+    <div class="loading-screen" role="status" aria-label="Pedro Tescaro">
+        <span class="loader__cover" aria-hidden="true"></span>
+        <span class="loader__portal" aria-hidden="true"></span>
+        <span class="loader__mark" aria-hidden="true">
+            <span class="loader__ghost">
+                <svg class="fox" viewBox="0 0 120 120" focusable="false"><use href="#fox-outline" /><use href="#fox-eyes" /></svg>
+            </span>
+            <svg class="fox" viewBox="0 0 120 120" focusable="false">
+                <mask id="fox-pen-outline" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="140">
+                    <path class="fox-pen fox-pen--outline" pathLength="1" d="M53 117L70 105.5L104.6 66.4L99.8 57L99.8 11.4L75.7 35L56 35" />
+                    <path class="fox-pen fox-pen--outline" pathLength="1" d="M67 117L50 105.5L15.4 66.4L20.2 57L20.2 11.4L44.3 35L64 35" />
+                </mask>
+                <mask id="fox-pen-eyes" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="140">
+                    <path class="fox-pen fox-pen--eyes" pathLength="1" d="M85 36Q94 45 98.6 59.5C87 60.5 75.5 66 73.6 76.5L66 112" />
+                    <path class="fox-pen fox-pen--eyes" pathLength="1" d="M35 36Q26 45 21.4 59.5C33 60.5 44.5 66 46.4 76.5L54 112" />
+                </mask>
+                <g class="fox__outline" mask="url(#fox-pen-outline)"><path id="fox-outline" fill-rule="evenodd" d="M74.1 31.3L103.8 2L103.8 56.2L109.2 67L71.6 104.2L67.2 113L60 118.2L52.8 113L48.4 104.2L10.8 67L16.2 56.2L16.2 2L45.9 31.3ZM77.2 38.8L95.9 20.4L95.9 58L99.9 65.7L65.9 99.3L64.2 106.8L60 106.8L55.8 106.8L54.1 99.3L20.1 65.7L24.1 58L24.1 20.4L42.8 38.8Z" /></g>
+                <g mask="url(#fox-pen-eyes)"><path id="fox-eyes" d="M23 46.5L34.4 37.2Q26.6 46.2 23.8 57.4C35.5 58 47 63.6 49.6 75.5L56.3 107.5L48 100L45.2 90.6L42.4 76.4C39.4 71.6 31 66 22 61.6L19 66L18 60L20 44ZM97 46.5L85.6 37.2Q93.4 46.2 96.2 57.4C84.5 58 73 63.6 70.4 75.5L63.7 107.5L72 100L74.8 90.6L77.6 76.4C80.6 71.6 89 66 98 61.6L101 66L102 60L100 44Z" /></g>
+            </svg>
+        </span>
     </div>
 
-    <!-- Rastro luminoso do cursor -->
+    <!-- Rastro do cursor -->
     <canvas class="cursor-trail" id="cursor-trail" aria-hidden="true"></canvas>
 
     <nav class="section-dots" aria-label="Indicador de seções">
@@ -108,29 +132,36 @@
                         <a class="hero-header__brand" href="#inicio" aria-label="Voltar ao início">
                             <span>pedrotescaro</span>
                             <span class="hero-header__brand-mark" aria-hidden="true">
-                                <img class="theme-logo theme-logo--dark" src="./src/imagens/header-logo-dark.png" alt="" />
-                                <img class="theme-logo theme-logo--light" src="./src/imagens/header-logo-light.png" alt="" />
+                                <svg class="fox" viewBox="0 0 120 120" focusable="false">
+                                    <path fill-rule="evenodd" d="M74.1 31.3L103.8 2L103.8 56.2L109.2 67L71.6 104.2L67.2 113L60 118.2L52.8 113L48.4 104.2L10.8 67L16.2 56.2L16.2 2L45.9 31.3ZM77.2 38.8L95.9 20.4L95.9 58L99.9 65.7L65.9 99.3L64.2 106.8L60 106.8L55.8 106.8L54.1 99.3L20.1 65.7L24.1 58L24.1 20.4L42.8 38.8Z" />
+                                    <path d="M23 46.5L34.4 37.2Q26.6 46.2 23.8 57.4C35.5 58 47 63.6 49.6 75.5L56.3 107.5L48 100L45.2 90.6L42.4 76.4C39.4 71.6 31 66 22 61.6L19 66L18 60L20 44ZM97 46.5L85.6 37.2Q93.4 46.2 96.2 57.4C84.5 58 73 63.6 70.4 75.5L63.7 107.5L72 100L74.8 90.6L77.6 76.4C80.6 71.6 89 66 98 61.6L101 66L102 60L100 44Z" />
+                                </svg>
                             </span>
                         </a>
-                        <button class="hero-header__language-toggle" type="button" data-language-toggle
+                        <button class="hero-header__control hero-header__language-toggle" type="button" data-language-toggle
                             aria-label="Switch to English">
-                            <img class="language-toggle__flag" data-language-flag src="./src/imagens/flag-br.png"
-                                alt="" width="20" height="20" aria-hidden="true" />
-                            <span class="language-toggle__code" data-language-code>BR</span>
-                            <i class="fa-solid fa-chevron-down language-toggle__chevron" aria-hidden="true"></i>
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                            <span class="hero-header__language-code" data-language-code>PT</span>
                             <span class="hero-header__tooltip" data-language-tooltip>English</span>
                         </button>
-                        <button class="hero-header__effect-toggle hero-header__theme-toggle" type="button"
+                        <button class="hero-header__control hero-header__theme-toggle" type="button"
                             aria-label="Ativar modo claro" aria-pressed="false" data-theme-toggle>
-                            <span class="theme-toggle__icons" aria-hidden="true">
-                                <i class="fa-solid fa-moon theme-toggle__moon"></i>
-                                <i class="fa-solid fa-sun theme-toggle__sun"></i>
-                            </span>
+                            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <mask id="theme-icon-moon">
+                                    <rect width="24" height="24" fill="#fff" />
+                                    <circle class="theme-icon__bite" cx="17.4" cy="7" r="7.6" />
+                                </mask>
+                                <g mask="url(#theme-icon-moon)">
+                                    <circle class="theme-icon__core" cx="12" cy="12" r="9.4" />
+                                </g>
+                                <path class="theme-icon__rays" d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.65 4.65l1.84 1.84M17.51 17.51l1.84 1.84M4.65 19.35l1.84-1.84M17.51 6.49l1.84-1.84" />
+                            </svg>
                             <span class="hero-header__tooltip" data-theme-tooltip>Modo claro</span>
                         </button>
                     </div>
 
                     <nav class="menu hero-header__nav" aria-label="Navegação principal">
+                        <span class="hero-header__nav-pill" aria-hidden="true" data-nav-pill></span>
                         <ul>
                             <li><a href="#inicio" aria-label="Início"><i class="fa-solid fa-house"></i><span class="hero-header__tooltip">Início</span></a></li>
                             <li><a href="#sobre-mim" aria-label="Sobre mim"><i class="fa-solid fa-circle-info"></i><span class="hero-header__tooltip">Sobre mim</span></a></li>
@@ -143,33 +174,31 @@
                         </ul>
                     </nav>
 
-                    <button class="hero-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"
+                    <button class="hero-header__control hero-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"
                         aria-controls="hero-mobile-menu" data-menu-toggle>
-                        <span></span><span></span><span></span>
+                        <span></span><span></span>
                     </button>
                 </div>
             </header>
 
             <div class="hero-mobile-menu" id="hero-mobile-menu" data-mobile-menu>
-                <p class="hero-mobile-menu__eyebrow">Navegação</p>
-                <nav class="hero-mobile-menu__nav" aria-label="Menu">
-                    <a href="#inicio">Início</a>
-                    <a href="#sobre-mim">Sobre mim</a>
-                    <a href="#hard-skills">Ferramentas &amp; Software</a>
-                    <a href="#experiencia">Experiência</a>
-                    <a href="#projetos">Projetos</a>
-                    <a href="#educacao">Formação</a>
-                    <a href="#comunidade">Comunidade</a>
-                    <a href="#contato">Contato</a>
-                </nav>
-                <div class="hero-mobile-menu__footer">
-                    <p class="hero-mobile-menu__label">Vamos conversar?</p>
-                    <a class="hero-mobile-menu__email" href="mailto:pedroatescaro@gmail.com">pedroatescaro@gmail.com</a>
-                    <div class="hero-mobile-menu__social">
-                        <a href="https://github.com/pedrotescaro" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                        <a href="https://www.linkedin.com/in/pedrotescaro/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-                        <a href="https://www.instagram.com/tescpedro" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-                        <a href="https://wa.me/5511972015304" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                <div class="hero-mobile-menu__sheet">
+                    <nav class="hero-mobile-menu__nav" aria-label="Menu">
+                        <a href="#sobre-mim" style="--i: 0"><span>Sobre mim</span></a>
+                        <a href="#hard-skills" style="--i: 1"><span>Ferramentas</span></a>
+                        <a href="#experiencia" style="--i: 2"><span>Experiência</span></a>
+                        <a href="#projetos" style="--i: 3"><span>Projetos</span></a>
+                        <a href="#educacao" style="--i: 4"><span>Formação</span></a>
+                        <a href="#comunidade" style="--i: 5"><span>Comunidade</span></a>
+                    </nav>
+                    <div class="hero-mobile-menu__footer">
+                        <a class="hero-button hero-button--contact" href="#contato">
+                            <span class="hero-contact__text">Entre em contato</span>
+                            <span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Entre em contato</span>
+                            <span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+                        </a>
+                        <a class="hero-mobile-menu__social" href="https://github.com/pedrotescaro" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        <a class="hero-mobile-menu__social" href="https://www.linkedin.com/in/pedrotescaro/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -180,39 +209,32 @@
                         Pedro Tescaro<br><strong>Desenvolvedor Full Stack.</strong>
                     </h1>
                     <p class="first__text hero-minimal__subtitle motion-reveal">
-                        Desenvolvo experiências web, mobile e backend com foco em clareza, desempenho e impacto real.
+                        Crio sites, aplicativos e sistemas do começo ao fim: desenho a interface, construo o backend e coloco tudo no ar.
                     </p>
 
                     <div class="hero-minimal__footer motion-reveal">
                         <div class="hero-minimal__actions">
-                            <a class="hero-button hero-button--filled" href="#sobre-mim">Sobre mim</a>
-                            <a class="hero-button hero-button--outline" href="#contato">
-                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                                <span>Entre em contato</span>
+                            <a class="hero-button hero-button--filled" href="#projetos">Ver projetos</a>
+                            <a class="hero-button hero-button--contact" href="#contato">
+                                <span class="hero-contact__text">Entre em contato</span>
+                                <span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Entre em contato</span>
+                                <span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <figure class="hero-portrait motion-reveal" data-portrait
-                    aria-label="Card de perfil de Pedro Tescaro no GitHub">
+                    data-depth="./src/imagens/hero-profile-depth.webp"
+                    aria-label="Foto de perfil de Pedro Tescaro">
                     <span class="hero-portrait__glow" aria-hidden="true"></span>
                     <a class="hero-portrait__frame" href="https://github.com/pedrotescaro" target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Pedro Tescaro (@pedrotescaro) no GitHub (abre em uma nova aba)">
-                        <img class="hero-portrait__image hero-portrait__image--dark"
-                            src="./src/imagens/hero-profile-test.jpg" alt="Foto de perfil de Pedro Tescaro"
-                            draggable="false" decoding="async" fetchpriority="high" />
-                        <img class="hero-portrait__image hero-portrait__image--light"
-                            src="./src/imagens/hero-profile-test.jpg" alt="" aria-hidden="true" draggable="false"
-                            decoding="async" />
-                        <span class="hero-portrait__shade" aria-hidden="true"></span>
-                        <span class="hero-portrait__shine" aria-hidden="true"></span>
-                        <span class="hero-portrait__github" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 .7A11.3 11.3 0 0 0 8.4 22.8c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.1c-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.1c0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"></path>
-                            </svg>
-                            <span>@pedrotescaro</span>
+                        rel="noopener noreferrer" draggable="false"
+                        aria-label="Pedro Tescaro no GitHub (abre em uma nova aba)">
+                        <span class="hero-portrait__face">
+                            <img class="hero-portrait__image" src="./src/imagens/hero-profile-test.jpg"
+                                alt="Foto de perfil de Pedro Tescaro" draggable="false" decoding="async"
+                                fetchpriority="high" />
                         </span>
                     </a>
                 </figure>
@@ -226,16 +248,13 @@
 
         <section class="sobre-mim about-reference" id="sobre-mim">
             <div class="about-reference__container">
-                <header class="about-reference__heading motion-reveal">
-                    <span class="about-reference__index">01</span>
-                    <div>
-                        <h2>Sobre mim</h2>
-                        <span class="about-reference__title-line" aria-hidden="true"></span>
-                    </div>
+                <header class="section-head">
+                    <h2>Sobre mim</h2>
+                    <span class="section-head__line" aria-hidden="true"></span>
                 </header>
 
                 <div class="about-reference__grid">
-                    <div class="about-reference__content motion-reveal">
+                    <div class="about-reference__content">
                         <p>Minha trajetória une web, backend e mobile. Atualmente curso
                             Análise e Desenvolvimento de Sistemas na
                             <button class="insight-trigger" type="button" data-insight-card="fatec-ferraz"
@@ -246,10 +265,10 @@
                             maneira estruturada de resolver problemas.</p>
 
                         <p>Atuei como estagiário de desenvolvimento mobile na <strong>Éboli Tecnologia</strong>, criando
-                            interfaces e funcionalidades em Flutter para aplicações em produção. Também sou criador do
+                            interfaces e funcionalidades em Flutter para aplicações em produção. Também desenvolvo, em equipe, o
                             <strong><button class="insight-trigger" type="button" data-insight-card="heal-plus"
-                                    aria-describedby="portfolio-insight-tooltip">Heal+</button></strong>, uma solução com Inteligência Artificial para auxiliar profissionais
-                            de saúde no acompanhamento de pacientes com feridas, apresentada na
+                                    aria-describedby="portfolio-insight-tooltip">Heal+</button></strong>, uma solução que apoia profissionais de saúde no
+                            acompanhamento de pacientes com feridas. O projeto hoje tem bolsa ligada à RNP e foi apresentado na
                             <span class="about-reference__event-name"><strong>16ª
                                     <button class="insight-trigger" type="button" data-insight-card="feteps"
                                         aria-describedby="portfolio-insight-tooltip">FETEPS</button></strong></span>.</p>
@@ -270,22 +289,19 @@
                     </div>
 
                     <aside class="about-reference__cards" aria-label="Objetivos profissionais">
-                        <article class="about-reference__card motion-reveal">
-                            <span class="about-reference__card-number">01</span>
+                        <article class="about-reference__card">
                             <h3>Objetivo</h3>
                             <p>Crescer como desenvolvedor full stack e criar produtos digitais que resolvam problemas
                                 reais de ponta a ponta.</p>
                         </article>
 
-                        <article class="about-reference__card motion-reveal">
-                            <span class="about-reference__card-number">02</span>
+                        <article class="about-reference__card">
                             <h3>Foco atual</h3>
                             <p>Aprimorar mobile, backend e Inteligência Artificial, com atenção especial a produto,
                                 usabilidade e qualidade de código.</p>
                         </article>
 
-                        <article class="about-reference__card motion-reveal">
-                            <span class="about-reference__card-number">03</span>
+                        <article class="about-reference__card">
                             <h3>Próximos passos</h3>
                             <p>Aprofundar arquitetura, cloud e testes para desenvolver aplicações mais seguras,
                                 performáticas e escaláveis.</p>
@@ -405,16 +421,13 @@
 
         <section class="toolkit-reference" id="hard-skills" data-toolkit>
             <div class="toolkit-reference__shell">
-                <header class="toolkit-reference__heading motion-reveal">
-                    <span class="toolkit-reference__index">02</span>
-                    <div>
-                        <h2>Ferramentas &amp; Software</h2>
-                        <span class="toolkit-reference__title-line" aria-hidden="true"></span>
-                        <p>O ambiente que uso em projetos web, mobile, backend, dados e desenvolvimento de jogos.</p>
-                    </div>
+                <header class="section-head">
+                    <h2>Ferramentas &amp; Software</h2>
+                    <span class="section-head__line" aria-hidden="true"></span>
+                    <p>O ambiente que uso em projetos web, mobile, backend, dados e desenvolvimento de jogos.</p>
                 </header>
 
-                <div class="toolkit-tabbar motion-reveal">
+                <div class="toolkit-tabbar">
                     <button class="toolkit-arrow toolkit-arrow--prev" type="button" aria-label="Categoria anterior"
                         data-toolkit-prev>
                         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
@@ -442,12 +455,12 @@
                     </button>
                 </div>
 
-                <div class="toolkit-reference__navigator motion-reveal">
+                <div class="toolkit-reference__navigator">
                     <div class="toolkit-viewport" data-toolkit-viewport>
                         <div class="toolkit-track" data-toolkit-track>
                             <div class="toolkit-panel is-active" id="toolkit-panel-software" role="tabpanel"
                                 aria-labelledby="toolkit-tab-software" data-toolkit-panel="software">
-                                <h3>// Aplicativos presentes no meu fluxo de desenvolvimento</h3>
+                                <h3>Aplicativos presentes no meu fluxo de desenvolvimento</h3>
                                 <div class="toolkit-grid" data-toolkit-marquee>
                                     <article class="toolkit-card toolkit-card--featured">
                                         <span class="toolkit-card__icon toolkit-card__icon--brand toolkit-card__icon--wide">
@@ -494,6 +507,14 @@
                                         <div><span class="toolkit-card__label">ai.assistant</span><h4>Claude</h4></div>
                                     </article>
                                     <article class="toolkit-card">
+                                        <span class="toolkit-card__icon toolkit-card__icon--brand">
+                                            <img class="toolkit-card__brand-logo toolkit-card__brand-logo--claude-code"
+                                                src="./src/imagens/claude-code.svg" alt=""
+                                                aria-hidden="true" loading="lazy" decoding="async" />
+                                        </span>
+                                        <div><span class="toolkit-card__label">claude --code</span><h4>Claude Code</h4></div>
+                                    </article>
+                                    <article class="toolkit-card">
                                         <span class="toolkit-card__icon"><i class="fa-brands fa-github"></i></span>
                                         <div><span class="toolkit-card__label">repositories.gui</span><h4>GitHub Desktop</h4></div>
                                     </article>
@@ -508,7 +529,7 @@
                                 aria-labelledby="toolkit-tab-tools" data-toolkit-panel="tools" aria-hidden="true">
                                 <div class="toolkit-groups">
                                     <section class="toolkit-group" aria-labelledby="toolkit-tools-code">
-                                        <h3 id="toolkit-tools-code">// C&oacute;digo</h3>
+                                        <h3 id="toolkit-tools-code">C&oacute;digo</h3>
                                         <div class="toolkit-grid" data-toolkit-marquee>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-vscode-plain colored"></i></span>
@@ -517,18 +538,10 @@
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon toolkit-card__icon--brand">
                                                     <img class="toolkit-card__brand-logo toolkit-card__brand-logo--antigravity"
-                                                        src="./src/imagens/antigravity-official.png" alt=""
+                                                        src="./src/imagens/antigravity-official.webp" alt=""
                                                         aria-hidden="true" loading="lazy" decoding="async" />
                                                 </span>
                                                 <div><span class="toolkit-card__label">/* ai assistant */</span><h4>Antigravity</h4></div>
-                                            </article>
-                                            <article class="toolkit-card">
-                                                <span class="toolkit-card__icon toolkit-card__icon--brand">
-                                                    <img class="toolkit-card__brand-logo toolkit-card__brand-logo--claude"
-                                                        src="https://cdn.simpleicons.org/claude/D97757" alt=""
-                                                        aria-hidden="true" loading="lazy" decoding="async" />
-                                                </span>
-                                                <div><span class="toolkit-card__label">claude --code</span><h4>Claude Code</h4></div>
                                             </article>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-git-plain colored"></i></span>
@@ -553,7 +566,7 @@
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon toolkit-card__icon--brand">
                                                     <img class="toolkit-card__brand-logo toolkit-card__brand-logo--colab"
-                                                        src="./src/imagens/google-colab.png" alt=""
+                                                        src="./src/imagens/google-colab.webp" alt=""
                                                         aria-hidden="true" loading="lazy" decoding="async" />
                                                 </span>
                                                 <div><span class="toolkit-card__label">python.notebook()</span><h4>Google Colab</h4></div>
@@ -562,7 +575,7 @@
                                     </section>
 
                                     <section class="toolkit-group" aria-labelledby="toolkit-tools-design">
-                                        <h3 id="toolkit-tools-design">// Design</h3>
+                                        <h3 id="toolkit-tools-design">Design</h3>
                                         <div class="toolkit-grid" data-toolkit-marquee>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-figma-plain colored"></i></span>
@@ -604,7 +617,7 @@
                                     </section>
 
                                     <section class="toolkit-group" aria-labelledby="toolkit-tools-other">
-                                        <h3 id="toolkit-tools-other">// Outros</h3>
+                                        <h3 id="toolkit-tools-other">Outros</h3>
                                         <div class="toolkit-grid" data-toolkit-marquee>
                                             <article class="toolkit-card">
                                                 <span class="toolkit-card__icon"><i class="devicon-flutter-plain colored"></i></span>
@@ -641,10 +654,10 @@
 
                             <div class="toolkit-panel toolkit-panel--languages" id="toolkit-panel-languages" role="tabpanel"
                                 aria-labelledby="toolkit-tab-languages" data-toolkit-panel="languages" aria-hidden="true">
-                                <h3>// Linguagens e base web presentes nos meus projetos</h3>
+                                <h3>Linguagens e base web presentes nos meus projetos</h3>
                                 <div class="toolkit-groups toolkit-groups--languages">
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-frontend">
-                                        <h3 id="toolkit-languages-frontend">// Frontend Web</h3>
+                                        <h3 id="toolkit-languages-frontend">Frontend Web</h3>
                                         <div class="toolkit-grid toolkit-grid--languages" data-toolkit-marquee>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-html5-plain colored"></i></span><div><h4>HTML5</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-css3-plain colored"></i></span><div><h4>CSS3</h4></div></article>
@@ -659,7 +672,7 @@
                                     </section>
 
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-backend">
-                                        <h3 id="toolkit-languages-backend">// Backend</h3>
+                                        <h3 id="toolkit-languages-backend">Backend</h3>
                                         <div class="toolkit-grid toolkit-grid--languages" data-toolkit-marquee>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-python-plain colored"></i></span><div><h4>Python</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-java-plain colored"></i></span><div><h4>Java</h4></div></article>
@@ -672,7 +685,7 @@
                                     </section>
 
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-database">
-                                        <h3 id="toolkit-languages-database">// Banco de Dados</h3>
+                                        <h3 id="toolkit-languages-database">Banco de Dados</h3>
                                         <div class="toolkit-grid toolkit-grid--languages" data-toolkit-marquee>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-postgresql-plain colored"></i></span><div><h4>PostgreSQL</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-mongodb-plain colored"></i></span><div><h4>MongoDB</h4></div></article>
@@ -684,7 +697,7 @@
                                     </section>
 
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-ai">
-                                        <h3 id="toolkit-languages-ai">// IA &amp; Vis&atilde;o Computacional</h3>
+                                        <h3 id="toolkit-languages-ai">IA &amp; Vis&atilde;o Computacional</h3>
                                         <div class="toolkit-grid toolkit-grid--languages">
                                             <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--pytorch" src="https://cdn.simpleicons.org/pytorch" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>PyTorch</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-tensorflow-original colored"></i></span><div><h4>TensorFlow</h4></div></article>
@@ -694,7 +707,7 @@
                                     </section>
 
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-mobile">
-                                        <h3 id="toolkit-languages-mobile">// Desenvolvimento Mobile</h3>
+                                        <h3 id="toolkit-languages-mobile">Desenvolvimento Mobile</h3>
                                         <div class="toolkit-grid toolkit-grid--languages">
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-dart-plain colored"></i></span><div><h4>Dart</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-kotlin-plain colored"></i></span><div><h4>Kotlin</h4></div></article>
@@ -702,7 +715,7 @@
                                     </section>
 
                                     <section class="toolkit-group toolkit-group--language" aria-labelledby="toolkit-languages-games">
-                                        <h3 id="toolkit-languages-games">// Sistemas &amp; Jogos</h3>
+                                        <h3 id="toolkit-languages-games">Sistemas &amp; Jogos</h3>
                                         <div class="toolkit-grid toolkit-grid--languages">
                                             <article class="toolkit-card"><span class="toolkit-card__icon"><i class="devicon-c-plain colored"></i></span><div><h4>C</h4></div></article>
                                             <article class="toolkit-card"><span class="toolkit-card__icon toolkit-card__icon--brand"><img class="toolkit-card__brand-logo toolkit-card__brand-logo--gamemaker" src="./src/imagens/gamemaker.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span><div><h4>GML</h4></div></article>
@@ -719,56 +732,59 @@
         <!-- Formacao e Certificacoes -->
         <section class="formation-showcase" id="educacao" aria-labelledby="formation-title">
             <div class="formation-shell">
-                <header class="formation-hero about-reference__heading">
-                    <span class="about-reference__index">05</span>
-                    <div class="formation-hero__copy">
-                        <h2 id="formation-title">Formação</h2>
-                        <span class="about-reference__title-line" aria-hidden="true"></span>
-                    </div>
+                <header class="section-head">
+                    <h2 id="formation-title">Formação</h2>
+                    <span class="section-head__line" aria-hidden="true"></span>
+                    <p>Minha formação reúne tecnologia, automação industrial e
+                        desenvolvimento de software em uma trajetória de aprendizado contínuo.</p>
                 </header>
-                <p class="formation-hero__intro">Minha formação reúne tecnologia, automação industrial e
-                    desenvolvimento de software em uma trajetória de aprendizado contínuo.</p>
 
                 <div class="formation-layout">
                     <div class="formation-column formation-column-education">
                         <div class="formation-list">
                             <article class="formation-item">
-                                <span class="formation-item-marker" aria-hidden="true"></span>
-                                <span class="formation-item-index" aria-hidden="true">01</span>
-                                <div class="formation-item-meta">
-                                    <time class="formation-item-period">2024 — 2026</time>
-                                    <span class="formation-chip formation-chip-active">Em curso</span>
+                                <div class="formation-item-aside">
+                                    <span class="formation-item-logo"><img src="./src/imagens/CPS.png"
+                                        alt="Logo do Centro Paula Souza" width="96" height="96" loading="lazy" decoding="async"></span>
+                                    <div class="formation-item-meta">
+                                        <time class="formation-item-period">2024 — 2026</time>
+                                        <span class="formation-chip formation-chip-active">Em curso</span>
+                                    </div>
                                 </div>
                                 <div class="formation-item-copy">
-                                    <h4>CST em Análise e Desenvolvimento de Sistemas</h4>
+                                    <h3>CST em Análise e Desenvolvimento de Sistemas</h3>
                                     <p><button class="insight-trigger" type="button" data-insight-card="fatec-ferraz"
                                             aria-describedby="portfolio-insight-tooltip">FATEC — Faculdade de Tecnologia de Ferraz de Vasconcelos</button></p>
                                 </div>
                             </article>
 
                             <article class="formation-item">
-                                <span class="formation-item-marker" aria-hidden="true"></span>
-                                <span class="formation-item-index" aria-hidden="true">02</span>
-                                <div class="formation-item-meta">
-                <time class="formation-item-period">2021 — 2023</time>
-                                    <span class="formation-chip formation-chip-done">Concluído</span>
+                                <div class="formation-item-aside">
+                                    <span class="formation-item-logo formation-item-logo--ifsp"><img src="./src/imagens/Marca_IFSP_2015_SZN-05.webp"
+                                        alt="Logo do IFSP Campus Suzano" width="96" height="96" loading="lazy" decoding="async"></span>
+                                    <div class="formation-item-meta">
+                                        <time class="formation-item-period">2021 — 2023</time>
+                                        <span class="formation-chip formation-chip-done">Concluído</span>
+                                    </div>
                                 </div>
                                 <div class="formation-item-copy">
-                                    <h4>Ensino Médio integrado ao Técnico em Automação Industrial</h4>
+                                    <h3>Ensino Médio integrado ao Técnico em Automação Industrial</h3>
                                     <p><button class="insight-trigger" type="button" data-insight-card="ifsp-suzano"
                                             aria-describedby="portfolio-insight-tooltip">IFSP — Instituto Federal de São Paulo, Campus Suzano</button></p>
                                 </div>
                             </article>
 
                             <article class="formation-item">
-                                <span class="formation-item-marker" aria-hidden="true"></span>
-                                <span class="formation-item-index" aria-hidden="true">03</span>
-                                <div class="formation-item-meta">
-                                    <time class="formation-item-period">set 2019 — fev 2020</time>
-                                    <span class="formation-chip formation-chip-done">Concluído</span>
+                                <div class="formation-item-aside">
+                                    <span class="formation-item-logo formation-item-logo--mega"><img src="./src/imagens/mega-escola.svg"
+                                        alt="Logo do Instituto MEGA Escola" width="96" height="96" loading="lazy" decoding="async"></span>
+                                    <div class="formation-item-meta">
+                                        <time class="formation-item-period">set 2019 — fev 2020</time>
+                                        <span class="formation-chip formation-chip-done">Concluído</span>
+                                    </div>
                                 </div>
                                 <div class="formation-item-copy">
-                                    <h4>Curso de Informática, Desenvolvimento de Games e Aplicativos</h4>
+                                    <h3>Curso de Informática, Desenvolvimento de Games e Aplicativos</h3>
                                     <p>Instituto MEGA Escola — Nível de formação 8</p>
                                 </div>
                             </article>
@@ -776,18 +792,44 @@
                     </div>
 
                     <div class="formation-column formation-column-certifications">
-                        <div class="formation-heading about-reference__heading">
-                            <div>
-                                <h3>Certificações</h3>
-                                <span class="about-reference__title-line" aria-hidden="true"></span>
+                        <h3 class="section-subtitle">Certificações</h3>
+
+                        <article class="formation-feature">
+                            <div class="formation-feature__copy">
+                                <p class="formation-feature__label">Certificado de inglês · Julho de 2023</p>
+                                <h4>B2 First (FCE)</h4>
+                                <p class="formation-feature__text">Passei no exame de Cambridge que avalia leitura,
+                                    escrita, escuta, fala e uso do inglês. Com o nível B2, consigo trabalhar, estudar e
+                                    conversar no idioma com independência.</p>
+                                <div class="formation-feature__level" role="img"
+                                    aria-label="Nível B2, usuário independente, no Quadro Europeu de Línguas, que vai de A1 a C2">
+                                    <ol class="formation-feature__scale" aria-hidden="true">
+                                        <li class="is-reached"><i></i><span>A1</span></li>
+                                        <li class="is-reached"><i></i><span>A2</span></li>
+                                        <li class="is-reached"><i></i><span>B1</span></li>
+                                        <li class="is-reached is-current"><i></i><span>B2</span></li>
+                                        <li><i></i><span>C1</span></li>
+                                        <li><i></i><span>C2</span></li>
+                                    </ol>
+                                </div>
+                                <a class="formation-feature__link"
+                                    href="https://www.linkedin.com/in/pedrotescaro/details/certifications/"
+                                    target="_blank" rel="noopener noreferrer">Ver no LinkedIn <i
+                                        class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                             </div>
-                        </div>
+
+                            <a class="formation-feature__document" href="./src/imagens/certificado-cambridge-b2.webp"
+                                target="_blank" rel="noopener noreferrer">
+                                <img class="formation-feature__image" src="./src/imagens/certificado-cambridge-b2.webp"
+                                    alt="Certificado First Certificate in English, nível B2, de Pedro Antonio Silvestre Tescaro"
+                                    width="565" height="800" loading="lazy" decoding="async">
+                            </a>
+                        </article>
 
                         <div class="formation-badges" data-cert-carousel aria-roledescription="carrossel"
                             aria-label="Certificações">
                             <a class="formation-badge-card" href="https://www.credly.com/users/pedro-tescaro"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="formation-badge-index" aria-hidden="true">01</span>
                                 <img src="./src/imagens/badges/artificial-intelligence-fundamentals.png"
                                     alt="Badge Artificial Intelligence Fundamentals" loading="lazy" decoding="async" />
                                 <div class="formation-badge-copy">
@@ -800,12 +842,11 @@
 
                             <a class="formation-badge-card" href="https://www.credly.com/users/pedro-tescaro"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="formation-badge-index" aria-hidden="true">02</span>
                                 <img src="./src/imagens/badges/aws-academy-graduate-cloud-foundations-training-bad.png"
                                     alt="Badge AWS Academy Graduate Cloud Foundations" loading="lazy" decoding="async" />
                                 <div class="formation-badge-copy">
                                     <p>AWS Academy</p>
-                                    <h4>AWS Academy Graduate — Cloud Foundations</h4>
+                                    <h4>AWS Academy Graduate&nbsp;— Cloud Foundations</h4>
                                 </div>
                                 <i class="fa-solid fa-arrow-up-right-from-square formation-badge-arrow"
                                     aria-hidden="true"></i>
@@ -813,7 +854,6 @@
 
                             <a class="formation-badge-card" href="https://www.credly.com/users/pedro-tescaro"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="formation-badge-index" aria-hidden="true">03</span>
                                 <img src="./src/imagens/badges/ccna-introduction-to-networks.png"
                                     alt="Badge CCNA Introduction to Networks" loading="lazy" decoding="async" />
                                 <div class="formation-badge-copy">
@@ -826,7 +866,6 @@
 
                             <a class="formation-badge-card" href="https://www.credly.com/users/pedro-tescaro"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="formation-badge-index" aria-hidden="true">04</span>
                                 <img src="./src/imagens/badges/ccna-switching-routing-wireless-essentials.png"
                                     alt="Badge CCNA Switching Routing and Wireless Essentials" loading="lazy" decoding="async" />
                                 <div class="formation-badge-copy">
@@ -839,7 +878,6 @@
 
                             <a class="formation-badge-card" href="https://www.credly.com/users/pedro-tescaro"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="formation-badge-index" aria-hidden="true">05</span>
                                 <img src="./src/imagens/badges/quantum-machine-learning.png"
                                     alt="Badge Quantum Machine Learning" loading="lazy" decoding="async" />
                                 <div class="formation-badge-copy">
@@ -852,7 +890,6 @@
 
                             <a class="formation-badge-card" href="https://www.credly.com/users/pedro-tescaro"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="formation-badge-index" aria-hidden="true">06</span>
                                 <img src="./src/imagens/badges/data-analysis-using-python.png"
                                     alt="Badge Data Analysis Using Python" loading="lazy" decoding="async" />
                                 <div class="formation-badge-copy">
@@ -951,17 +988,12 @@
         <!-- Seção de Experiência Profissional -->
         <section class="experience" id="experiencia" aria-labelledby="experience-title">
             <div class="experience-shell">
-                <div class="experience-header-layout">
-                    <header class="experience-hero about-reference__heading">
-                        <span class="about-reference__index">03</span>
-                        <div>
-                            <h2 id="experience-title">Experiências</h2>
-                            <span class="about-reference__title-line" aria-hidden="true"></span>
-                            <p class="experience-hero__intro">Experiências profissionais que fortaleceram minha prática em
-                                desenvolvimento, colaboração, comunicação e resolução de problemas.</p>
-                        </div>
-                    </header>
-                </div>
+                <header class="section-head">
+                    <h2 id="experience-title">Experiências</h2>
+                    <span class="section-head__line" aria-hidden="true"></span>
+                    <p>Experiências profissionais que fortaleceram minha prática em
+                        desenvolvimento, colaboração, comunicação e resolução de problemas.</p>
+                </header>
 
                 <div class="experience-list">
                     <article class="experience-entry">
@@ -971,10 +1003,9 @@
                                 <img src="./src/imagens/faurg-logo.jpg"
                                     alt="Logo da FAURG" loading="lazy" decoding="async">
                             </div>
-                            <span class="experience-entry-index">01</span>
                             <p class="experience-entry-company">FAURG</p>
                             <p class="experience-entry-tenure">Abr 2026 - o momento</p>
-                            <p class="experience-entry-details">Bolsa de P&amp;D · Remoto</p>
+                            <p class="experience-entry-details">Bolsa de P&amp;D · RNP · Remoto</p>
                         </div>
 
                         <div class="experience-entry-body">
@@ -984,7 +1015,7 @@
                             </div>
 
                             <ul class="experience-highlights">
-                                <li>Desenvolvimento de soluções de software e pesquisa aplicada à saúde digital no projeto REDI-SUS, integrando o módulo HEAL+ para acompanhamento e análise de feridas.</li>
+                                <li>Desenvolvimento de soluções de software e pesquisa aplicada à saúde digital no projeto REDI-SUS, ligado à RNP, em que desenvolvo com a equipe o módulo HEAL+ para acompanhamento e análise de feridas.</li>
                                 <li>Levantamento de requisitos, modelagem de sistemas com UML (Casos de Uso, Sequência e Atividades) e documentação técnica, funcional e arquitetural.</li>
                                 <li>Construção e integração de aplicações, serviços e APIs REST para comunicação e interoperabilidade entre módulos.</li>
                                 <li>Pesquisa, preparação de dados e experimentos com Visão Computacional e Inteligência Artificial para processamento e classificação de imagens de feridas.</li>
@@ -996,6 +1027,7 @@
                                 <span class="experience-pill">TypeScript</span>
                                 <span class="experience-pill">Node.js</span>
                                 <span class="experience-pill">Python</span>
+                                <span class="experience-pill">APIs REST</span>
                                 <span class="experience-pill">Inteligência Artificial</span>
                                 <span class="experience-pill">Visão Computacional</span>
                                 <span class="experience-pill">UML</span>
@@ -1007,10 +1039,9 @@
                         <span class="experience-entry-marker" aria-hidden="true"></span>
                         <div class="experience-entry-aside">
                             <div class="experience-entry-mark experience-entry-mark--image">
-                                <img src="./src/imagens/eboli logo certo.png"
+                                <img src="./src/imagens/eboli-logo-certo.webp"
                                     alt="Logo da Éboli Tecnologia" loading="lazy" decoding="async">
                             </div>
-                            <span class="experience-entry-index">02</span>
                             <p class="experience-entry-company">Éboli Tecnologia</p>
                             <p class="experience-entry-tenure">Nov 2024 - Jul 2025</p>
                             <p class="experience-entry-details">9 meses · Estágio · Remoto</p>
@@ -1046,10 +1077,9 @@
                         <span class="experience-entry-marker" aria-hidden="true"></span>
                         <div class="experience-entry-aside">
                             <div class="experience-entry-mark experience-entry-mark--ifsp">
-                                <img src="./src/imagens/Marca_IFSP_2015_SZN-05.jpg"
+                                <img src="./src/imagens/Marca_IFSP_2015_SZN-05.webp"
                                     alt="Logo do IFSP Campus Suzano" loading="lazy" decoding="async">
                             </div>
-                            <span class="experience-entry-index">03</span>
                             <p class="experience-entry-company"><button class="insight-trigger" type="button"
                                     data-insight-card="ifsp-suzano" aria-describedby="portfolio-insight-tooltip">IFSP Campus Suzano</button></p>
                             <p class="experience-entry-tenure">Mar 2022 - Dez 2022</p>
@@ -1210,23 +1240,26 @@
         -->
 
         <section class="projetos projects-redesign" id="projetos">
-            <div class="projects-redesign__intro motion-reveal">
-                <p class="projects-redesign__kicker">04 / trabalhos selecionados</p>
+            <header class="section-head">
                 <h2>Projetos</h2>
-                <p>Uma seleção de interfaces, produtos e experimentos que transformam ideias em experiências reais.</p>
-            </div>
+                <span class="section-head__line" aria-hidden="true"></span>
+                <p>Produtos web, aplicativos e estudos que levei da ideia até algo que dá para abrir e usar.</p>
+            </header>
 
             <div class="projects-redesign__layout">
-                <aside class="projects-redesign__sidebar motion-reveal" aria-label="Filtrar projetos">
-                    <span class="project-filter__active" aria-hidden="true"></span>
-                    <button class="project-filter is-active" type="button" data-filter="web" aria-pressed="true">
+                <aside class="projects-redesign__sidebar" aria-label="Filtrar projetos">
+                    <span class="project-filter-lens" aria-hidden="true" data-filter-lens></span>
+                    <button class="project-filter is-active" type="button" data-filter="featured" aria-pressed="true">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i><span>Destaques</span>
+                    </button>
+                    <button class="project-filter" type="button" data-filter="web" aria-pressed="false">
                         <i class="fa-solid fa-globe" aria-hidden="true"></i><span>Web</span>
+                    </button>
+                    <button class="project-filter" type="button" data-filter="mobile" aria-pressed="false">
+                        <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span>Mobile</span>
                     </button>
                     <button class="project-filter" type="button" data-filter="games" aria-pressed="false">
                         <i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>Jogos</span>
-                    </button>
-                    <button class="project-filter" type="button" data-filter="featured" aria-pressed="false">
-                        <i class="fa-solid fa-star" aria-hidden="true"></i><span>Destaques</span>
                     </button>
                     <button class="project-filter" type="button" data-filter="experiment" aria-pressed="false">
                         <i class="fa-solid fa-flask" aria-hidden="true"></i><span>Experimentos</span>
@@ -1236,95 +1269,132 @@
 
                 <div class="projects-redesign__panel">
                     <div class="projects-redesign__panel-head">
-                        <span data-project-label>Web</span>
-                        <small><span data-project-count>9</span> <span data-project-count-label>projetos</span></small>
+                        <span data-project-label>Destaques</span>
+                        <small><span data-project-count>6</span> <span data-project-count-label>projetos</span></small>
                     </div>
                     <div class="projects-container projects-grid-redesign" data-project-grid>
-                        <article class="project project-card" data-category="featured web" data-project-id="stacklyst">
-                            <a class="project-link project-card__visual" href="https://stacklyst.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Stacklyst"
-                                data-project-images="./src/imagens/stacklyst-landing-2026.webp|./src/imagens/stacklyst-feed-2026.webp"
-                                data-project-image-alts="Landing page do Stacklyst com o t&iacute;tulo &ldquo;Desbloqueie o melhor do Stacklyst&rdquo;|Feed do Stacklyst com postagens da comunidade, ofensiva di&aacute;ria e sugest&otilde;es de perfis para seguir">
-                                <img class="project-image" src="./src/imagens/stacklyst-landing-2026.webp"
-                                    alt="Landing page do Stacklyst com o t&iacute;tulo &ldquo;Desbloqueie o melhor do Stacklyst&rdquo;" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="featured web mobile" data-project-id="healplus">
+                            <a class="project-link project-card__visual" href="https://healplus-one.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Heal+"
+                                data-project-images="./src/imagens/healplus-plataforma.webp|./src/imagens/healplus-app.webp"
+                                data-project-image-alts="Página inicial da plataforma web Heal+, com o título “Cuidado inteligente. Evolução visível.”|Página do aplicativo Heal+ com três telas do app">
+                                <img class="project-image" src="./src/imagens/healplus-plataforma.webp"
+                                    alt="Página inicial da plataforma web Heal+, com o título “Cuidado inteligente. Evolução visível.”" loading="lazy" decoding="async" />
                                 <span class="project-card__number">01</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">Next.js &middot; Supabase &middot; Gamifica&ccedil;&atilde;o</span><h3>Stacklyst</h3></div>
-                                <p>Rede social gamificada para desenvolvedores compartilharem projetos e ideias, evolu&iacute;rem em trilhas de aprendizado, praticarem com quizzes e ganharem XP com a comunidade.</p>
+                                <div class="visually-hidden"><span class="project-card__type">Saúde digital · Pesquisa · Em equipe</span><h3>Heal+</h3></div>
+                                <p>Plataforma que reúne pacientes, imagens, avaliações e evolução de feridas em um só fluxo, com interoperabilidade FHIR R4. É desenvolvida em equipe, em um projeto de bolsa ligado à RNP (REDI-SUS), em que atuo em requisitos, APIs e experimentos de visão computacional. Ainda não está em uso assistencial.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/Stacklyst" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/healplus/healplus" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://healplus-one.vercel.app/" target="_blank" rel="noopener noreferrer" data-project-cta>Site do app <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="featured web" data-project-id="stacklyst">
+                            <a class="project-link project-card__visual" href="https://stacklyst.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Stacklyst"
+                                data-project-images="./src/imagens/stacklyst-landing-2026.webp|./src/imagens/stacklyst-feed-2026.webp"
+                                data-project-image-alts="Landing page do Stacklyst com o título “Desbloqueie o melhor do Stacklyst”|Feed do Stacklyst com postagens da comunidade, ofensiva diária e sugestões de perfis para seguir">
+                                <img class="project-image" src="./src/imagens/stacklyst-landing-2026.webp"
+                                    alt="Landing page do Stacklyst com o título “Desbloqueie o melhor do Stacklyst”" loading="lazy" decoding="async" />
+                                <span class="project-card__number">02</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">Next.js · Supabase · Gamificação</span><h3>Stacklyst</h3></div>
+                                <p>Rede social gamificada para desenvolvedores compartilharem projetos, seguirem trilhas de aprendizado e ganharem XP com quizzes. Está no ar e foi apresentada na XIII Feira Tecnológica da Fatec Ferraz.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/Stacklyst" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
                                     <a href="https://stacklyst.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="featured web" data-project-id="async">
-                            <a class="project-link project-card__visual" href="https://async-ia.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Async"
-                                data-project-images="./src/imagens/async-landing.png|./src/imagens/async-desktop.png"
-                                data-project-image-alts="Landing page do Async em tema escuro|Aplicativo desktop Async com assistente local">
-                                <img class="project-image" src="./src/imagens/async-landing.png"
-                                    alt="Landing page do Async em tema escuro" loading="lazy" decoding="async" />
-                                <span class="project-card__number">02</span>
-                            </a>
-                            <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">Electron &middot; IA local &middot; Open source</span><h3>Async</h3></div>
-                                <p>Assistente desktop open source para estudantes e desenvolvedores escreverem melhor, aprenderem mais r&aacute;pido e criarem com confian&ccedil;a usando IA local.</p>
-                                <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/async" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://async-ia.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project project-card" data-category="featured web" data-project-id="aurelis">
-                            <a class="project-link project-card__visual" href="https://aurelis-creative-intelligence.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Aurelis Creative Intelligence">
-                                <img class="project-image" src="./src/imagens/aurelis-project.png"
-                                    alt="Landing page da Aurelis Creative Intelligence" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="featured mobile" data-project-id="fonema">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/fonema/releases/latest"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Fonema"
+                                data-project-images="./src/imagens/fonema-app-mobile.webp|./src/imagens/fonema-sessao-mobile.webp|./src/imagens/fonema-painel.webp"
+                                data-project-image-alts="Três telas do aplicativo Fonema: lista de pacientes, avaliação com a figura de um sapo e a gravação da palavra, e revisão com a transcrição fonética|Três telas do aplicativo Fonema: área profissional, gravação da palavra com a figura de um carro e preparo da avaliação com a quantidade de figuras|Revisão no painel web do Fonema: figura do sapo, onda do áudio, teclado fonético e a troca de som identificada, de s para t">
+                                <img class="project-image" src="./src/imagens/fonema-app-mobile.webp"
+                                    alt="Três telas do aplicativo Fonema: lista de pacientes, avaliação com a figura de um sapo e a gravação da palavra, e revisão com a transcrição fonética" loading="lazy" decoding="async" />
                                 <span class="project-card__number">03</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">Next.js &middot; Creative Intelligence</span><h3>Aurelis</h3></div>
-                                <p>Experi&ecirc;ncia imersiva de creative intelligence que transforma sinais de marca em visuais, insights e decis&otilde;es criativas.</p>
+                                <div class="visually-hidden"><span class="project-card__type">React Native · Python · Firebase</span><h3>Fonema</h3></div>
+                                <p>Aplicativo Android de apoio à avaliação fonológica infantil. A criança nomeia as figuras, o app grava cada palavra, um serviço em Python compara a produção com a transcrição esperada e o fonoaudiólogo revisa o relatório em um painel web. Não faz diagnóstico: a decisão é sempre do profissional.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/aurelis-creative-intelligence" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://aurelis-creative-intelligence.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/fonema" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/pedrotescaro/fonema/releases/latest" target="_blank" rel="noopener noreferrer" data-project-cta>Baixar APK <i class="fa-solid fa-download"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="featured web" data-project-id="pretext">
-                            <a class="project-link project-card__visual" href="https://pretext-pedrotescaro.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Pretext Playground">
-                                <img class="project-image" src="./src/imagens/scene-1-hero.png"
-                                    alt="Pretext Playground com composição editorial 3D" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="featured web" data-project-id="elo-financeiro">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/elo-financeiro-bb"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Elo Financeiro"
+                                data-project-images="./src/imagens/elo-financeiro.webp|./src/imagens/elo-financeiro-saldo.webp"
+                                data-project-image-alts="Visão do analista no Elo Financeiro, com clientes que podem ficar com saldo negativo nos próximos 14 dias|Projeção diária de saldo no atendimento do Elo Financeiro">
+                                <img class="project-image" src="./src/imagens/elo-financeiro.webp"
+                                    alt="Visão do analista no Elo Financeiro, com clientes que podem ficar com saldo negativo nos próximos 14 dias" loading="lazy" decoding="async" />
                                 <span class="project-card__number">04</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">React · Three.js</span><h3>Pretext Playground</h3></div>
-                                <p>Experiência editorial em que tipografia e um objeto 3D dividem o mesmo espaço de forma dinâmica.</p>
+                                <div class="visually-hidden"><span class="project-card__type">Python · Agente conversacional · Em equipe</span><h3>Elo Financeiro</h3></div>
+                                <p>Protótipo acadêmico feito em equipe para o IBM SkillsBuild. O analista pergunta em português e o agente mostra quais clientes podem ficar no vermelho nos próximos dias e quem resolve com um ajuste. Usa dados sintéticos e não tem vínculo oficial com nenhum banco.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/pretext-playground" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://pretext-pedrotescaro.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/elo-financeiro-bb" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="featured web" data-project-id="healplus">
-                            <a class="project-link project-card__visual" href="https://healplus-one.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Landing Page Heal+">
-                                <img class="project-image" src="./src/imagens/tela do landing page.png"
-                                    alt="Landing page do aplicativo Heal+" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="featured mobile" data-project-id="auriponto">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/auriponto"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Auriponto">
+                                <img class="project-image" src="./src/imagens/auriponto-mobile.webp"
+                                    alt="Três telas do aplicativo Auriponto no celular" loading="lazy" decoding="async" />
                                 <span class="project-card__number">05</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">HealthTech · Produto</span><h3>Heal+</h3></div>
-                                <p>Produto digital para apoiar o acompanhamento de feridas, com uma apresentação clara e orientada à saúde.</p>
+                                <div class="visually-hidden"><span class="project-card__type">React Native · Expo · Supabase</span><h3>Auriponto</h3></div>
+                                <p>Aplicativo de auriculoterapia com atlas interativo da orelha em SVG, biblioteca de protocolos, prontuário, agenda e relatórios em PDF. Em desenvolvimento, com protocolos em revisão clínica e dados fictícios na demonstração.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/landingpage_healplus" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://healplus-one.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/auriponto" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="featured mobile" data-project-id="cicure">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/cicure/releases/latest"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Cicure">
+                                <img class="project-image" src="./src/imagens/cicure-mobile.webp"
+                                    alt="Três telas do aplicativo Cicure no celular" loading="lazy" decoding="async" />
+                                <span class="project-card__number">06</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">React Native · Expo · Supabase</span><h3>Cicure</h3></div>
+                                <p>Aplicativo para profissionais de saúde registrarem a evolução de feridas: avaliação em sete etapas, comparação de fotos, agenda e relatórios em PDF, com rascunho e uso sem conexão. Versão de testes, ainda não homologada para dados reais de pacientes.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/cicure" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/pedrotescaro/cicure/releases/latest" target="_blank" rel="noopener noreferrer" data-project-cta>Baixar APK <i class="fa-solid fa-download"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="web" data-project-id="vitrine-pix">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/vitrine-pix"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Vitrine Pix"
+                                data-project-images="./src/imagens/vitrine-pix.webp|./src/imagens/vitrine-pix-status.webp"
+                                data-project-image-alts="Vitrine de produtos digitais da loja Vitrine Pix|Página de status do pedido com o código Pix copia e cola">
+                                <img class="project-image" src="./src/imagens/vitrine-pix.webp"
+                                    alt="Vitrine de produtos digitais da loja Vitrine Pix" loading="lazy" decoding="async" />
+                                <span class="project-card__number">07</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">Node.js · TypeScript · PostgreSQL</span><h3>Vitrine Pix</h3></div>
+                                <p>Loja de produtos digitais com checkout Pix em ambiente de testes. O pedido gera o código copia e cola e a página de status se atualiza sozinha a cada 5 segundos. Nenhum pagamento é real.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/vitrine-pix" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -1333,7 +1403,7 @@
                         <article class="project project-card" data-category="featured web" data-project-id="sos-eletrica">
                             <a class="project-link project-card__visual" href="https://sossolucoesemeletrica.vercel.app/index.html"
                                 target="_blank" rel="noopener noreferrer" aria-label="Abrir S.O.S Soluções em Elétrica">
-                                <img class="project-image" src="./src/imagens/site tio.png"
+                                <img class="project-image" src="./src/imagens/site-tio.webp"
                                     alt="Site S.O.S Soluções em Elétrica" loading="lazy" decoding="async" />
                                 <span class="project-card__number">06</span>
                             </a>
@@ -1348,28 +1418,31 @@
                         </article>
                         -->
 
-                        <article class="project project-card" data-category="featured web" data-project-id="pryzen">
-                            <a class="project-link project-card__visual" href="https://pryzen.space/" target="_blank"
-                                rel="noopener noreferrer" aria-label="Abrir Pryzen Lab">
-                                <img class="project-image" src="./src/imagens/pryzen.space.jpg" alt="Plataforma Pryzen Lab" loading="lazy" decoding="async" />
-                                <span class="project-card__number">07</span>
+                        <article class="project project-card" data-category="web" data-project-id="async">
+                            <a class="project-link project-card__visual" href="https://async-ia.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Async"
+                                data-project-images="./src/imagens/async-landing.webp|./src/imagens/async-desktop.webp"
+                                data-project-image-alts="Landing page do Async em tema escuro|Aplicativo desktop Async com assistente local">
+                                <img class="project-image" src="./src/imagens/async-landing.webp"
+                                    alt="Landing page do Async em tema escuro" loading="lazy" decoding="async" />
+                                <span class="project-card__number">08</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">Projeto colaborativo</span><h3>Pryzen Lab</h3></div>
-                                <p>Ferramentas educacionais e scripts reunidos em uma experiência web colaborativa.</p>
+                                <div class="visually-hidden"><span class="project-card__type">Electron &middot; IA local &middot; Open source</span><h3>Async</h3></div>
+                                <p>Assistente desktop open source para estudantes e desenvolvedores escreverem melhor, aprenderem mais r&aacute;pido e criarem com confian&ccedil;a usando IA local.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pryzen-lab/pryzen-lab.github.io" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://pryzen.space/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/async" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://async-ia.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="games" data-project-id="blue-star" hidden>
+                        <article class="project project-card" data-category="games" data-project-id="blue-star">
                             <a class="project-link project-card__visual" href="https://pedrotescaro.itch.io/blue-star"
                                 target="_blank" rel="noopener noreferrer" aria-label="Abrir BLUE STAR RPG no itch.io">
-                                <img class="project-image" src="./src/imagens/blue-star-rpg.png"
+                                <img class="project-image" src="./src/imagens/blue-star-rpg.webp"
                                     alt="Cena em pixel art do jogo BLUE STAR RPG" loading="lazy" decoding="async" />
-                                <span class="project-card__number">08</span>
+                                <span class="project-card__number">09</span>
                             </a>
                             <div class="project-details project-card__body">
                                 <div class="visually-hidden"><span class="project-card__type">GameMaker &middot; Action RPG</span><h3>BLUE STAR RPG</h3></div>
@@ -1380,52 +1453,53 @@
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="experiment web" data-project-id="gta" hidden>
-                            <a class="project-link project-card__visual" href="https://pedrotescaro.github.io/projeto-gta-main/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Landing Page GTA">
-                                <img class="project-image" src="./src/imagens/projeto-gta.png" alt="Landing page inspirada em GTA" loading="lazy" decoding="async" />
-                                <span class="project-card__number">09</span>
+                        <article class="project project-card" data-category="experiment web" data-project-id="aurelis">
+                            <a class="project-link project-card__visual" href="https://aurelis-creative-intelligence.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Aurelis Creative Intelligence">
+                                <img class="project-image" src="./src/imagens/aurelis-project.webp"
+                                    alt="Landing page da Aurelis Creative Intelligence" loading="lazy" decoding="async" />
+                                <span class="project-card__number">10</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">UI temática</span><h3>Landing Page GTA</h3></div>
-                                <p>Estudo de interface responsiva com direção de arte inspirada no universo do jogo.</p>
+                                <div class="visually-hidden"><span class="project-card__type">Next.js &middot; Creative Intelligence</span><h3>Aurelis</h3></div>
+                                <p>Experi&ecirc;ncia imersiva de creative intelligence que transforma sinais de marca em visuais, insights e decis&otilde;es criativas.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/projeto-gta-main" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://pedrotescaro.github.io/projeto-gta-main/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/aurelis-creative-intelligence" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://aurelis-creative-intelligence.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <!-- Projeto Listagem Pokemon ocultado por ser um estudo basico.
-                        <article class="project project-card" data-category="experiment web" hidden>
-                            <a class="project-link project-card__visual" href="https://pedrotescaro.github.io/projeto-listagem-pokemon/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Listagem Pokémon">
-                                <img class="project-image" src="./src/imagens/projeto-listagem-pokemon.png" alt="Interface da Listagem Pokémon" loading="lazy" decoding="async" />
-                                <span class="project-card__number">06</span>
+                        <article class="project project-card" data-category="experiment web" data-project-id="pretext">
+                            <a class="project-link project-card__visual" href="https://pretext-pedrotescaro.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Pretext Playground">
+                                <img class="project-image" src="./src/imagens/scene-1-hero.webp"
+                                    alt="Pretext Playground com composição editorial 3D" loading="lazy" decoding="async" />
+                                <span class="project-card__number">11</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">JavaScript · Interface</span><h3>Listagem Pokémon</h3></div>
-                                <p>Catálogo interativo com busca e uma apresentação visual pensada para exploração rápida.</p>
+                                <div class="visually-hidden"><span class="project-card__type">React · Three.js</span><h3>Pretext Playground</h3></div>
+                                <p>Experiência editorial em que tipografia e um objeto 3D dividem o mesmo espaço de forma dinâmica.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/projeto-listagem-pokemon" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://pedrotescaro.github.io/projeto-listagem-pokemon/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/pretext-playground" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://pretext-pedrotescaro.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
-                        -->
 
-                        <article class="project project-card" data-category="experiment web" hidden>
-                            <a class="project-link project-card__visual" href="https://pedrotescaro.github.io/imersao-alura-jujutsu/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir projeto Jujutsu Kaisen">
-                                <img class="project-image" src="./src/imagens/site-jjknew.jpg" alt="Catálogo Jujutsu Kaisen" loading="lazy" decoding="async" />
-                                <span class="project-card__number">07</span>
+                        <article class="project project-card" data-category="experiment web" data-project-id="steel-ball-run">
+                            <a class="project-link project-card__visual" href="https://steel-ball-run-archives.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Steel Ball Run Archives">
+                                <img class="project-image" src="./src/imagens/steel-ball-run.webp"
+                                    alt="Página inicial do Steel Ball Run Archives" loading="lazy" decoding="async" />
+                                <span class="project-card__number">12</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">JavaScript · Gemini</span><h3>Jujutsu Kaisen</h3></div>
-                                <p>Catálogo temático de personagens desenvolvido durante a Imersão Dev da Alura.</p>
+                                <div class="visually-hidden"><span class="project-card__type">TypeScript · Catálogo interativo</span><h3>Steel Ball Run Archives</h3></div>
+                                <p>Catálogo de fã da Parte 7 de JoJo, com personagens, Stands, mapa da corrida, linha do tempo e quiz, além de um modo que esconde spoilers. Projeto sem vínculo oficial.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/imersao-alura-jujutsu" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://pedrotescaro.github.io/imersao-alura-jujutsu/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/steel-ball-run-jojo" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://steel-ball-run-archives.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -1444,16 +1518,9 @@
         <section class="community-showcase community-story" id="comunidade" aria-labelledby="community-title"
             data-community-story>
             <div class="community-story__sticky">
-                <header class="community-story__header">
-                    <div class="community-showcase__label skills-board__label">
-                        <span class="skills-board__index">06</span>
-                        <span class="skills-board__line" aria-hidden="true"></span>
-                        <span class="skills-board__eyebrow">Eventos &amp; Comunidade</span>
-                    </div>
-                    <div class="community-showcase__intro">
-                        <h2 class="community-showcase__title" id="community-title">Presen&ccedil;a na
-                            <span>comunidade</span> tech.</h2>
-                    </div>
+                <header class="section-head">
+                    <h2 id="community-title">Presença na comunidade tech</h2>
+                    <span class="section-head__line" aria-hidden="true"></span>
                 </header>
 
                 <div class="community-story__footer-controls">
@@ -1474,7 +1541,7 @@
                             aria-roledescription="slide" aria-label="1 de 6">
                             <div class="community-story__content">
                                 <div class="community-story__copy">
-                                    <span class="community-story__chapter">01 / Projeto &amp; Apresenta&ccedil;&atilde;o</span>
+                                    <span class="community-story__chapter">Projeto &amp; Apresenta&ccedil;&atilde;o</span>
                                     <h3>16&ordf; FETEPS &middot; App HEAL</h3>
                                     <strong>Centro Paula Souza</strong>
                                     <p>Apresenta&ccedil;&atilde;o do App HEAL como expositor, comunicando a proposta, as decis&otilde;es
@@ -1496,7 +1563,7 @@
                             aria-roledescription="slide" aria-label="2 de 6">
                             <div class="community-story__content community-story__content--reverse">
                                 <div class="community-story__copy">
-                                    <span class="community-story__chapter">02 / Sa&uacute;de &amp; Inova&ccedil;&atilde;o</span>
+                                    <span class="community-story__chapter">Sa&uacute;de &amp; Inova&ccedil;&atilde;o</span>
                                     <h3>XII Feira Tecnol&oacute;gica</h3>
                                     <strong><button class="insight-trigger" type="button" data-insight-card="fatec-ferraz"
                                             aria-describedby="portfolio-insight-tooltip">Fatec Ferraz</button> &middot; 13/06/2026</strong>
@@ -1523,7 +1590,7 @@
                                 </div>
                                 <div class="community-story__media community-story__media--photo">
                                     <span aria-hidden="true">02</span>
-                                    <img src="./src/imagens/heal-fatec-feira-2026.png"
+                                    <img src="./src/imagens/heal-fatec-feira-2026.webp"
                                         alt="Pedro Tescaro, Guilherme Alves de Campos e Paulo Henrique Leal Santos apresentando o Heal+ na XII Feira Tecnol&oacute;gica da Fatec Ferraz"
                                         loading="lazy" decoding="async" />
                                 </div>
@@ -1534,7 +1601,7 @@
                             aria-roledescription="slide" aria-label="3 de 6">
                             <div class="community-story__content">
                                 <div class="community-story__copy">
-                                    <span class="community-story__chapter">03 / Empreendedorismo</span>
+                                    <span class="community-story__chapter">Empreendedorismo</span>
                                     <h3>Startup Day</h3>
                                     <strong>Sebrae + <button class="insight-trigger" type="button" data-insight-card="fatec-ferraz"
                                             aria-describedby="portfolio-insight-tooltip">Fatec Ferraz</button> &middot; 20/03/2026</strong>
@@ -1558,7 +1625,7 @@
                             aria-roledescription="slide" aria-label="4 de 6">
                             <div class="community-story__content community-story__content--reverse">
                                 <div class="community-story__copy">
-                                    <span class="community-story__chapter">04 / Sa&uacute;de &amp; IA</span>
+                                    <span class="community-story__chapter">Sa&uacute;de &amp; IA</span>
                                     <h3>Conecta CPS &middot; Polo Regional 4</h3>
                                     <strong>Centro Paula Souza &middot; Fatec Zona Leste</strong>
                                     <p>Representei a Fatec Ferraz de Vasconcelos apresentando o HEAL+, plataforma inteligente
@@ -1588,7 +1655,7 @@
                             aria-roledescription="slide" aria-label="5 de 6">
                             <div class="community-story__content">
                                 <div class="community-story__copy">
-                                    <span class="community-story__chapter">05 / Intelig&ecirc;ncia Artificial</span>
+                                    <span class="community-story__chapter">Intelig&ecirc;ncia Artificial</span>
                                     <h3>Imers&atilde;o Dev &middot; Gemini</h3>
                                     <strong>Alura + Google</strong>
                                     <p>Constru&ccedil;&atilde;o pr&aacute;tica com IA generativa na 10&ordf; edi&ccedil;&atilde;o da Imers&atilde;o Dev,
@@ -1599,7 +1666,7 @@
                                 </div>
                                 <div class="community-story__media community-story__media--photo community-story__media--alura">
                                     <span aria-hidden="true">05</span>
-                                    <img src="./src/imagens/imersao-alura-gemini.png"
+                                    <img src="./src/imagens/imersao-alura-gemini.webp"
                                         alt="Transmiss&atilde;o da Imers&atilde;o Dev da Alura com Google Gemini"
                                         loading="lazy" decoding="async" />
                                 </div>
@@ -1610,7 +1677,7 @@
                             aria-roledescription="slide" aria-label="6 de 6">
                             <div class="community-story__content community-story__content--reverse">
                                 <div class="community-story__copy">
-                                    <span class="community-story__chapter">06 / Comunidade &amp; Programa&ccedil;&atilde;o</span>
+                                    <span class="community-story__chapter">Comunidade &amp; Programa&ccedil;&atilde;o</span>
                                     <h3>XIII Feira Tecnol&oacute;gica</h3>
                                     <strong><button class="insight-trigger" type="button" data-insight-card="fatec-ferraz"
                                             aria-describedby="portfolio-insight-tooltip">Fatec Ferraz</button> &middot; 27/11/2026</strong>
@@ -1655,11 +1722,11 @@
 
     <footer class="contact-section contact-redesign site-footer" id="contato" aria-labelledby="contact-title">
             <div class="contact-redesign__shell">
-                <header class="contact-redesign__heading">
-                    <h2 class="contact-title" id="contact-title">Contato</h2>
-                    <span class="contact-redesign__title-line" aria-hidden="true"></span>
-                </header>
-                <p class="contact-subtitle">Gostou do meu trabalho ou quer transformar uma ideia em produto?<br />Fale comigo por um dos canais abaixo.</p>
+                <div class="section-head">
+                    <h2 id="contact-title">Contato</h2>
+                    <span class="section-head__line" aria-hidden="true"></span>
+                    <p>Gostou do meu trabalho ou quer transformar uma ideia em produto?<br />Fale comigo por um dos canais abaixo.</p>
+                </div>
 
                 <nav class="contact-container contact-redesign__primary"
                     aria-label="Canais principais de contato">
@@ -1711,6 +1778,13 @@
                         <i class="fa-solid fa-certificate" aria-hidden="true"></i>
                         <span>Credly</span>
                     </a>
+                    <a class="contact-social contact-social--secondary"
+                        href="https://busca-cv-lattes.cnpq.br/curriculo/1731268059371575" target="_blank"
+                        rel="noopener noreferrer" aria-label="Currículo Lattes de Pedro Tescaro">
+                        <!-- Ícone: Academicons (SIL OFL 1.1) -->
+                        <svg class="contact-social__logo" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M 97.9,434.7 C 51.5,339.8 24,282.4 24,281 c 0,-2.3 2.8,-2 30.7,3.5 49,9.6 75.1,12.3 118.7,12.3 57.7,0 104.7,-9.1 141.2,-27.5 19.3,-9.7 30.9,-18.3 40.4,-30 11.7,-14.4 15.5,-24.3 15.6,-40.9 0.1,-15.9 -2,-24.2 -11.2,-43.6 -3.6,-7.7 -6.8,-16.5 -7.1,-19.5 -0.5,-5 -0.1,-5.7 3.6,-6.1 8,-0.9 47.5,37.4 62.1,60.2 25.1,39.4 27.1,82 5.9,123.2 -13,25.3 -27.4,42.8 -51.6,62.7 -40.1,33.1 -86.7,56.1 -151.1,74.6 C 186.6,459.9 130.7,472 119.2,472 c -2.4,0 -7,-8 -21.3,-37.3 l 0,0 z M 110.8,281.6 C 65.8,275.8 28,270.7 26.8,270.3 24.8,269.7 17.7,245.8 13.6,226.4 12.6,221.5 11.1,208.5 10.3,197.4 6.7,148.3 17.4,114.3 46,83.7 94.6,32 198.5,25.7 315.8,67.4 c 20.6,7.3 28.8,12.4 25,15.6 -2.8,2.3 -21.8,2.3 -54.5,-0.1 -51.2,-3.8 -90.2,3.4 -110.3,20.2 -30.6,25.6 -25.9,81.7 13.5,162.7 4.3,8.8 8.6,17.3 9.6,19.1 2.3,4 0.6,7.7 -3.4,7.6 -1.7,-0.1 -39.9,-4.9 -84.9,-10.7 z m 151,-44 c -35.9,-6.5 -68.2,-28.7 -78.7,-54.2 -5,-12.2 -4.8,-28.2 0.6,-37.8 4.8,-8.6 17.3,-18.6 28.5,-22.8 18.6,-7 51.2,-4.2 74.9,6.4 22.5,10.1 42.5,27.7 49.9,44.2 9.5,21.1 1.6,44.7 -18.8,55.9 -13.5,7.4 -39.8,11.3 -56.4,8.3 h 0 z" /></svg>
+                        <span>Lattes</span>
+                    </a>
                     <a class="contact-social contact-social--secondary" href="./src/docs/curriculo%20final.pdf"
                         download="Pedro-Tescaro-Curriculo.pdf" aria-label="Baixar currículo de Pedro Tescaro">
                         <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
@@ -1724,10 +1798,13 @@
             </div>
     </footer>
 
-    <script src="./src/js/index.js?v=20261202l"></script>
-    <script src="./src/js/i18n.js?v=20261202l"></script>
-    <script src="./src/js/tooltip-card.js?v=20261202l"></script>
-    <script src="./src/js/redesign.js?v=20261202l"></script>
+    <script src="./src/js/index.js?v=20261223zr"></script>
+    <script src="./src/js/i18n.js?v=20261223zr"></script>
+    <script src="./src/js/tooltip-card.js?v=20261223zr"></script>
+    <script src="./src/js/vendor/motion-spring.min.js?v=20261223zr"></script>
+    <script src="./src/js/motion.js?v=20261223zr"></script>
+    <script src="./src/js/redesign.js?v=20261223zr"></script>
+    <script src="./src/js/hero-portrait.js?v=20261223zr"></script>
 </body>
 
 </html>

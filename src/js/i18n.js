@@ -8,36 +8,38 @@
       value: ['Home', 'About me', 'Tools &amp; Software', 'Experience', 'Projects', 'Education', 'Community', 'Contact']
     },
     {
-      selector: '.hero-mobile-menu__nav a',
-      value: ['Home', 'About me', 'Tools &amp; Software', 'Experience', 'Projects', 'Education', 'Community', 'Contact']
+      selector: '.hero-mobile-menu__nav a > span',
+      value: ['About me', 'Tools', 'Experience', 'Projects', 'Education', 'Community']
     },
-    { selector: '.hero-mobile-menu__eyebrow', value: 'Navigation' },
-    { selector: '.hero-mobile-menu__label', value: 'Let’s talk?' },
+    {
+      selector: '.hero-mobile-menu .hero-button--contact',
+      value: '<span class="hero-contact__text">Get in touch</span><span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Get in touch</span><span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>'
+    },
     {
       selector: '.hero-minimal__title',
       value: 'Pedro Tescaro<br><strong>Full Stack Developer.</strong>'
     },
     {
       selector: '.hero-minimal__subtitle',
-      value: 'I build web, mobile, and backend experiences focused on clarity, performance, and real-world impact.'
+      value: 'I build websites, apps, and systems from start to finish: I design the interface, write the backend, and ship it all.'
     },
     {
       selector: '.hero-minimal__actions a',
       value: [
-        'About me',
-        '<i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact me</span>'
+        'View projects',
+        '<span class="hero-contact__text">Get in touch</span><span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Get in touch</span><span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>'
       ]
     },
     { selector: '.hero-scroll span', value: 'Scroll to explore' },
 
-    { selector: '#sobre-mim .about-reference__heading h2', value: 'About me' },
+    { selector: '#sobre-mim .section-head h2', value: 'About me' },
     {
       selector: '.about-reference__content > p:nth-of-type(1)',
       value: 'My journey brings together web, backend, and mobile development. I am currently studying Systems Analysis and Development at <button class="insight-trigger" type="button" data-insight-card="fatec-ferraz" aria-describedby="portfolio-insight-tooltip">FATEC Ferraz de Vasconcelos</button>, and I hold a technical degree in Industrial Automation from <button class="insight-trigger" type="button" data-insight-card="ifsp-suzano" aria-describedby="portfolio-insight-tooltip">IFSP Campus Suzano</button>—an education that strengthened my structured approach to solving problems.'
     },
     {
       selector: '.about-reference__content > p:nth-of-type(2)',
-      value: 'I worked as a mobile development intern at <strong>Éboli Tecnologia</strong>, building Flutter interfaces and features for production applications. I am also the creator of <strong><button class="insight-trigger" type="button" data-insight-card="heal-plus" aria-describedby="portfolio-insight-tooltip">Heal+</button></strong>, an Artificial Intelligence solution that helps healthcare professionals monitor patients with wounds, presented at the <span class="about-reference__event-name"><strong>16th <button class="insight-trigger" type="button" data-insight-card="feteps" aria-describedby="portfolio-insight-tooltip">FETEPS</button></strong></span>.'
+      value: 'I worked as a mobile development intern at <strong>Éboli Tecnologia</strong>, building Flutter interfaces and features for production applications. I also develop, as part of a team, <strong><button class="insight-trigger" type="button" data-insight-card="heal-plus" aria-describedby="portfolio-insight-tooltip">Heal+</button></strong>, a solution that supports healthcare professionals in monitoring patients with wounds. The project now has a fellowship linked to RNP and was presented at the <span class="about-reference__event-name"><strong>16th <button class="insight-trigger" type="button" data-insight-card="feteps" aria-describedby="portfolio-insight-tooltip">FETEPS</button></strong></span>.'
     },
     {
       selector: '.about-reference__quote p',
@@ -65,38 +67,38 @@
       ]
     },
 
-    { selector: '.toolkit-reference__heading h2', value: 'Tools &amp; Software' },
+    { selector: '[data-toolkit] .section-head h2', value: 'Tools &amp; Software' },
     {
-      selector: '.toolkit-reference__heading p',
+      selector: '[data-toolkit] .section-head p',
       value: 'The environment I use across web, mobile, backend, data, and game development projects.'
     },
     { selector: '.toolkit-tab', value: ['Software', 'Tools', 'Languages'] },
     {
       selector: '#toolkit-panel-software > h3',
-      value: '// Applications in my development workflow'
+      value: 'Applications in my development workflow'
     },
-    { selector: '#toolkit-tools-code', value: '// Code' },
-    { selector: '#toolkit-tools-other', value: '// Other' },
+    { selector: '#toolkit-tools-code', value: 'Code' },
+    { selector: '#toolkit-tools-other', value: 'Other' },
     {
       selector: '#toolkit-panel-languages > h3',
-      value: '// Languages and web foundations used in my projects'
+      value: 'Languages and web foundations used in my projects'
     },
-    { selector: '#toolkit-languages-frontend', value: '// Web Frontend' },
-    { selector: '#toolkit-languages-backend', value: '// Backend' },
-    { selector: '#toolkit-languages-mobile', value: '// Mobile Development' },
-    { selector: '#toolkit-languages-games', value: '// Systems &amp; Games' },
-    { selector: '#toolkit-languages-database', value: '// Databases' },
-    { selector: '#toolkit-languages-ai', value: '// AI &amp; Computer Vision' },
+    { selector: '#toolkit-languages-frontend', value: 'Web Frontend' },
+    { selector: '#toolkit-languages-backend', value: 'Backend' },
+    { selector: '#toolkit-languages-mobile', value: 'Mobile Development' },
+    { selector: '#toolkit-languages-games', value: 'Systems &amp; Games' },
+    { selector: '#toolkit-languages-database', value: 'Databases' },
+    { selector: '#toolkit-languages-ai', value: 'AI &amp; Computer Vision' },
 
     { selector: '#formation-title', value: 'Education' },
     {
-      selector: '.formation-hero__intro',
+      selector: '#educacao .section-head p',
       value: 'My education combines technology, industrial automation, and software development in a continuous learning journey.'
     },
     { selector: '.formation-chip-active', value: 'In progress' },
     { selector: '.formation-chip-done', value: 'Completed' },
     {
-      selector: '.formation-item-copy h4',
+      selector: '.formation-item-copy h3',
       value: [
         'Technology Degree in Systems Analysis and Development',
         'High School integrated with an Industrial Automation Technical Program',
@@ -112,7 +114,16 @@
       ]
     },
     { selector: '.formation-item:nth-of-type(3) .formation-item-period', value: 'Sep 2019 — Feb 2020' },
-    { selector: '.formation-heading h3', value: 'Certifications' },
+    { selector: '#educacao .section-subtitle', value: 'Certifications' },
+    { selector: '.formation-feature__label', value: 'English certificate · July 2023' },
+    {
+      selector: '.formation-feature__text',
+      value: 'I passed the Cambridge exam that covers reading, writing, listening, speaking, and use of English. At B2 level, I can work, study, and hold conversations in English independently.'
+    },
+    {
+      selector: '.formation-feature__link',
+      value: 'View on LinkedIn <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
+    },
     {
       selector: '.formation-actions a',
       value: [
@@ -123,7 +134,7 @@
 
     { selector: '#experience-title', value: 'Experience' },
     {
-      selector: '.experience-hero__intro',
+      selector: '#experiencia .section-head p',
       value: 'Professional experiences that strengthened my development, collaboration, communication, and problem-solving skills.'
     },
     {
@@ -132,14 +143,14 @@
     },
     {
       selector: '.experience-entry-details',
-      value: ['R&D Fellowship · Remote', '9 months · Internship · Remote', '10 months · Extension Project · On-site']
+      value: ['R&amp;D Fellowship · RNP · Remote', '9 months · Internship · Remote', '10 months · Extension Project · On-site']
     },
     { selector: '.experience-entry-role-label', value: 'Role' },
     { selector: '.experience-entry-heading h3', value: ['R&D Fellow — REDI-SUS', 'Mobile Developer', 'Mathematics Instructor'] },
     {
       selector: '.experience-entry:nth-of-type(1) .experience-highlights li',
       value: [
-        'Developed software solutions and applied digital health research in the REDI-SUS project, integrating the HEAL+ module for patient monitoring and wound analysis.',
+        'Developed software solutions and applied digital health research in the REDI-SUS project, linked to RNP, where I develop the HEAL+ module for wound monitoring and analysis with the team.',
         'Conducted requirements gathering, systems modeling with UML (Use Cases, Sequence, and Activity diagrams), and technical/architectural documentation.',
         'Built and integrated applications, services, and REST APIs for communication and interoperability between modules.',
         'Researched, prepared data, and performed experiments with Computer Vision and Artificial Intelligence for wound image processing and classification.'
@@ -170,51 +181,74 @@
       value: ['Teaching', 'Mentoring', 'Communication', 'Teaching methods', 'Mathematics']
     },
 
-    { selector: '.projects-redesign__kicker', value: '04 / selected work' },
-    { selector: '.projects-redesign__intro h2', value: 'Projects' },
+    { selector: '#projetos .section-head h2', value: 'Projects' },
     {
-      selector: '.projects-redesign__intro > p:last-child',
-      value: 'A selection of interfaces, products, and experiments that turn ideas into real experiences.'
+      selector: '#projetos .section-head p',
+      value: 'Web products, apps, and studies I took from an idea to something you can open and use.'
     },
     {
       selector: '.project-filter span:not(.project-filter__active)',
-      value: ['Web', 'Games', 'Featured', 'Experiments']
+      value: ['Featured', 'Web', 'Mobile', 'Games', 'Experiments']
     },
     { selector: '.projects-redesign__sidebar-note', value: 'Select a category' },
     { selector: '[data-project-count-label]', value: 'projects' },
     { selector: '[data-project-expand-prefix]', value: 'Show' },
     { selector: '[data-project-expand-suffix]', value: 'more projects' },
     {
+      selector: '[data-project-id="healplus"] .project-card__type',
+      value: 'Digital health · Research · Team project'
+    },
+    {
+      selector: '[data-project-id="healplus"] .project-card__body > p',
+      value: 'A platform that brings patients, images, assessments, and wound progress into a single flow, with FHIR R4 interoperability. It is built by a team in a fellowship project linked to RNP (REDI-SUS), where I work on requirements, APIs, and computer vision experiments. It is not in clinical use yet.'
+    },
+    {
       selector: '[data-project-id="stacklyst"] .project-card__type',
       value: 'Next.js · Supabase · Gamification'
     },
     {
       selector: '[data-project-id="stacklyst"] .project-card__body > p',
-      value: 'A gamified social network where developers share projects and ideas, follow learning paths, practice with quizzes, and earn XP with the community.'
+      value: 'A gamified social network where developers share projects, follow learning paths, and earn XP with quizzes. It is live and was presented at the 13th Technology Fair at Fatec Ferraz.'
     },
     {
-      selector: '[data-project-id="async"] .project-card__type',
-      value: 'Electron · Local AI · Open source'
+      selector: '[data-project-id="fonema"] .project-card__type',
+      value: 'React Native · Python · Firebase'
     },
     {
-      selector: '[data-project-id="async"] .project-card__body > p',
-      value: 'An open-source desktop assistant that helps students and developers write better, learn faster, and build with confidence using local AI.'
+      selector: '[data-project-id="fonema"] .project-card__body > p',
+      value: 'An Android app that supports children’s phonological assessment. The child names the pictures, the app records each word, a Python service compares the production with the expected transcription, and the speech therapist reviews the report in a web panel. It does not diagnose: the decision is always the professional’s.'
     },
     {
-      selector: '[data-project-id="aurelis"] .project-card__body > p',
-      value: 'An immersive creative-intelligence experience that turns brand signals into visuals, insights, and creative decisions.'
+      selector: '[data-project-id="elo-financeiro"] .project-card__type',
+      value: 'Python · Conversational agent · Team project'
     },
     {
-      selector: '[data-project-id="pretext"] .project-card__body > p',
-      value: 'An editorial experience where typography and a 3D object dynamically share the same space.'
+      selector: '[data-project-id="elo-financeiro"] .project-card__body > p',
+      value: 'An academic prototype built by a team for IBM SkillsBuild. The analyst asks in Portuguese and the agent shows which customers may go into the red in the coming days and who can fix it with an adjustment. It uses synthetic data and has no official link to any bank.'
     },
     {
-      selector: '[data-project-id="healplus"] .project-card__type',
-      value: 'HealthTech · Product'
+      selector: '[data-project-id="auriponto"] .project-card__type',
+      value: 'React Native · Expo · Supabase'
     },
     {
-      selector: '[data-project-id="healplus"] .project-card__body > p',
-      value: 'A digital product that supports wound monitoring through a clear, healthcare-focused experience.'
+      selector: '[data-project-id="auriponto"] .project-card__body > p',
+      value: 'An auriculotherapy app with an interactive SVG ear atlas, a protocol library, patient records, a schedule, and PDF reports. In development, with protocols under clinical review and fictitious data in the demo.'
+    },
+    {
+      selector: '[data-project-id="cicure"] .project-card__type',
+      value: 'React Native · Expo · Supabase'
+    },
+    {
+      selector: '[data-project-id="cicure"] .project-card__body > p',
+      value: 'An app for healthcare professionals to record wound progress: a seven-step assessment, photo comparison, a schedule, and PDF reports, with drafts and offline use. Test version, not yet approved for real patient data.'
+    },
+    {
+      selector: '[data-project-id="vitrine-pix"] .project-card__type',
+      value: 'Node.js · TypeScript · PostgreSQL'
+    },
+    {
+      selector: '[data-project-id="vitrine-pix"] .project-card__body > p',
+      value: 'A digital products store with Pix checkout in a test environment. The order generates the copy-and-paste code and the status page refreshes on its own every 5 seconds. No payment is real.'
     },
     {
       selector: '[data-project-id="sos-eletrica"] .project-card__type',
@@ -225,24 +259,32 @@
       value: 'A direct website designed to present technical services and turn visits into quote requests.'
     },
     {
-      selector: '[data-project-id="pryzen"] .project-card__type',
-      value: 'Collaborative project'
+      selector: '[data-project-id="async"] .project-card__type',
+      value: 'Electron · Local AI · Open source'
     },
     {
-      selector: '[data-project-id="pryzen"] .project-card__body > p',
-      value: 'Educational tools and scripts brought together in a collaborative web experience.'
+      selector: '[data-project-id="async"] .project-card__body > p',
+      value: 'An open-source desktop assistant that helps students and developers write better, learn faster, and build with confidence using local AI.'
     },
     {
       selector: '[data-project-id="blue-star"] .project-card__body > p',
       value: 'A top-down pixel-art action RPG featuring exploration, character progression, and choices that shape the journey.'
     },
     {
-      selector: '[data-project-id="gta"] .project-card__type',
-      value: 'Themed UI'
+      selector: '[data-project-id="aurelis"] .project-card__body > p',
+      value: 'An immersive creative-intelligence experience that turns brand signals into visuals, insights, and creative decisions.'
     },
     {
-      selector: '[data-project-id="gta"] .project-card__body > p',
-      value: 'A responsive interface study with art direction inspired by the game universe.'
+      selector: '[data-project-id="pretext"] .project-card__body > p',
+      value: 'An editorial experience where typography and a 3D object dynamically share the same space.'
+    },
+    {
+      selector: '[data-project-id="steel-ball-run"] .project-card__type',
+      value: 'TypeScript · Interactive catalog'
+    },
+    {
+      selector: '[data-project-id="steel-ball-run"] .project-card__body > p',
+      value: 'A fan catalog of JoJo Part 7 with characters, Stands, a race map, a timeline, and a quiz, plus a mode that hides spoilers. Not officially affiliated.'
     },
     {
       selector: '.project-card__actions a[href*="github.com"]',
@@ -256,13 +298,21 @@
       selector: '.project-card__actions a[href*="itch.io"]',
       value: 'View on itch.io <i class="fa-brands fa-itch-io"></i>'
     },
-
-    { selector: '.community-showcase__label .skills-board__eyebrow', value: 'Events &amp; Community' },
+    // Depois dos rótulos genéricos: a última entrada que casa é a que vale.
     {
-      selector: '.community-showcase__title',
-      value: 'Presence in the <span>tech community</span>.'
+      selector: '.project-card__actions a[data-project-cta][href*="/releases/"]',
+      value: 'Download APK <i class="fa-solid fa-download"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(1) .community-story__chapter', value: '01 / Project &amp; Presentation' },
+    {
+      selector: '[data-project-id="healplus"] .project-card__actions a[data-project-cta]',
+      value: 'App website <i class="fa-solid fa-arrow-up-right-from-square"></i>'
+    },
+
+    {
+      selector: '#community-title',
+      value: 'Presence in the tech community'
+    },
+    { selector: '.community-story__panel:nth-of-type(1) .community-story__chapter', value: 'Project &amp; Presentation' },
     { selector: '.community-story__panel:nth-of-type(1) h3', value: '16th FETEPS · HEAL App' },
     {
       selector: '.community-story__panel:nth-of-type(1) .community-story__copy p',
@@ -272,7 +322,7 @@
       selector: '.community-story__panel:nth-of-type(1) .community-story__copy > a',
       value: 'View the project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(2) .community-story__chapter', value: '02 / Health &amp; Innovation' },
+    { selector: '.community-story__panel:nth-of-type(2) .community-story__chapter', value: 'Health &amp; Innovation' },
     { selector: '.community-story__panel:nth-of-type(2) h3', value: '12th Technology Fair' },
     { selector: '.community-story__panel:nth-of-type(2) .community-story__copy > strong', value: '<button class="insight-trigger" type="button" data-insight-card="fatec-ferraz" aria-describedby="portfolio-insight-tooltip">Fatec Ferraz</button> · June 13, 2026' },
     {
@@ -287,7 +337,7 @@
       selector: '.community-story__panel:nth-of-type(2) .community-story__copy > a',
       value: 'Discover Heal+ <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(3) .community-story__chapter', value: '03 / Entrepreneurship' },
+    { selector: '.community-story__panel:nth-of-type(3) .community-story__chapter', value: 'Entrepreneurship' },
     { selector: '.community-story__panel:nth-of-type(3) .community-story__copy > strong', value: 'Sebrae + <button class="insight-trigger" type="button" data-insight-card="fatec-ferraz" aria-describedby="portfolio-insight-tooltip">Fatec Ferraz</button> · March 20, 2026' },
     {
       selector: '.community-story__panel:nth-of-type(3) .community-story__copy p',
@@ -297,7 +347,7 @@
       selector: '.community-story__panel:nth-of-type(3) .community-story__copy > a',
       value: 'View participation <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(4) .community-story__chapter', value: '04 / Health &amp; AI' },
+    { selector: '.community-story__panel:nth-of-type(4) .community-story__chapter', value: 'Health &amp; AI' },
     { selector: '.community-story__panel:nth-of-type(4) h3', value: 'Conecta CPS · Regional Hub 4' },
     {
       selector: '.community-story__panel:nth-of-type(4) .community-story__copy > p:not(.community-story__credits)',
@@ -311,7 +361,7 @@
       selector: '.community-story__panel:nth-of-type(4) .community-story__copy > a',
       value: 'View post <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(5) .community-story__chapter', value: '05 / Artificial Intelligence' },
+    { selector: '.community-story__panel:nth-of-type(5) .community-story__chapter', value: 'Artificial Intelligence' },
     { selector: '.community-story__panel:nth-of-type(5) h3', value: 'Dev Immersion · Gemini' },
     {
       selector: '.community-story__panel:nth-of-type(5) .community-story__copy p',
@@ -321,7 +371,7 @@
       selector: '.community-story__panel:nth-of-type(5) .community-story__copy > a',
       value: 'View post <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>'
     },
-    { selector: '.community-story__panel:nth-of-type(6) .community-story__chapter', value: '06 / Community &amp; Programming' },
+    { selector: '.community-story__panel:nth-of-type(6) .community-story__chapter', value: 'Community &amp; Programming' },
     { selector: '.community-story__panel:nth-of-type(6) h3', value: '13th Technology Fair' },
     { selector: '.community-story__panel:nth-of-type(6) .community-story__copy > strong', value: '<button class="insight-trigger" type="button" data-insight-card="fatec-ferraz" aria-describedby="portfolio-insight-tooltip">Fatec Ferraz</button> · November 27, 2026' },
     {
@@ -339,11 +389,11 @@
 
     { selector: '#contact-title', value: 'Contact' },
     {
-      selector: '.contact-subtitle',
+      selector: '#contato .section-head p',
       value: 'Like my work or want to turn an idea into a product?<br />Reach out through one of the channels below.'
     },
     { selector: '.contact-redesign__secondary-title', value: 'Other links' },
-    { selector: '.contact-social[href*="curriculo"] span', value: 'Résumé' },
+    { selector: '.contact-social[download] span', value: 'Résumé' },
     {
       selector: '.contact-redesign__copyright',
       value: '&copy; 2026 Pedro Tescaro. All rights reserved.'
@@ -357,6 +407,16 @@
       value: 'Portfolio of Pedro Tescaro, a Full Stack Developer working with web, mobile, backend, data, and game development.'
     },
     { selector: '.hero-header__brand', attribute: 'aria-label', value: 'Back to top' },
+    {
+      selector: '.formation-feature__image',
+      attribute: 'alt',
+      value: 'First Certificate in English, level B2, awarded to Pedro Antonio Silvestre Tescaro'
+    },
+    {
+      selector: '.formation-feature__level',
+      attribute: 'aria-label',
+      value: 'Level B2, independent user, on the European language framework, which runs from A1 to C2'
+    },
     { selector: '.section-dots', attribute: 'aria-label', value: 'Section navigation' },
     {
       selector: '.section-dots__dot',
@@ -378,13 +438,19 @@
       attribute: 'aria-label',
       value: ['Home', 'About me', 'Tools &amp; Software', 'Experience', 'Projects', 'Education', 'Community', 'Contact']
     },
-    { selector: '.hero-portrait', attribute: 'aria-label', value: 'Pedro Tescaro GitHub profile card' },
+    { selector: '.hero-portrait', attribute: 'aria-label', value: 'Profile photo of Pedro Tescaro' },
     {
       selector: '.hero-portrait__frame',
       attribute: 'aria-label',
-      value: 'Pedro Tescaro (@pedrotescaro) on GitHub (opens in a new tab)'
+      value: 'Pedro Tescaro on GitHub (opens in a new tab)'
     },
-    { selector: '.hero-portrait__image--dark', attribute: 'alt', value: 'Profile photo of Pedro Tescaro' },
+    { selector: '.hero-portrait__image', attribute: 'alt', value: 'Profile photo of Pedro Tescaro' },
+    { selector: '[data-project-id="fonema"] .project-image', attribute: 'alt', value: 'Three screens of the Fonema app: patient list, assessment with a picture of a frog and the recorded word, and review with the phonetic transcription' },
+    {
+      selector: '[data-project-id="fonema"] .project-card__visual',
+      attribute: 'data-project-image-alts',
+      value: 'Three screens of the Fonema app: patient list, assessment with a picture of a frog and the recorded word, and review with the phonetic transcription|Three screens of the Fonema app: professional area, recording a word with a picture of a car, and assessment setup with the number of pictures|Review in the Fonema web panel: picture of the frog, audio waveform, phonetic keyboard, and the detected sound change, from s to t'
+    },
     { selector: '.about-reference__cards', attribute: 'aria-label', value: 'Professional goals' },
     { selector: '.toolkit-tabs', attribute: 'aria-label', value: 'Tool categories' },
     { selector: '[data-toolkit-prev]', attribute: 'aria-label', value: 'Previous category' },
@@ -404,7 +470,8 @@
     { selector: '.contact-redesign__primary', attribute: 'aria-label', value: 'Primary contact channels' },
     { selector: '.contact-redesign__secondary', attribute: 'aria-label', value: 'Other links by Pedro Tescaro' },
     { selector: '.contact-social[href*="steamcommunity.com"]', attribute: 'aria-label', value: 'Pedro Tescaro on Steam' },
-    { selector: '.contact-social[href*="curriculo"]', attribute: 'aria-label', value: 'Download Pedro Tescaro’s résumé' }
+    { selector: '.contact-social[href*="cnpq.br"]', attribute: 'aria-label', value: 'Pedro Tescaro’s Lattes CV (Brazilian academic profile)' },
+    { selector: '.contact-social[download]', attribute: 'aria-label', value: 'Download Pedro Tescaro’s résumé' }
   ];
 
   const originalContent = new WeakMap();
@@ -436,17 +503,18 @@
 
   const updateLanguageControl = (language) => {
     const toggle = document.querySelector('[data-language-toggle]');
-    const flag = document.querySelector('[data-language-flag]');
     const code = document.querySelector('[data-language-code]');
     const tooltip = document.querySelector('[data-language-tooltip]');
     const isEnglish = language === 'en';
 
-    if (flag) flag.src = isEnglish ? './src/imagens/flag-us.png' : './src/imagens/flag-br.png';
-    if (code) code.textContent = isEnglish ? 'EN' : 'BR';
+    if (code) {
+      const label = isEnglish ? 'EN' : 'PT';
+      if (window.SiteMotion) window.SiteMotion.swapText(code, label, isEnglish ? 1 : -1);
+      else code.textContent = label;
+    }
     if (tooltip) tooltip.textContent = isEnglish ? 'Português' : 'English';
     if (toggle) {
       toggle.setAttribute('aria-label', isEnglish ? 'Mudar para português' : 'Switch to English');
-      toggle.setAttribute('title', isEnglish ? 'Mudar para português' : 'Switch to English');
     }
   };
 
