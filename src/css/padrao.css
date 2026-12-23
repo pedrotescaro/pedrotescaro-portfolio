@@ -22,6 +22,7 @@
   --ui-outline: rgba(255, 255, 255, 0.17);
   --ui-surface: #111112;
   --ui-surface-hover: #171718;
+  --ui-float: #151516;
 }
 
 body.light-mode {
@@ -33,6 +34,7 @@ body.light-mode {
   --ui-outline: rgba(15, 15, 17, 0.2);
   --ui-surface: #efefec;
   --ui-surface-hover: #e8e8e5;
+  --ui-float: #fcfcfa;
 }
 
 /* Seções: mesmo fundo, mesma margem e a mesma linha separando uma da outra ----- */
