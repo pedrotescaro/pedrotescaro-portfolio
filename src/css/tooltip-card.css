@@ -167,6 +167,12 @@ body.light-mode [data-insight-card="ifsp-suzano"][data-insight-open="true"] {
   height: 100%;
   display: block;
   object-fit: cover;
+  transition: opacity 220ms ease;
+}
+
+.portfolio-insight-tooltip__media img.is-loading {
+  opacity: 0;
+  transition: none;
 }
 
 /* Fio por cima da foto, para imagens claras não sumirem no fundo do cartão. */
