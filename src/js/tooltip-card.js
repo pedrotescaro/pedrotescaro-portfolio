@@ -206,12 +206,15 @@
     if (!document.querySelector('[data-insight-card]')) return;
     if (document.querySelector('#portfolio-insight-tooltip')) return;
 
+    // Guardar as fotos baixadas evita pedir de novo ao servidor a cada cartão.
+    const photos = [];
     const preloadInsightImages = () => {
       Object.values(insights).forEach((insight) => {
         if (!insight.image) return;
         const preload = new Image();
         preload.decoding = 'async';
         preload.src = insight.image;
+        photos.push(preload);
       });
     };
 
@@ -293,6 +296,17 @@
       return { insight, copy: insight[language] || insight.pt };
     };
 
+    // Enquanto a foto nova baixa, fica o fundo liso: a do cartão anterior nunca aparece
+    // ao lado do nome errado.
+    const showPhoto = (source) => {
+      image.classList.add('is-loading');
+      image.src = source;
+      const reveal = () => {
+        if (image.getAttribute('src') === source && image.naturalWidth) image.classList.remove('is-loading');
+      };
+      image.decode().then(reveal, reveal);
+    };
+
     const renderCard = (trigger) => {
       const content = getCopy(trigger);
       if (!content) return false;
@@ -311,7 +325,7 @@
 
       media.hidden = !insight.image;
       if (insight.image) {
-        if (image.getAttribute('src') !== insight.image) image.src = insight.image;
+        if (image.getAttribute('src') !== insight.image) showPhoto(insight.image);
         image.alt = copy.imageAlt || copy.title;
         image.style.objectPosition = insight.imagePosition || 'center';
       } else {
