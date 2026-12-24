@@ -992,6 +992,50 @@
     selectPanel(0);
   }
 
+  /* Botão de contato: a pastilha do avião atravessa o texto. Com o mouse, acompanha a entrada
+     e a saída; no toque, voa no aperto e volta sozinha depois. */
+  function initContactButtons() {
+    const motion = window.SiteMotion;
+    if (!motion?.enabled) return;
+
+    document.querySelectorAll('.hero-button--contact').forEach((button) => {
+      const measured = new WeakMap();
+      let returnTimer = 0;
+
+      const chipAt = (isSent) => {
+        const styles = getComputedStyle(button);
+        const gap = parseFloat(styles.getPropertyValue('--chip-gap'));
+        const far = button.offsetWidth - gap - parseFloat(styles.getPropertyValue('--chip'));
+        const edge = (button.offsetHeight - parseFloat(styles.getPropertyValue('--chip'))) / 2;
+        return isSent ? [edge, gap, edge, far] : [edge, far, edge, gap];
+      };
+
+      const send = (isSent) => {
+        window.clearTimeout(returnTimer);
+        // A troca de idioma recria o conteúdo e muda a largura: aí a pastilha recomeça do lugar certo.
+        const chip = button.querySelector('.hero-contact__chip');
+        if (!chip || !button.offsetWidth) return;
+        const wasSent = button.classList.contains('is-sent');
+        if (measured.get(chip) !== button.offsetWidth) {
+          measured.set(chip, button.offsetWidth);
+          motion.slide(chip, chipAt(wasSent), { radius: 999, instant: true });
+        }
+        if (isSent === wasSent) return;
+        button.classList.toggle('is-sent', isSent);
+        motion.slide(chip, chipAt(isSent), { radius: 999 });
+      };
+
+      button.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') send(true); });
+      button.addEventListener('pointerleave', (event) => { if (event.pointerType !== 'touch') send(false); });
+      button.addEventListener('pointerdown', (event) => { if (event.pointerType === 'touch') send(true); });
+      ['pointerup', 'pointercancel'].forEach((type) => button.addEventListener(type, (event) => {
+        if (event.pointerType !== 'touch') return;
+        window.clearTimeout(returnTimer);
+        returnTimer = window.setTimeout(() => send(false), type === 'pointerup' ? 700 : 0);
+      }));
+    });
+  }
+
   function initHeaderControls() {
     const header = document.querySelector('.hero-header');
     const navLinks = [...document.querySelectorAll('.hero-header__nav a[href^="#"]')];
@@ -1002,6 +1046,8 @@
     let scrollFrame = null;
     let isHeaderCompact = window.scrollY > 72;
     let currentNavLink = null;
+
+    const isMenuOpen = () => Boolean(mobileMenu?.classList.contains('is-open'));
 
     const getMenuLabel = (isOpen) => {
       const isEnglish = document.documentElement.dataset.language === 'en';
@@ -1014,7 +1060,31 @@
       menuToggle.setAttribute('aria-label', getMenuLabel(menuToggle.getAttribute('aria-expanded') === 'true'));
     };
 
+    /* A folha abre e fecha pelo recorte: do círculo do botão até a tela, e de volta.
+       A faixa corre primeiro para o lado e depois desce; ao fechar, sobe e depois recolhe. */
+    const menuSheet = mobileMenu?.querySelector('.hero-mobile-menu__sheet');
+    const SHEET_RADIUS = 28;
+    const slideSheet = (isOpen) => {
+      const motion = window.SiteMotion;
+      if (!motion?.enabled || !menuSheet?.offsetWidth) return;
+      const button = menuToggle.getBoundingClientRect();
+      const sheet = menuSheet.getBoundingClientRect();
+      const size = Math.min(button.width, button.height);
+      const top = button.top + ((button.height - size) / 2) - sheet.top;
+      const left = button.left + ((button.width - size) / 2) - sheet.left;
+      const closed = [top, sheet.width - left - size, sheet.height - top - size, left];
+      // Em cima a folha sai da tela pelo tamanho do canto, para só os cantos de baixo serem redondos.
+      const open = [-SHEET_RADIUS, 0, 0, 0];
+
+      if (isOpen && !motion.isSliding(menuSheet)) motion.slide(menuSheet, closed, { radius: SHEET_RADIUS, instant: true });
+      motion.slide(menuSheet, isOpen ? open : closed, {
+        radius: SHEET_RADIUS,
+        leading: isOpen ? [true, true, false, true] : [false, false, true, false]
+      });
+    };
+
     const setMobileMenuOpen = (isOpen, returnFocus = false) => {
+      if (isOpen !== isMenuOpen()) slideSheet(isOpen);
       menuToggle?.setAttribute('aria-expanded', String(isOpen));
       menuToggle?.setAttribute('aria-label', getMenuLabel(isOpen));
       mobileMenu?.classList.toggle('is-open', isOpen);
@@ -1077,8 +1147,6 @@
       const willOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
       setMobileMenuOpen(willOpen);
     });
-
-    const isMenuOpen = () => Boolean(mobileMenu?.classList.contains('is-open'));
 
     [...(mobileMenu?.querySelectorAll('a') ?? []), header?.querySelector('.hero-header__brand')].forEach((link) => {
       link?.addEventListener('click', () => {
@@ -1884,6 +1952,7 @@
     initProjectLightbox();
     initToolkitTabs();
     initHeaderControls();
+    initContactButtons();
     initThemeToggle();
     initCursorTrail();
     initCommunityStory();

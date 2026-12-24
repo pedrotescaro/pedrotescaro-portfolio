@@ -1913,6 +1913,7 @@ body.is-lightbox-open {
   align-items: stretch;
   background: #050506;
   overflow: hidden;
+  container-type: inline-size;
 }
 
 .project-lightbox__media::after {
@@ -1942,6 +1943,17 @@ body.is-lightbox-open {
   flex-basis: 100%;
   object-position: 50% 50%;
   animation: none;
+}
+
+/* No Sacoly o assunto (a sacola e o celular) fica à direita: a foto entra inteira,
+   começa por ele e desliza até o título. */
+.project-lightbox__image[src*='/sacoly-'] {
+  width: auto;
+  min-width: 100%;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 9;
+  transform: translateX(calc(100cqw - 100%));
+  animation-name: projectLightboxPanFromRight;
 }
 
 .project-lightbox__gallery {
@@ -2183,6 +2195,15 @@ body.is-lightbox-open {
   }
   to {
     transform: translateX(-24.25%);
+  }
+}
+
+@keyframes projectLightboxPanFromRight {
+  from {
+    transform: translateX(calc(100cqw - 100%));
+  }
+  to {
+    transform: translateX(0);
   }
 }
 

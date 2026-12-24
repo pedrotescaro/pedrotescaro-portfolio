@@ -194,11 +194,14 @@ html[data-theme="light"] .hero-portrait__glow {
 }
 
 /* Botão de contato -------------------------------------------------------------- */
-/* O círculo do ícone é o recorte de uma camada clara do tamanho do botão. No hover ele
-   cresce até cobrir tudo, e o texto troca de cor na borda, como nos filtros. */
+/* A pastilha do avião é uma camada clara do tamanho do botão, recortada em círculo. Ao passar
+   o mouse ela estica, atravessa por cima do texto e pousa do outro lado, enquanto o texto cede
+   o lugar. O recorte anda por motion.js; texto e avião, pelas transições daqui. */
 .hero-button--contact {
   --chip: 40px;
   --chip-gap: 8px;
+  --text-gap: 12px;
+  --text-edge: 24px;
   --outline: rgba(255, 255, 255, 0.17);
   --fill: #f2f2f2;
   --fill-text: #0a0a0a;
@@ -207,44 +210,62 @@ html[data-theme="light"] .hero-portrait__glow {
   min-height: calc(var(--chip) + (var(--chip-gap) * 2));
   padding: 0;
   overflow: hidden;
-  /* Contorno por dentro: com border sobraria um fio entre ela e a camada clara. */
+  /* Contorno por dentro: com border sobraria um fio entre ela e a pastilha. */
   border: 0;
   box-shadow: inset 0 0 0 1px var(--outline);
   background: rgba(255, 255, 255, 0.055);
   color: #f2f2f2;
-  transition: scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale 0.16s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.25s ease;
 }
 
 .hero-contact__text {
   display: flex;
   align-items: center;
+  justify-content: center;
   width: 100%;
-  padding: 0 calc(var(--chip) + var(--chip-gap) + 15px) 0 24px;
+  padding: 0 var(--text-edge) 0 calc(var(--chip-gap) + var(--chip) + var(--text-gap));
   white-space: nowrap;
+  transition: transform var(--motion-spring);
 }
 
-.hero-contact__text--fill {
+.hero-contact__chip {
   position: absolute;
   inset: 0;
   background: var(--fill);
   color: var(--fill-text);
-  clip-path: circle(calc(var(--chip) / 2) at calc(100% - var(--chip-gap) - (var(--chip) / 2)) 50%);
-  transition: clip-path 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+  clip-path: inset(var(--chip-gap) calc(100% - var(--chip-gap) - var(--chip)) var(--chip-gap) var(--chip-gap) round 999px);
 }
 
-.hero-contact__icon {
+/* A trilha tem a largura do percurso: andar 100% dela é ir de uma ponta à outra. */
+.hero-contact__plane {
   position: absolute;
-  top: 50%;
-  right: var(--chip-gap);
+  inset: var(--chip-gap) calc(var(--chip-gap) + var(--chip)) var(--chip-gap) var(--chip-gap);
+  transition: transform var(--motion-spring-quick);
+}
+
+.hero-contact__plane i {
   display: grid;
   place-items: center;
   width: var(--chip);
-  height: var(--chip);
-  margin-top: calc(var(--chip) / -2);
-  overflow: hidden;
-  border-radius: 50%;
-  color: var(--fill-text);
+  height: 100%;
   font-size: 0.86rem;
+  transition: rotate var(--motion-spring-twist);
+}
+
+/* O texto cede o lugar da pastilha e o avião aponta para onde vai. */
+.hero-button--contact.is-sent .hero-contact__text {
+  transform: translateX(calc(var(--text-edge) - var(--chip-gap) - var(--chip) - var(--text-gap)));
+}
+
+.hero-button--contact.is-sent .hero-contact__plane {
+  transform: translateX(100%);
+}
+
+.hero-button--contact.is-sent .hero-contact__plane i {
+  rotate: 45deg;
 }
 
 .hero-button--contact:hover,
@@ -254,29 +275,13 @@ html[data-theme="light"] .hero-portrait__glow {
   transform: none;
 }
 
+.hero-button--contact.is-sent {
+  --outline: rgba(255, 255, 255, 0.34);
+}
+
 .hero-button--contact:focus-visible {
   outline: 2px solid var(--fill);
   outline-offset: 4px;
-}
-
-@media (hover: hover) {
-  .hero-button--contact:hover .hero-contact__text--fill {
-    clip-path: circle(145% at calc(100% - var(--chip-gap) - (var(--chip) / 2)) 50%);
-  }
-
-  .hero-button--contact:hover .hero-contact__icon i {
-    animation: hero-contact-send 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-}
-
-.hero-button--contact:focus-visible .hero-contact__text--fill {
-  clip-path: circle(145% at calc(100% - var(--chip-gap) - (var(--chip) / 2)) 50%);
-}
-
-/* O aviãozinho sai por cima e volta por baixo. */
-@keyframes hero-contact-send {
-  45% { transform: translate(190%, -190%); }
-  45.01% { transform: translate(-190%, 190%); }
 }
 
 body.light-mode .hero-button--contact,
@@ -286,6 +291,10 @@ body.light-mode .hero-button--contact:hover {
   --fill-text: #fff;
   background: rgba(15, 15, 17, 0.035);
   color: #171719;
+}
+
+body.light-mode .hero-button--contact.is-sent {
+  --outline: rgba(15, 15, 17, 0.42);
 }
 
 /* Celular ------------------------------------------------------------------------ */
@@ -329,11 +338,9 @@ body.light-mode .hero-button--contact:hover {
   .hero-button--contact {
     --chip: 37px;
     --chip-gap: 7px;
+    --text-gap: 9px;
+    --text-edge: 17px;
     padding: 0;
-  }
-
-  .hero-contact__text {
-    padding: 0 calc(var(--chip) + var(--chip-gap) + 8px) 0 17px;
   }
 }
 
@@ -348,12 +355,7 @@ body.light-mode .hero-button--contact:hover {
     animation: none;
   }
 
-  .hero-contact__text--fill,
   .hero-portrait__depth {
     transition: none;
-  }
-
-  .hero-button--contact:hover .hero-contact__icon i {
-    animation: none;
   }
 }
