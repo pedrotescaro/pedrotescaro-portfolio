@@ -147,6 +147,7 @@
     const expandWrap = document.querySelector('[data-project-expand-wrap]');
     const expandButton = document.querySelector('[data-project-expand]');
     const moreCount = document.querySelector('[data-project-more-count]');
+    const moreSuffix = document.querySelector('[data-project-expand-suffix]');
 
     if (!sidebar || !buttons.length || !cards.length || !grid) return;
 
@@ -215,6 +216,10 @@
 
       const remaining = matchingCards.length - visibleCards.length;
       if (moreCount) moreCount.textContent = String(remaining);
+      if (moreSuffix) {
+        const [one, many] = language === 'en' ? ['more project', 'more projects'] : ['projeto', 'projetos'];
+        moreSuffix.textContent = remaining === 1 ? one : many;
+      }
       if (expandWrap) expandWrap.hidden = remaining === 0;
     };
 
