@@ -1,5 +1,6 @@
 /* Menu do celular e do tablet (até 960px).
-   Uma folha desce do cabeçalho e vira uma coisa só com ele; o resto da página escurece.
+   A folha nasce do botão: estica como uma faixa pelo cabeçalho, desce e vira uma coisa só
+   com ele; ao fechar, volta para dentro do botão. O resto da página escurece.
    A seção atual aparece em negrito e com ponto final, como o cargo no título do hero. */
 
 .hero-menu-toggle,
@@ -24,12 +25,20 @@
     overscroll-behavior: none;
   }
 
-  /* Botão: duas linhas que se juntam no meio e giram em X -------------------------- */
+  /* Botão: as duas linhas giram para o mesmo lado, uma mais que a outra, e param em X ---- */
   .hero-menu-toggle {
     display: inline-flex;
     width: 42px;
     margin-right: -11px;
     -webkit-tap-highlight-color: transparent;
+    transition:
+      color 0.22s ease,
+      background-color 0.22s ease,
+      scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hero-menu-toggle:active {
+    scale: 0.92;
   }
 
   .hero-menu-toggle span {
@@ -40,20 +49,15 @@
     height: 2px;
     border-radius: 2px;
     background: currentColor;
-    /* Fechando: desfaz o giro e depois separa as linhas. */
-    transition:
-      rotate 0.2s cubic-bezier(0.65, 0, 0.35, 1),
-      translate 0.24s cubic-bezier(0.23, 1, 0.32, 1) 0.18s,
-      scale 0.24s cubic-bezier(0.23, 1, 0.32, 1) 0.18s;
+    transition: transform var(--motion-spring-twist);
   }
 
   .hero-menu-toggle span:first-child {
-    translate: 0 -4px;
+    transform: translate(0, -4px) rotate(0deg) scaleX(1);
   }
 
   .hero-menu-toggle span:last-child {
-    translate: 3.5px 4px;
-    scale: 0.65 1;
+    transform: translate(3.5px, 4px) rotate(0deg) scaleX(0.65);
   }
 
   .hero-menu-toggle[aria-expanded="true"] {
@@ -64,22 +68,12 @@
     color: #151517;
   }
 
-  .hero-menu-toggle[aria-expanded="true"] span {
-    translate: 0 0;
-    scale: 1 1;
-    /* Abrindo: junta as linhas e depois gira, com uma folga de mola no fim. */
-    transition:
-      translate 0.16s cubic-bezier(0.65, 0, 0.35, 1),
-      scale 0.16s cubic-bezier(0.65, 0, 0.35, 1),
-      rotate 0.38s cubic-bezier(0.34, 1.5, 0.64, 1) 0.14s;
-  }
-
   .hero-menu-toggle[aria-expanded="true"] span:first-child {
-    rotate: 45deg;
+    transform: translate(0, 0) rotate(45deg) scaleX(1);
   }
 
   .hero-menu-toggle[aria-expanded="true"] span:last-child {
-    rotate: -45deg;
+    transform: translate(0, 0) rotate(135deg) scaleX(1);
   }
 
   /* Folha ----------------------------------------------------------------------- */
@@ -88,14 +82,14 @@
     --sheet-line: rgba(255, 255, 255, 0.09);
     --link: #bdbac2;
     --link-strong: #f6f6f6;
-    --drawer: cubic-bezier(0.32, 0.72, 0, 1);
     --rise: cubic-bezier(0.23, 1, 0.32, 1);
     position: fixed;
     inset: 0;
     z-index: 990;
     display: block;
     visibility: hidden;
-    transition: visibility 0s linear 0.34s;
+    pointer-events: none;
+    transition: visibility 0s linear 0.46s;
   }
 
   body.light-mode .hero-mobile-menu {
@@ -107,6 +101,7 @@
 
   .hero-mobile-menu.is-open {
     visibility: visible;
+    pointer-events: auto;
     transition-delay: 0s;
   }
 
@@ -139,13 +134,14 @@
     border-bottom: 1px solid var(--sheet-line);
     border-radius: 0 0 28px 28px;
     background: var(--sheet);
-    clip-path: inset(0 0 100% 0 round 0 0 28px 28px);
-    transition: clip-path 0.34s cubic-bezier(0.45, 0.05, 0.25, 1);
+    /* O recorte da folha vem de motion.js; aqui ela só se apaga ao chegar no botão. */
+    opacity: 0;
+    transition: opacity 0.12s ease 0.34s;
   }
 
   .hero-mobile-menu.is-open .hero-mobile-menu__sheet {
-    clip-path: inset(0 0 0 0 round 0 0 28px 28px);
-    transition: clip-path 0.52s var(--drawer);
+    opacity: 1;
+    transition: opacity 0.08s ease;
   }
 
   /* Com a folha aberta, o cabeçalho perde fundo e linha para os dois virarem um só. */
@@ -156,9 +152,15 @@
     box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    /* O desfoque sai na hora, porque pesa com a folha andando por trás. O fundo espera a folha
+       passar; antes disso a página apareceria atrás do logo. */
+    transition:
+      border-color 0.16s ease,
+      background-color 0.12s linear 0.26s,
+      box-shadow 0.12s linear 0.26s !important;
   }
 
-  /* Links: cada nome sobe de trás da própria linha, um depois do outro. */
+  /* Links: descem junto com a folha, um pouco atrás dela e um depois do outro. */
   .hero-mobile-menu__nav {
     display: grid;
     justify-items: start;
@@ -169,7 +171,6 @@
     align-items: center;
     min-height: 54px;
     padding-right: 12px;
-    overflow: hidden;
     color: var(--link);
     font-family: "Raleway", sans-serif;
     font-size: clamp(1.8rem, 8vw, 2.15rem);
@@ -184,19 +185,19 @@
     font: inherit;
     letter-spacing: inherit;
     opacity: 0;
-    transform: translateY(110%);
-    /* Fechando: some no lugar; só volta para baixo depois que a folha recolheu. */
+    transform: translateY(-16px);
+    /* Fechando: some no lugar; só volta para cima depois que a folha recolheu. */
     transition:
-      opacity 0.14s ease,
-      transform 0s linear 0.34s;
+      opacity 0.12s ease,
+      transform 0s linear 0.46s;
   }
 
   .hero-mobile-menu.is-open .hero-mobile-menu__nav a > span {
     opacity: 1;
     transform: none;
     transition:
-      opacity 0.24s ease calc(0.08s + var(--i) * 0.035s),
-      transform 0.56s var(--rise) calc(0.08s + var(--i) * 0.035s);
+      opacity 0.26s ease calc(0.07s + var(--i) * 0.032s),
+      transform var(--motion-spring) calc(0.07s + var(--i) * 0.032s);
   }
 
   .hero-mobile-menu__nav a.is-active {
@@ -231,18 +232,18 @@
     align-items: center;
     gap: 6px;
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(-16px);
     transition:
-      opacity 0.14s ease,
-      transform 0s linear 0.34s;
+      opacity 0.12s ease,
+      transform 0s linear 0.46s;
   }
 
   .hero-mobile-menu.is-open .hero-mobile-menu__footer {
     opacity: 1;
     transform: none;
     transition:
-      opacity 0.3s ease 0.28s,
-      transform 0.5s var(--rise) 0.28s;
+      opacity 0.28s ease 0.27s,
+      transform var(--motion-spring) 0.27s;
   }
 
   .hero-mobile-menu .hero-button--contact {

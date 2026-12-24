@@ -50,9 +50,9 @@
     return { left, top };
   };
 
-  const insetAt = (state, now) => {
-    if (!state.from) return state.to;
-    const index = Math.min(lead.length - 1, Math.max(0, (now - state.start) / GLIDE_STEP));
+  const insetAt = (state, elapsed) => {
+    if (!state.from || elapsed >= GLIDE_MS) return state.to;
+    const index = Math.max(0, elapsed / GLIDE_STEP);
     const low = Math.floor(index);
     const high = Math.min(lead.length - 1, low + 1);
     return state.to.map((target, edge) => {
@@ -77,10 +77,17 @@
       axis === 'x' ? 0 : layer.offsetHeight - top - target.offsetHeight,
       left
     ];
+    slide(layer, to, { radius, instant });
+  };
+
+  // Recorte de `layer` até as margens `to` (cima, direita, baixo, esquerda), partindo de
+  // onde ele está agora. `leading` diz quais bordas saem na frente; sem ele, são as que avançam.
+  const slide = (layer, to, { radius = 12, instant = false, leading = null } = {}) => {
     const shape = (inset) => `inset(${inset.map((value) => `${value.toFixed(2)}px`).join(' ')} round ${radius}px)`;
     const previous = glides.get(layer);
-    const now = performance.now();
-    const from = previous ? insetAt(previous, now) : null;
+    // O relógio da própria animação diz o que está na tela, mesmo se o quadro atrasou.
+    const elapsed = previous?.animation?.playState === 'running' ? (previous.animation.currentTime ?? 0) : Infinity;
+    const from = previous ? insetAt(previous, elapsed) : null;
 
     previous?.animation?.cancel();
     layer.style.clipPath = shape(to);
@@ -93,13 +100,15 @@
     }
 
     // Cada borda lidera quando o recorte dela diminui, isto é, quando ela avança.
-    const state = { from, to, start: now, leading: to.map((value, edge) => value < from[edge]) };
+    const state = { from, to, leading: leading ?? to.map((value, edge) => value < from[edge]) };
     state.animation = layer.animate(
-      lead.map((_, index) => ({ clipPath: shape(insetAt(state, now + (index * GLIDE_STEP))) })),
+      lead.map((_, index) => ({ clipPath: shape(insetAt(state, index * GLIDE_STEP)) })),
       { duration: GLIDE_MS, easing: 'linear' }
     );
     glides.set(layer, state);
   };
+
+  const isSliding = (layer) => glides.get(layer)?.animation?.playState === 'running';
 
   /* ---- Texto que troca rolando, como um contador ----------------------------------- */
   const swapText = (element, text, direction = 1) => {
@@ -366,6 +375,6 @@
     Promise.race([fonts, limit]).then(start, start);
   };
 
-  window.SiteMotion = { enabled, spring, play, glide, swapText, rearrange };
+  window.SiteMotion = { enabled, spring, play, glide, slide, isSliding, swapText, rearrange };
   document.addEventListener('DOMContentLoaded', initEntrances);
 })();

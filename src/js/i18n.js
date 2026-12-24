@@ -13,7 +13,7 @@
     },
     {
       selector: '.hero-mobile-menu .hero-button--contact',
-      value: '<span class="hero-contact__text">Get in touch</span><span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Get in touch</span><span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>'
+      value: '<span class="hero-contact__text">Get in touch</span><span class="hero-contact__chip" aria-hidden="true"><span class="hero-contact__plane"><i class="fa-solid fa-paper-plane"></i></span></span>'
     },
     {
       selector: '.hero-minimal__title',
@@ -27,7 +27,7 @@
       selector: '.hero-minimal__actions a',
       value: [
         'View projects',
-        '<span class="hero-contact__text">Get in touch</span><span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Get in touch</span><span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>'
+        '<span class="hero-contact__text">Get in touch</span><span class="hero-contact__chip" aria-hidden="true"><span class="hero-contact__plane"><i class="fa-solid fa-paper-plane"></i></span></span>'
       ]
     },
     { selector: '.hero-scroll span', value: 'Scroll to explore' },
@@ -267,6 +267,22 @@
       value: 'An open-source desktop assistant that helps students and developers write better, learn faster, and build with confidence using local AI.'
     },
     {
+      selector: '[data-project-id="sacoly"] .project-card__type',
+      value: 'JavaScript · Interactive mascot'
+    },
+    {
+      selector: '[data-project-id="sacoly"] .project-card__body > p',
+      value: 'An interactive site about a grocery bag that remembers the list for you. You can toss products into it, chat, and see how much each price went up. Built with plain HTML, CSS, and JavaScript, it is a test version with sample prices.'
+    },
+    {
+      selector: '[data-project-id="opencv-studio"] .project-card__type',
+      value: 'Python · OpenCV · PySide6'
+    },
+    {
+      selector: '[data-project-id="opencv-studio"] .project-card__body > p',
+      value: 'A desktop image editor with 104 filters, layers, edit history, and a before-and-after comparison. It also handles segmentation, measurements, and video effects. An academic project on digital image processing.'
+    },
+    {
       selector: '[data-project-id="catkov"] .project-card__type',
       value: 'Godot · Action game'
     },
@@ -462,6 +478,18 @@
       selector: '[data-project-id="fonema"] .project-card__visual',
       attribute: 'data-project-image-alts',
       value: 'Three screens of the Fonema app: patient list, assessment with a picture of a frog and the recorded word, and review with the phonetic transcription|Three screens of the Fonema app: professional area, recording a word with a picture of a car, and assessment setup with the number of pictures|Review in the Fonema web panel: picture of the frog, audio waveform, phonetic keyboard, and the detected sound change, from s to t'
+    },
+    { selector: '[data-project-id="sacoly"] .project-image', attribute: 'alt', value: 'Sacoly home page: the mascot bag holding a banana and bread, next to the title “Oi, eu sou o Sacoly.”' },
+    {
+      selector: '[data-project-id="sacoly"] .project-card__visual',
+      attribute: 'data-project-image-alts',
+      value: 'Sacoly home page: the mascot bag holding a banana and bread, next to the title “Oi, eu sou o Sacoly.”|Illustrated grocery aisle in Sacoly, with the bag in front of the shelves and the list adding up the prices|Price screen of the Sacoly app, with a chart of coffee going from R$ 26.90 to R$ 30.90'
+    },
+    { selector: '[data-project-id="opencv-studio"] .project-image', attribute: 'alt', value: 'OpenCV Studio editor with a fruit photo split in half: before, and after with a color map' },
+    {
+      selector: '[data-project-id="opencv-studio"] .project-card__visual',
+      attribute: 'data-project-image-alts',
+      value: 'OpenCV Studio editor with a fruit photo split in half: before, and after with a color map|OpenCV Studio editor with the same photo split in half: before, and after with Canny edge detection'
     },
     { selector: '[data-project-id="catkov"] .project-image', attribute: 'alt', value: 'Title screen of Catkov: Iron Paw, with the hero cat and a fight in the background' },
     {

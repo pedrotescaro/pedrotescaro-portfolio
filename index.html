@@ -41,17 +41,17 @@
             if (themeColor) themeColor.content = theme === 'light' ? '#f4f4f2' : '#0c0c0d';
         })();
     </script>
-    <link rel="stylesheet" href="./src/css/reset.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/estilos.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/responsivo.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/redesign.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/tooltip-card.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/fox-logo.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/hero.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/tema.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/menu.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/motion.css?v=20261224b" />
-    <link rel="stylesheet" href="./src/css/padrao.css?v=20261224b" />
+    <link rel="stylesheet" href="./src/css/reset.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/estilos.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/responsivo.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/redesign.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/tooltip-card.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/fox-logo.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/hero.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/tema.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/menu.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/motion.css?v=20261224d" />
+    <link rel="stylesheet" href="./src/css/padrao.css?v=20261224d" />
     <title>Pedro Tescaro - Desenvolvedor Fullstack</title>
 
     <!-- Prévia do link no WhatsApp, LinkedIn, Discord e X -->
@@ -194,8 +194,7 @@
                     <div class="hero-mobile-menu__footer">
                         <a class="hero-button hero-button--contact" href="#contato">
                             <span class="hero-contact__text">Entre em contato</span>
-                            <span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Entre em contato</span>
-                            <span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+                            <span class="hero-contact__chip" aria-hidden="true"><span class="hero-contact__plane"><i class="fa-solid fa-paper-plane"></i></span></span>
                         </a>
                         <a class="hero-mobile-menu__social" href="https://github.com/pedrotescaro" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
                         <a class="hero-mobile-menu__social" href="https://www.linkedin.com/in/pedrotescaro/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
@@ -217,8 +216,7 @@
                             <a class="hero-button hero-button--filled" href="#projetos">Ver projetos</a>
                             <a class="hero-button hero-button--contact" href="#contato">
                                 <span class="hero-contact__text">Entre em contato</span>
-                                <span class="hero-contact__text hero-contact__text--fill" aria-hidden="true">Entre em contato</span>
-                                <span class="hero-contact__icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span>
+                                <span class="hero-contact__chip" aria-hidden="true"><span class="hero-contact__plane"><i class="fa-solid fa-paper-plane"></i></span></span>
                             </a>
                         </div>
                     </div>
@@ -1270,7 +1268,7 @@
                 <div class="projects-redesign__panel">
                     <div class="projects-redesign__panel-head">
                         <span data-project-label>Destaques</span>
-                        <small><span data-project-count>5</span> <span data-project-count-label>projetos</span></small>
+                        <small><span data-project-count>4</span> <span data-project-count-label>projetos</span></small>
                     </div>
                     <div class="projects-container projects-grid-redesign" data-project-grid>
                         <article class="project project-card" data-category="featured web mobile" data-project-id="healplus">
@@ -1311,72 +1309,109 @@
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="featured mobile" data-project-id="fonema">
-                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/fonema/releases/latest"
-                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Fonema"
-                                data-project-images="./src/imagens/fonema-app-mobile.webp|./src/imagens/fonema-sessao-mobile.webp|./src/imagens/fonema-painel.webp"
-                                data-project-image-alts="Três telas do aplicativo Fonema: lista de pacientes, avaliação com a figura de um sapo e a gravação da palavra, e revisão com a transcrição fonética|Três telas do aplicativo Fonema: área profissional, gravação da palavra com a figura de um carro e preparo da avaliação com a quantidade de figuras|Revisão no painel web do Fonema: figura do sapo, onda do áudio, teclado fonético e a troca de som identificada, de s para t">
-                                <img class="project-image" src="./src/imagens/fonema-app-mobile.webp"
-                                    alt="Três telas do aplicativo Fonema: lista de pacientes, avaliação com a figura de um sapo e a gravação da palavra, e revisão com a transcrição fonética" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="featured" data-project-id="sacoly">
+                            <a class="project-link project-card__visual" href="https://sacoly.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Sacoly"
+                                data-project-images="./src/imagens/sacoly-inicio.webp|./src/imagens/sacoly-mercado.webp|./src/imagens/sacoly-precos.webp"
+                                data-project-image-alts="Página inicial do Sacoly: a sacola mascote com banana e pão dentro, ao lado do título “Oi, eu sou o Sacoly.”|Corredor de mercado ilustrado do Sacoly, com a sacola em frente às prateleiras e a lista somando os preços|Tela de preços do app Sacoly, com o gráfico do café subindo de R$ 26,90 para R$ 30,90">
+                                <img class="project-image" src="./src/imagens/sacoly-inicio.webp"
+                                    alt="Página inicial do Sacoly: a sacola mascote com banana e pão dentro, ao lado do título “Oi, eu sou o Sacoly.”" loading="lazy" decoding="async" />
                                 <span class="project-card__number">03</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">React Native · Python · Firebase</span><h3>Fonema</h3></div>
-                                <p>Aplicativo Android de apoio à avaliação fonológica infantil. A criança nomeia as figuras, o app grava cada palavra, um serviço em Python compara a produção com a transcrição esperada e o fonoaudiólogo revisa o relatório em um painel web. Não faz diagnóstico: a decisão é sempre do profissional.</p>
+                                <div class="visually-hidden"><span class="project-card__type">JavaScript · Mascote interativo</span><h3>Sacoly</h3></div>
+                                <p>Site interativo de uma sacola de mercado que lembra a lista por você. Dá para jogar produtos dentro dela, conversar e ver quanto cada preço subiu. Feito em HTML, CSS e JavaScript puros, é uma versão de teste com preços de exemplo.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/fonema" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://github.com/pedrotescaro/fonema/releases/latest" target="_blank" rel="noopener noreferrer" data-project-cta>Baixar APK <i class="fa-solid fa-download"></i></a>
+                                    <a href="https://github.com/pedrotescaro/sacoly" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://sacoly.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="featured mobile" data-project-id="auriponto">
-                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/auriponto"
-                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Auriponto">
-                                <img class="project-image" src="./src/imagens/auriponto-mobile.webp"
-                                    alt="Três telas do aplicativo Auriponto no celular" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="featured web" data-project-id="async">
+                            <a class="project-link project-card__visual" href="https://async-ia.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Async"
+                                data-project-images="./src/imagens/async-landing.webp|./src/imagens/async-desktop.webp"
+                                data-project-image-alts="Landing page do Async em tema escuro|Aplicativo desktop Async com assistente local">
+                                <img class="project-image" src="./src/imagens/async-landing.webp"
+                                    alt="Landing page do Async em tema escuro" loading="lazy" decoding="async" />
                                 <span class="project-card__number">04</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">React Native · Expo · Supabase</span><h3>Auriponto</h3></div>
-                                <p>Aplicativo de auriculoterapia com atlas interativo da orelha em SVG, biblioteca de protocolos, prontuário, agenda e relatórios em PDF. Em desenvolvimento, com protocolos em revisão clínica e dados fictícios na demonstração.</p>
+                                <div class="visually-hidden"><span class="project-card__type">Electron &middot; IA local &middot; Open source</span><h3>Async</h3></div>
+                                <p>Assistente desktop open source para estudantes e desenvolvedores escreverem melhor, aprenderem mais r&aacute;pido e criarem com confian&ccedil;a usando IA local.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/auriponto" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/pedrotescaro/async" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://async-ia.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="featured mobile" data-project-id="cicure">
-                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/cicure/releases/latest"
-                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Cicure">
-                                <img class="project-image" src="./src/imagens/cicure-mobile.webp"
-                                    alt="Três telas do aplicativo Cicure no celular" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="experiment web" data-project-id="aurelis">
+                            <a class="project-link project-card__visual" href="https://aurelis-creative-intelligence.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Aurelis Creative Intelligence">
+                                <img class="project-image" src="./src/imagens/aurelis-project.webp"
+                                    alt="Landing page da Aurelis Creative Intelligence" loading="lazy" decoding="async" />
                                 <span class="project-card__number">05</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">React Native · Expo · Supabase</span><h3>Cicure</h3></div>
-                                <p>Aplicativo para profissionais de saúde registrarem a evolução de feridas: avaliação em sete etapas, comparação de fotos, agenda e relatórios em PDF, com rascunho e uso sem conexão. Versão de testes, ainda não homologada para dados reais de pacientes.</p>
+                                <div class="visually-hidden"><span class="project-card__type">Next.js &middot; Creative Intelligence</span><h3>Aurelis</h3></div>
+                                <p>Experi&ecirc;ncia imersiva de creative intelligence que transforma sinais de marca em visuais, insights e decis&otilde;es criativas.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/cicure" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://github.com/pedrotescaro/cicure/releases/latest" target="_blank" rel="noopener noreferrer" data-project-cta>Baixar APK <i class="fa-solid fa-download"></i></a>
+                                    <a href="https://github.com/pedrotescaro/aurelis-creative-intelligence" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://aurelis-creative-intelligence.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
 
-                        <article class="project project-card" data-category="web" data-project-id="elo-financeiro">
-                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/elo-financeiro-bb"
-                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Elo Financeiro"
-                                data-project-images="./src/imagens/elo-financeiro.webp|./src/imagens/elo-financeiro-saldo.webp"
-                                data-project-image-alts="Visão do analista no Elo Financeiro, com clientes que podem ficar com saldo negativo nos próximos 14 dias|Projeção diária de saldo no atendimento do Elo Financeiro">
-                                <img class="project-image" src="./src/imagens/elo-financeiro.webp"
-                                    alt="Visão do analista no Elo Financeiro, com clientes que podem ficar com saldo negativo nos próximos 14 dias" loading="lazy" decoding="async" />
+                        <article class="project project-card" data-category="experiment web" data-project-id="pretext">
+                            <a class="project-link project-card__visual" href="https://pretext-pedrotescaro.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Pretext Playground">
+                                <img class="project-image" src="./src/imagens/scene-1-hero.webp"
+                                    alt="Pretext Playground com composição editorial 3D" loading="lazy" decoding="async" />
                                 <span class="project-card__number">06</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">Python · Agente conversacional · Em equipe</span><h3>Elo Financeiro</h3></div>
-                                <p>Protótipo acadêmico feito em equipe para o IBM SkillsBuild. O analista pergunta em português e o agente mostra quais clientes podem ficar no vermelho nos próximos dias e quem resolve com um ajuste. Usa dados sintéticos e não tem vínculo oficial com nenhum banco.</p>
+                                <div class="visually-hidden"><span class="project-card__type">React · Three.js</span><h3>Pretext Playground</h3></div>
+                                <p>Experiência editorial em que tipografia e um objeto 3D dividem o mesmo espaço de forma dinâmica.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/elo-financeiro-bb" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/pedrotescaro/pretext-playground" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://pretext-pedrotescaro.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="experiment web" data-project-id="steel-ball-run">
+                            <a class="project-link project-card__visual" href="https://steel-ball-run-archives.vercel.app/"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Steel Ball Run Archives">
+                                <img class="project-image" src="./src/imagens/steel-ball-run.webp"
+                                    alt="Página inicial do Steel Ball Run Archives" loading="lazy" decoding="async" />
+                                <span class="project-card__number">07</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">TypeScript · Catálogo interativo</span><h3>Steel Ball Run Archives</h3></div>
+                                <p>Catálogo de fã da Parte 7 de JoJo, com personagens, Stands, mapa da corrida, linha do tempo e quiz, além de um modo que esconde spoilers. Projeto sem vínculo oficial.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/steel-ball-run-jojo" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://steel-ball-run-archives.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="experiment" data-project-id="opencv-studio">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/opencv-studio"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar OpenCV Studio"
+                                data-project-images="./src/imagens/opencv-studio-mapa.webp|./src/imagens/opencv-studio-bordas.webp"
+                                data-project-image-alts="Editor OpenCV Studio com uma foto de frutas dividida ao meio: antes, e depois com um mapa de cores|Editor OpenCV Studio com a mesma foto dividida ao meio: antes, e depois com a detecção de bordas Canny">
+                                <img class="project-image" src="./src/imagens/opencv-studio-mapa.webp"
+                                    alt="Editor OpenCV Studio com uma foto de frutas dividida ao meio: antes, e depois com um mapa de cores" loading="lazy" decoding="async" />
+                                <span class="project-card__number">08</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">Python · OpenCV · PySide6</span><h3>OpenCV Studio</h3></div>
+                                <p>Editor de imagens para computador com 104 filtros, camadas, histórico de edições e comparação entre antes e depois. Também faz segmentação, medições e efeitos em vídeo. Projeto acadêmico de processamento digital de imagens.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/opencv-studio" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -1388,7 +1423,7 @@
                                 data-project-image-alts="Vitrine de produtos digitais da loja Vitrine Pix|Página de status do pedido com o código Pix copia e cola">
                                 <img class="project-image" src="./src/imagens/vitrine-pix.webp"
                                     alt="Vitrine de produtos digitais da loja Vitrine Pix" loading="lazy" decoding="async" />
-                                <span class="project-card__number">07</span>
+                                <span class="project-card__number">09</span>
                             </a>
                             <div class="project-details project-card__body">
                                 <div class="visually-hidden"><span class="project-card__type">Node.js · TypeScript · PostgreSQL</span><h3>Vitrine Pix</h3></div>
@@ -1418,21 +1453,72 @@
                         </article>
                         -->
 
-                        <article class="project project-card" data-category="web" data-project-id="async">
-                            <a class="project-link project-card__visual" href="https://async-ia.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Async"
-                                data-project-images="./src/imagens/async-landing.webp|./src/imagens/async-desktop.webp"
-                                data-project-image-alts="Landing page do Async em tema escuro|Aplicativo desktop Async com assistente local">
-                                <img class="project-image" src="./src/imagens/async-landing.webp"
-                                    alt="Landing page do Async em tema escuro" loading="lazy" decoding="async" />
-                                <span class="project-card__number">08</span>
+                        <article class="project project-card" data-category="web" data-project-id="elo-financeiro">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/elo-financeiro-bb"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Elo Financeiro"
+                                data-project-images="./src/imagens/elo-financeiro.webp|./src/imagens/elo-financeiro-saldo.webp"
+                                data-project-image-alts="Visão do analista no Elo Financeiro, com clientes que podem ficar com saldo negativo nos próximos 14 dias|Projeção diária de saldo no atendimento do Elo Financeiro">
+                                <img class="project-image" src="./src/imagens/elo-financeiro.webp"
+                                    alt="Visão do analista no Elo Financeiro, com clientes que podem ficar com saldo negativo nos próximos 14 dias" loading="lazy" decoding="async" />
+                                <span class="project-card__number">10</span>
                             </a>
                             <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">Electron &middot; IA local &middot; Open source</span><h3>Async</h3></div>
-                                <p>Assistente desktop open source para estudantes e desenvolvedores escreverem melhor, aprenderem mais r&aacute;pido e criarem com confian&ccedil;a usando IA local.</p>
+                                <div class="visually-hidden"><span class="project-card__type">Python · Agente conversacional · Em equipe</span><h3>Elo Financeiro</h3></div>
+                                <p>Protótipo acadêmico feito em equipe para o IBM SkillsBuild. O analista pergunta em português e o agente mostra quais clientes podem ficar no vermelho nos próximos dias e quem resolve com um ajuste. Usa dados sintéticos e não tem vínculo oficial com nenhum banco.</p>
                                 <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/async" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://async-ia.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    <a href="https://github.com/pedrotescaro/elo-financeiro-bb" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="mobile" data-project-id="fonema">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/fonema/releases/latest"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Fonema"
+                                data-project-images="./src/imagens/fonema-app-mobile.webp|./src/imagens/fonema-sessao-mobile.webp|./src/imagens/fonema-painel.webp"
+                                data-project-image-alts="Três telas do aplicativo Fonema: lista de pacientes, avaliação com a figura de um sapo e a gravação da palavra, e revisão com a transcrição fonética|Três telas do aplicativo Fonema: área profissional, gravação da palavra com a figura de um carro e preparo da avaliação com a quantidade de figuras|Revisão no painel web do Fonema: figura do sapo, onda do áudio, teclado fonético e a troca de som identificada, de s para t">
+                                <img class="project-image" src="./src/imagens/fonema-app-mobile.webp"
+                                    alt="Três telas do aplicativo Fonema: lista de pacientes, avaliação com a figura de um sapo e a gravação da palavra, e revisão com a transcrição fonética" loading="lazy" decoding="async" />
+                                <span class="project-card__number">11</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">React Native · Python · Firebase</span><h3>Fonema</h3></div>
+                                <p>Aplicativo Android de apoio à avaliação fonológica infantil. A criança nomeia as figuras, o app grava cada palavra, um serviço em Python compara a produção com a transcrição esperada e o fonoaudiólogo revisa o relatório em um painel web. Não faz diagnóstico: a decisão é sempre do profissional.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/fonema" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/pedrotescaro/fonema/releases/latest" target="_blank" rel="noopener noreferrer" data-project-cta>Baixar APK <i class="fa-solid fa-download"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="mobile" data-project-id="auriponto">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/auriponto"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Auriponto">
+                                <img class="project-image" src="./src/imagens/auriponto-mobile.webp"
+                                    alt="Três telas do aplicativo Auriponto no celular" loading="lazy" decoding="async" />
+                                <span class="project-card__number">12</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">React Native · Expo · Supabase</span><h3>Auriponto</h3></div>
+                                <p>Aplicativo de auriculoterapia com atlas interativo da orelha em SVG, biblioteca de protocolos, prontuário, agenda e relatórios em PDF. Em desenvolvimento, com protocolos em revisão clínica e dados fictícios na demonstração.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/auriponto" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project project-card" data-category="mobile" data-project-id="cicure">
+                            <a class="project-link project-card__visual" href="https://github.com/pedrotescaro/cicure/releases/latest"
+                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Cicure">
+                                <img class="project-image" src="./src/imagens/cicure-mobile.webp"
+                                    alt="Três telas do aplicativo Cicure no celular" loading="lazy" decoding="async" />
+                                <span class="project-card__number">13</span>
+                            </a>
+                            <div class="project-details project-card__body">
+                                <div class="visually-hidden"><span class="project-card__type">React Native · Expo · Supabase</span><h3>Cicure</h3></div>
+                                <p>Aplicativo para profissionais de saúde registrarem a evolução de feridas: avaliação em sete etapas, comparação de fotos, agenda e relatórios em PDF, com rascunho e uso sem conexão. Versão de testes, ainda não homologada para dados reais de pacientes.</p>
+                                <div class="project-card__actions">
+                                    <a href="https://github.com/pedrotescaro/cicure" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
+                                    <a href="https://github.com/pedrotescaro/cicure/releases/latest" target="_blank" rel="noopener noreferrer" data-project-cta>Baixar APK <i class="fa-solid fa-download"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -1444,7 +1530,7 @@
                                 data-project-image-alts="Tela inicial do jogo Catkov: Iron Paw, com o gato protagonista e uma luta ao fundo|Combate na Fundição: o gato atira em quatro inimigos, com armas e munição no painel à esquerda|Apresentação do chefe Kommandant Nacht, da missão 2, na Catedral">
                                 <img class="project-image" src="./src/imagens/catkov-menu.webp"
                                     alt="Tela inicial do jogo Catkov: Iron Paw, com o gato protagonista e uma luta ao fundo" loading="lazy" decoding="async" />
-                                <span class="project-card__number">09</span>
+                                <span class="project-card__number">14</span>
                             </a>
                             <div class="project-details project-card__body">
                                 <div class="visually-hidden"><span class="project-card__type">Godot · Jogo de ação</span><h3>Catkov: Iron Paw</h3></div>
@@ -1460,64 +1546,13 @@
                                 target="_blank" rel="noopener noreferrer" aria-label="Abrir BLUE STAR RPG no itch.io">
                                 <img class="project-image" src="./src/imagens/blue-star-rpg.webp"
                                     alt="Cena em pixel art do jogo BLUE STAR RPG" loading="lazy" decoding="async" />
-                                <span class="project-card__number">10</span>
+                                <span class="project-card__number">15</span>
                             </a>
                             <div class="project-details project-card__body">
                                 <div class="visually-hidden"><span class="project-card__type">GameMaker &middot; Action RPG</span><h3>BLUE STAR RPG</h3></div>
                                 <p>Action RPG top-down em pixel art com explora&ccedil;&atilde;o, evolu&ccedil;&atilde;o do personagem e escolhas que influenciam sua jornada.</p>
                                 <div class="project-card__actions">
                                     <a href="https://pedrotescaro.itch.io/blue-star" target="_blank" rel="noopener noreferrer">Ver no itch.io <i class="fa-brands fa-itch-io"></i></a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project project-card" data-category="experiment web" data-project-id="aurelis">
-                            <a class="project-link project-card__visual" href="https://aurelis-creative-intelligence.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Aurelis Creative Intelligence">
-                                <img class="project-image" src="./src/imagens/aurelis-project.webp"
-                                    alt="Landing page da Aurelis Creative Intelligence" loading="lazy" decoding="async" />
-                                <span class="project-card__number">11</span>
-                            </a>
-                            <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">Next.js &middot; Creative Intelligence</span><h3>Aurelis</h3></div>
-                                <p>Experi&ecirc;ncia imersiva de creative intelligence que transforma sinais de marca em visuais, insights e decis&otilde;es criativas.</p>
-                                <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/aurelis-creative-intelligence" target="_blank" rel="noopener noreferrer">C&oacute;digo <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://aurelis-creative-intelligence.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project project-card" data-category="experiment web" data-project-id="pretext">
-                            <a class="project-link project-card__visual" href="https://pretext-pedrotescaro.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Abrir Pretext Playground">
-                                <img class="project-image" src="./src/imagens/scene-1-hero.webp"
-                                    alt="Pretext Playground com composição editorial 3D" loading="lazy" decoding="async" />
-                                <span class="project-card__number">12</span>
-                            </a>
-                            <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">React · Three.js</span><h3>Pretext Playground</h3></div>
-                                <p>Experiência editorial em que tipografia e um objeto 3D dividem o mesmo espaço de forma dinâmica.</p>
-                                <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/pretext-playground" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://pretext-pedrotescaro.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project project-card" data-category="experiment web" data-project-id="steel-ball-run">
-                            <a class="project-link project-card__visual" href="https://steel-ball-run-archives.vercel.app/"
-                                target="_blank" rel="noopener noreferrer" aria-label="Ampliar Steel Ball Run Archives">
-                                <img class="project-image" src="./src/imagens/steel-ball-run.webp"
-                                    alt="Página inicial do Steel Ball Run Archives" loading="lazy" decoding="async" />
-                                <span class="project-card__number">13</span>
-                            </a>
-                            <div class="project-details project-card__body">
-                                <div class="visually-hidden"><span class="project-card__type">TypeScript · Catálogo interativo</span><h3>Steel Ball Run Archives</h3></div>
-                                <p>Catálogo de fã da Parte 7 de JoJo, com personagens, Stands, mapa da corrida, linha do tempo e quiz, além de um modo que esconde spoilers. Projeto sem vínculo oficial.</p>
-                                <div class="project-card__actions">
-                                    <a href="https://github.com/pedrotescaro/steel-ball-run-jojo" target="_blank" rel="noopener noreferrer">Código <i class="fa-brands fa-github"></i></a>
-                                    <a href="https://steel-ball-run-archives.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -1816,13 +1851,13 @@
             </div>
     </footer>
 
-    <script src="./src/js/index.js?v=20261224b"></script>
-    <script src="./src/js/i18n.js?v=20261224b"></script>
-    <script src="./src/js/tooltip-card.js?v=20261224b"></script>
-    <script src="./src/js/vendor/motion-spring.min.js?v=20261224b"></script>
-    <script src="./src/js/motion.js?v=20261224b"></script>
-    <script src="./src/js/redesign.js?v=20261224b"></script>
-    <script src="./src/js/hero-portrait.js?v=20261224b"></script>
+    <script src="./src/js/index.js?v=20261224d"></script>
+    <script src="./src/js/i18n.js?v=20261224d"></script>
+    <script src="./src/js/tooltip-card.js?v=20261224d"></script>
+    <script src="./src/js/vendor/motion-spring.min.js?v=20261224d"></script>
+    <script src="./src/js/motion.js?v=20261224d"></script>
+    <script src="./src/js/redesign.js?v=20261224d"></script>
+    <script src="./src/js/hero-portrait.js?v=20261224d"></script>
 </body>
 
 </html>

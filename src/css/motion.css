@@ -3,6 +3,18 @@
 
 :root {
   --motion-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* As mesmas molas de motion.js, para o que anda por transição. */
+  --motion-spring-quick: 0.38s var(--motion-out);
+  --motion-spring: 0.45s var(--motion-out);
+  --motion-spring-twist: 0.5s var(--motion-out);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --motion-spring-quick: 0.45s linear(0, 0.0912, 0.2731, 0.4632, 0.6265, 0.7529, 0.844, 0.9062, 0.9466, 0.9717, 0.9865, 0.9947, 0.9989, 1.0008, 1);
+    --motion-spring: 0.55s linear(0, 0.0642, 0.2034, 0.3633, 0.5152, 0.6455, 0.7504, 0.8306, 0.8895, 0.9312, 0.9596, 0.9782, 0.9899, 0.9968, 1.0005, 1.0023, 1, 1);
+    --motion-spring-twist: 0.8s linear(0, 0.0508, 0.1681, 0.3123, 0.4586, 0.5925, 0.7068, 0.7993, 0.8708, 0.9237, 0.9609, 0.9858, 1.0014, 1.0101, 1.0142, 1.0152, 1.0143, 1.0125, 1.0103, 1.0081, 1.0061, 1.0044, 1.003, 1.0019, 1.0011, 1.0006, 1);
+  }
 }
 
 /* Entradas ------------------------------------------------------------------ */
