@@ -267,6 +267,14 @@
       value: 'An open-source desktop assistant that helps students and developers write better, learn faster, and build with confidence using local AI.'
     },
     {
+      selector: '[data-project-id="catkov"] .project-card__type',
+      value: 'Godot · Action game'
+    },
+    {
+      selector: '[data-project-id="catkov"] .project-card__body > p',
+      value: 'A top-down pixel-art action game. A resistance cat takes on ten bosses across ten missions, with rooms shuffled every run, guns, and tarot cards. The demo is free and runs in the browser, on desktop or mobile.'
+    },
+    {
       selector: '[data-project-id="blue-star"] .project-card__body > p',
       value: 'A top-down pixel-art action RPG featuring exploration, character progression, and choices that shape the journey.'
     },
@@ -306,6 +314,10 @@
     {
       selector: '[data-project-id="healplus"] .project-card__actions a[data-project-cta]',
       value: 'App website <i class="fa-solid fa-arrow-up-right-from-square"></i>'
+    },
+    {
+      selector: '[data-project-id="catkov"] .project-card__actions a[data-project-cta]',
+      value: 'Play on itch.io <i class="fa-brands fa-itch-io"></i>'
     },
 
     {
@@ -450,6 +462,12 @@
       selector: '[data-project-id="fonema"] .project-card__visual',
       attribute: 'data-project-image-alts',
       value: 'Three screens of the Fonema app: patient list, assessment with a picture of a frog and the recorded word, and review with the phonetic transcription|Three screens of the Fonema app: professional area, recording a word with a picture of a car, and assessment setup with the number of pictures|Review in the Fonema web panel: picture of the frog, audio waveform, phonetic keyboard, and the detected sound change, from s to t'
+    },
+    { selector: '[data-project-id="catkov"] .project-image', attribute: 'alt', value: 'Title screen of Catkov: Iron Paw, with the hero cat and a fight in the background' },
+    {
+      selector: '[data-project-id="catkov"] .project-card__visual',
+      attribute: 'data-project-image-alts',
+      value: 'Title screen of Catkov: Iron Paw, with the hero cat and a fight in the background|Combat in the Foundry: the cat shoots at four enemies, with guns and ammo in the left panel|Introduction of the boss Kommandant Nacht, from mission 2, in the Cathedral'
     },
     { selector: '.about-reference__cards', attribute: 'aria-label', value: 'Professional goals' },
     { selector: '.toolkit-tabs', attribute: 'aria-label', value: 'Tool categories' },

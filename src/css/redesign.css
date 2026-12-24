@@ -1935,11 +1935,13 @@ body.is-lightbox-open {
   animation: projectLightboxPan 12s ease-in-out infinite alternate;
 }
 
-/* Montagens com três celulares ficam centralizadas, com o do meio inteiro. */
-.project-lightbox__image[src$='-mobile.webp'] {
+/* Montagens com três celulares e a abertura do Catkov têm o assunto no meio: ficam
+   centralizadas e paradas, porque o deslize deixaria um vazio ao lado. */
+.project-lightbox__image:is([src$='-mobile.webp'], [src$='/catkov-menu.webp']) {
   width: 100%;
   flex-basis: 100%;
   object-position: 50% 50%;
+  animation: none;
 }
 
 .project-lightbox__gallery {
