@@ -203,6 +203,14 @@
       value: 'Bilingual website for Koda, an open-source code editor built in Rust. The browser demo lets you edit files and accept or reject changes suggested by a simulated agent.'
     },
     {
+      selector: '[data-project-id="bateponto"] .project-card__type',
+      value: 'JavaScript · Study planner'
+    },
+    {
+      selector: '[data-project-id="bateponto"] .project-card__body > p',
+      value: 'An interactive demo of Bate-Ponto. Poc, a stamp mascot, helps you split your study time between the Enem and FUVEST exams, set reminders and stamp your weekly card as you study.'
+    },
+    {
       selector: '[data-project-id="healplus"] .project-card__type',
       value: 'Digital health · Research · Team project'
     },
@@ -486,6 +494,12 @@
       selector: '[data-project-id="koda"] .project-card__visual',
       attribute: 'data-project-image-alts',
       value: 'Koda home page with the headline “Código gigante. Editor leve.” and a letter K made of code|Koda demo with config.rs open and the agents panel on the right'
+    },
+    { selector: '[data-project-id="bateponto"] .project-image', attribute: 'alt', value: 'Bate-Ponto home page with Poc above a weekly study card with two stamps' },
+    {
+      selector: '[data-project-id="bateponto"] .project-card__visual',
+      attribute: 'data-project-image-alts',
+      value: 'Bate-Ponto home page with Poc above a weekly study card with two stamps|A scale showing how study time is split between FUVEST and Enem|Reminder board with six notes and a field for adding a task'
     },
     { selector: '[data-project-id="fonema"] .project-image', attribute: 'alt', value: 'Three screens of the Fonema app: patient list, assessment with a picture of a frog and the recorded word, and review with the phonetic transcription' },
     {

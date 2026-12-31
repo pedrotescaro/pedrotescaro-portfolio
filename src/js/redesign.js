@@ -156,7 +156,6 @@
       en: { featured: 'Featured', web: 'Web', mobile: 'Mobile', games: 'Games', experiment: 'Experiments' }
     };
     const filterOrder = buttons.map((button) => button.dataset.filter);
-    const visibleLimit = 4;
     const expandedFilters = new Set();
     let currentFilter = filterOrder[0];
 
@@ -197,6 +196,7 @@
 
     const renderFilter = (direction = 0) => {
       const matchingCards = cards.filter((card) => card.dataset.category.split(' ').includes(currentFilter));
+      const visibleLimit = currentFilter === 'featured' ? 6 : 4;
       const visibleCards = expandedFilters.has(currentFilter) ? matchingCards : matchingCards.slice(0, visibleLimit);
       const language = document.documentElement.dataset.language === 'en' ? 'en' : 'pt';
       const motion = direction ? window.SiteMotion : null;

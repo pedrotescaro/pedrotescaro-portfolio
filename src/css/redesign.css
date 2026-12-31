@@ -1945,6 +1945,19 @@ body.is-lightbox-open {
   animation: none;
 }
 
+/* Deixa espaço para o botão de ampliar acima do título do Bate-Ponto. */
+.projects-redesign [data-project-id='bateponto'] .project-image {
+  object-position: center top !important;
+}
+
+.project-lightbox__image[src*='/bateponto-'] {
+  width: 100%;
+  flex-basis: 100%;
+  object-fit: contain;
+  object-position: center;
+  animation: none;
+}
+
 /* No Sacoly o assunto (a sacola e o celular) fica à direita: a foto entra inteira,
    começa por ele e desliza até o título. */
 .project-lightbox__image[src*='/sacoly-'] {
